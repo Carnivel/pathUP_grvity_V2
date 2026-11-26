@@ -547,6 +547,11 @@
     color: var(--color-primary);
 }
 
+.college-card.comparing-card {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25), 0 10px 25px -5px rgba(79, 70, 229, 0.1) !important;
+}
+
 .btn-apply-primary {
     background: var(--color-primary);
     color: white;

@@ -9,8 +9,9 @@ from django.views.decorators.cache import cache_page, cache_control
 from django.conf import settings
 from django.core.cache import cache
 from django.db.models import Count, Min
+from django_redis import get_redis_connection
 from .models import College
-from .serializers import CollegeSerializer, CollegeListSerializer
+from .serializers import CollegeSerializer, CollegeListSerializer, CollegeComparisonSerializer
 from .search_service import get_meilisearch_client
 
 class CollegeFilter(filters.FilterSet):
@@ -87,7 +88,6 @@ class CollegeDetailAPIView(generics.RetrieveAPIView):
         from .utils import get_client_ip
         import datetime
         from django.core.cache import cache
-        from django_redis import get_redis_connection
 
         response = super().retrieve(request, *args, **kwargs)
         college_id = response.data.get('id')
@@ -255,8 +255,6 @@ class TrendingCollegesAPIView(views.APIView):
     throttle_classes = [AnonRateThrottle, UserRateThrottle]
 
     def get(self, request, *args, **kwargs):
-        from django_redis import get_redis_connection
-        
         limit = int(request.query_params.get('limit', 10))
         city = request.query_params.get('city')
         state = request.query_params.get('state')
@@ -301,4 +299,99 @@ class TrendingCollegesAPIView(views.APIView):
             "count": len(sorted_colleges),
             "dimension": redis_key
         })
+
+
+class CollegeComparisonAPIView(views.APIView):
+    """
+    Side-by-side comparison endpoint for colleges.
+    Accepts comma-separated IDs (?ids=1,2,3) or slugs (?slugs=iit-bombay,iit-delhi).
+    Supports between 2 and 4 colleges for optimal comparative decision-making.
+    Returns serialized comparative attributes, union of facilities, and common facilities.
+    """
+    throttle_classes = [AnonRateThrottle, UserRateThrottle]
+
+    def get(self, request, *args, **kwargs):
+        ids_param = request.query_params.get('ids', '').strip()
+        slugs_param = request.query_params.get('slugs', '').strip()
+
+        if not ids_param and not slugs_param:
+            return Response(
+                {"error": "Please provide 'ids' or 'slugs' query parameter with at least 2 colleges to compare."},
+                status=400
+            )
+
+        ids_list = [i.strip() for i in ids_param.split(',') if i.strip()] if ids_param else []
+        slugs_list = [s.strip() for s in slugs_param.split(',') if s.strip()] if slugs_param else []
+
+        # Validate ID formats if provided
+        int_ids = []
+        for id_str in ids_list:
+            try:
+                int_ids.append(int(id_str))
+            except ValueError:
+                return Response(
+                    {"error": f"Invalid college ID: '{id_str}'. Must be an integer."},
+                    status=400
+                )
+
+        total_requested = len(int_ids) if int_ids else len(slugs_list)
+        if total_requested < 2:
+            return Response(
+                {"error": "At least 2 colleges are required for comparison."},
+                status=400
+            )
+
+        if total_requested > 4:
+            return Response(
+                {"error": "A maximum of 4 colleges can be compared simultaneously."},
+                status=400
+            )
+
+        # Base query with optimized prefetches
+        base_qs = College.published.select_related('university').prefetch_related(
+            'accreditations',
+            'facilities',
+            'offered_courses__course__degree',
+            'offered_courses__course__specialization',
+            'reviews',
+        )
+
+        if int_ids:
+            colleges = list(base_qs.filter(id__in=int_ids))
+            order_map = {cid: idx for idx, cid in enumerate(int_ids)}
+            colleges.sort(key=lambda c: order_map.get(c.id, 999))
+        else:
+            colleges = list(base_qs.filter(slug__in=slugs_list))
+            order_map = {cslug: idx for idx, cslug in enumerate(slugs_list)}
+            colleges.sort(key=lambda c: order_map.get(c.slug, 999))
+
+        if len(colleges) < 2:
+            return Response(
+                {"error": f"Only {len(colleges)} valid published college(s) found. Minimum 2 required."},
+                status=404
+            )
+
+        serializer = CollegeComparisonSerializer(colleges, many=True, context={'request': request})
+        serialized_colleges = serializer.data
+
+        # Calculate comparative facilities matrices
+        all_facilities_set = set()
+        facility_sets = []
+        for c in colleges:
+            c_facs = set(f.name for f in c.facilities.all())
+            facility_sets.append(c_facs)
+            all_facilities_set.update(c_facs)
+
+        common_facilities = sorted(list(set.intersection(*facility_sets))) if facility_sets else []
+        all_facilities = sorted(list(all_facilities_set))
+
+        return Response({
+            "count": len(serialized_colleges),
+            "colleges": serialized_colleges,
+            "facilities_matrix": {
+                "all_facilities": all_facilities,
+                "common_facilities": common_facilities,
+            }
+        })
+
 

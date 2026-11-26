@@ -1,0 +1,22 @@
+# Tasks
+
+- `[x]` Implement new styles in `next_frontend/src/app/courses/Courses.css`
+  - `[x]` Stream card layout (grid/flex layout)
+  - `[x]` Left identity pane with custom borders, icons, background patterns
+  - `[x]` Course list rows with dashed separators and hover highlights
+  - `[x]` Capitalized orange titles and action links
+  - `[x]` Pill buttons for "APPLY NOW" and "View All Courses"
+  - `[x]` FAQ accordion visual styles
+  - `[x]` Mobile responsive overrides
+- `[x]` Modify `next_frontend/src/app/courses/page.jsx`
+  - `[x]` Import icons and helper libraries
+  - `[x]` Group mock/fetched courses dynamically by stream
+  - `[x]` Render horizontal stream blocks (left identity, right course lists)
+  - `[x]` Add "View All Courses" expand/collapse toggle for each stream card
+  - `[x]` Add search filtering behavior across the grouped stream categories
+  - `[x]` Create an interactive FAQ Accordion at the bottom
+- `[x]` Verify implementation
+  - `[x]` Run Next.js server locally / check production build
+  - `[x]` Check for build or console errors
+  - `[x]` Validate responsiveness, layout styling, and interaction (TOC, FAQs, Expand toggles)
+- `[x]` Document final changes in `walkthrough.md`

@@ -123,3 +123,10 @@ export async function getCourseBySlug(slug) {
     const data = await fetchAPI(`/courses/${slug}/`);
     return data;
 }
+
+export async function getCollegesComparison({ ids = [], slugs = [] } = {}) {
+    const params = new URLSearchParams();
+    if (ids && ids.length > 0) params.set('ids', ids.join(','));
+    if (slugs && slugs.length > 0) params.set('slugs', slugs.join(','));
+    return fetchAPI(`/colleges/compare/?${params.toString()}`, { cache: 'no-store', next: { revalidate: 0 } });
+}

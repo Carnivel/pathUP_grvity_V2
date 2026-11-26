@@ -4,7 +4,8 @@ from .views import (
     CollegeDetailAPIView, 
     CollegeSearchAPIView, 
     SystemHealthAPIView,
-    TrendingCollegesAPIView
+    TrendingCollegesAPIView,
+    CollegeComparisonAPIView
 )
 from .seo_views import (
     SEOCitySummaryListAPIView, SEOCitySummaryDetailAPIView,
@@ -36,5 +37,6 @@ urlpatterns = [
     
     # Detail Views
     path('api/colleges/trending/', TrendingCollegesAPIView.as_view(), name='college-trending'),
+    path('api/colleges/compare/', CollegeComparisonAPIView.as_view(), name='college-compare'),
     path('api/colleges/<slug:slug>/', CollegeDetailAPIView.as_view(), name='college-detail'),
 ]
