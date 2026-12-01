@@ -1,6 +1,5 @@
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import AppProviders from "../components/AppProviders";
 
 // Configure production metadataBase to ensure canonicals and OpenGraph images resolve to absolute URLs
 export const metadata = {
@@ -21,13 +20,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <div className="app">
-          <Navbar />
-          <main className="main-content">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

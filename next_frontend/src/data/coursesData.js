@@ -18,7 +18,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 54,
         "trending": true,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -79,7 +79,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 136,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -140,7 +140,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 60,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -201,7 +201,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 47,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -262,7 +262,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 174,
         "trending": true,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -323,7 +323,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 90,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -384,7 +384,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 40,
         "trending": true,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -445,7 +445,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 49,
         "trending": true,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -506,7 +506,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 153,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -567,7 +567,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 111,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -628,7 +628,7 @@ export const courses = [
         "avgFees": "₹5 - 25 Lacs/yr",
         "topColleges": 46,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -694,7 +694,7 @@ export const courses = [
         "avgFees": "₹5 - 25 Lacs/yr",
         "topColleges": 129,
         "trending": true,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -760,7 +760,7 @@ export const courses = [
         "avgFees": "₹2 - 8 Lacs/yr",
         "topColleges": 34,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -821,7 +821,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 112,
         "trending": true,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -877,7 +877,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 144,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -933,7 +933,7 @@ export const courses = [
         "avgFees": "₹5 - 25 Lacs/yr",
         "topColleges": 147,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -999,7 +999,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 76,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1055,7 +1055,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 72,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1111,7 +1111,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 81,
         "trending": true,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1167,7 +1167,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 53,
         "trending": false,
-        "color": "#06B6D4",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1223,7 +1223,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 150,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1279,7 +1279,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 48,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1335,7 +1335,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 52,
         "trending": true,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1391,7 +1391,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 40,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1447,7 +1447,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 40,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1503,7 +1503,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 131,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1559,7 +1559,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 110,
         "trending": true,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1615,7 +1615,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 158,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1671,7 +1671,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 130,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -1727,7 +1727,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 155,
         "trending": true,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2343,7 +2343,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 43,
         "trending": true,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2399,7 +2399,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 83,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2455,7 +2455,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 55,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2511,7 +2511,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 141,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2567,7 +2567,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 32,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2623,7 +2623,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 76,
         "trending": true,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2679,7 +2679,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 137,
         "trending": true,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2735,7 +2735,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 82,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2791,7 +2791,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 141,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -2847,7 +2847,7 @@ export const courses = [
         "avgFees": "₹1 - 3 Lacs/yr",
         "topColleges": 39,
         "trending": false,
-        "color": "#F43F5E",
+        "color": "#a67c52",
         "highlights": [
             "Hands-on Projects",
             "Industry Placement",
@@ -3483,7 +3483,7 @@ export const courses = [
         "avgFees": "₹0.5 - 3 Lacs/yr",
         "topColleges": 120,
         "trending": true,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "IT Industry Ready",
             "Programming Skills",
@@ -3515,7 +3515,7 @@ export const courses = [
         "avgFees": "₹1 - 4 Lacs/yr",
         "topColleges": 45,
         "trending": true,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "Ethical Hacking",
             "Network Defense",
@@ -3547,7 +3547,7 @@ export const courses = [
         "avgFees": "₹1 - 4 Lacs/yr",
         "topColleges": 55,
         "trending": true,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "Machine Learning",
             "Data Analytics",
@@ -3579,7 +3579,7 @@ export const courses = [
         "avgFees": "₹1 - 4 Lacs/yr",
         "topColleges": 35,
         "trending": false,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "AWS & Azure",
             "DevOps Ready",
@@ -3611,7 +3611,7 @@ export const courses = [
         "avgFees": "₹1 - 4 Lacs/yr",
         "topColleges": 40,
         "trending": true,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "AI & ML",
             "Deep Learning",
@@ -3899,7 +3899,7 @@ export const courses = [
         "avgFees": "₹0.3 - 2 Lacs/yr",
         "topColleges": 180,
         "trending": false,
-        "color": "#4F46E5",
+        "color": "#1f3d2b",
         "highlights": [
             "Programming",
             "Affordable",
@@ -3964,7 +3964,7 @@ export const courses = [
         "avgFees": "₹0.2 - 2 Lacs/yr",
         "topColleges": 100,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Mental Health",
             "Counseling Skills",
@@ -3996,7 +3996,7 @@ export const courses = [
         "avgFees": "₹0.2 - 3 Lacs/yr",
         "topColleges": 120,
         "trending": false,
-        "color": "#8B5CF6",
+        "color": "#2e5940",
         "highlights": [
             "Economic Analysis",
             "Policy Making",
@@ -4028,7 +4028,7 @@ export const courses = [
         "avgFees": "₹1 - 5 Lacs/yr",
         "topColleges": 100,
         "trending": false,
-        "color": "#7C3AED",
+        "color": "#1f3d2b",
         "highlights": [
             "Advanced Programming",
             "After BCA/B.Sc.",

@@ -1,82 +1,96 @@
 "use client";
 import React from 'react';
-import { Star, ThumbsUp, MessageSquare } from 'lucide-react';
+import { Star, MessageSquare } from 'lucide-react';
 
 export default function ReviewsTab({ college }) {
-    const reviews = [
-        { name: 'Rahul Sharma', year: 'B.Tech 2023', text: 'Great faculty and excellent placement support. The campus life is vibrant with numerous clubs.', rating: 4.5, helpful: 24 },
-        { name: 'Sneha Patel', year: 'MBA 2022', text: 'Good infrastructure but hostel food can be improved. Industry connections are solid though.', rating: 4.0, helpful: 15 },
-        { name: 'Aman Singh', year: 'B.Sc 2024', text: 'Academics are very rigorous. Library has all the resources you need for research.', rating: 5.0, helpful: 42 },
-    ];
+    const reviews = Array.isArray(college.reviews) ? college.reviews : [];
+    const summary = college.reviews_summary || {};
+    const totalReviews = summary.total_reviews || reviews.length;
+
+    if (reviews.length === 0) {
+        return (
+            <div className="fade-in" style={{ textAlign: 'center', padding: '4rem 2rem', background: '#f6f1e5', borderRadius: '12px', border: '1px dashed #d9cbb0' }}>
+                <MessageSquare size={44} color="#94A3B8" style={{ marginBottom: '1rem' }} />
+                <h2 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#14291c', margin: '0 0 8px 0' }}>
+                    No Verified Student Reviews Yet
+                </h2>
+                <p style={{ color: '#64748B', fontSize: '0.95rem', margin: 0, maxWidth: '480px', marginInline: 'auto', lineHeight: 1.6 }}>
+                    {college.rating
+                        ? `Aggregate rating for ${college.name} is ${college.rating}/5, and detailed written student/alumni reviews will appear here once moderated.`
+                        : `Student and alumni reviews for ${college.name} will appear here once submitted and verified.`}
+                </p>
+            </div>
+        );
+    }
+
+    const displayScore = summary.avg_rating ?? college.rating ?? 0;
+    const subScores = [
+        { label: 'Faculty & Academics', score: summary.avg_faculty },
+        { label: 'Placements', score: summary.avg_placement },
+        { label: 'Infrastructure', score: summary.avg_infrastructure },
+        { label: 'Campus Life', score: summary.avg_campus_life },
+    ].filter((s) => s.score != null);
 
     return (
         <div className="fade-in">
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Star size={22} fill="#FCD34D" color="#F59E0B" /> Student Reviews
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: '#14291c', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Star size={22} fill="#FCD34D" color="#F59E0B" /> Student &amp; Alumni Reviews
             </h2>
 
-            {/* Rating Overview Box */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', background: '#ffffff', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
-                <div style={{ minWidth: '150px', textAlign: 'center', borderRight: '1px solid #F1F5F9', paddingRight: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <h3 style={{ fontSize: '3rem', fontWeight: '800', color: '#0F172A', margin: '0 0 5px 0' }}>{college.rating || '4.0'}</h3>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', background: '#ffffff', border: '1px solid #d9cbb0', borderRadius: '12px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
+                <div style={{ minWidth: '150px', textAlign: 'center', borderRight: subScores.length > 0 ? '1px solid #e8dcc4' : 'none', paddingRight: subScores.length > 0 ? '2rem' : 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <h3 style={{ fontSize: '3rem', fontWeight: '800', color: '#14291c', margin: '0 0 5px 0' }}>{displayScore}</h3>
                     <div style={{ display: 'flex', justifyContent: 'center', color: '#FCD34D', gap: '2px', marginBottom: '5px' }}>
-                        {[...Array(5)].map((_, i) => <Star key={i} size={16} fill={i < Math.floor(college.rating || 4) ? "#FCD34D" : "transparent"} color={i < Math.floor(college.rating || 4) ? "#FCD34D" : "#CBD5E1"} />)}
+                        {[...Array(5)].map((_, i) => (
+                            <Star key={i} size={16} fill={i < Math.floor(Number(displayScore)) ? "#FCD34D" : "transparent"} color={i < Math.floor(Number(displayScore)) ? "#FCD34D" : "#d9cbb0"} />
+                        ))}
                     </div>
-                    <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: '600' }}>Based on 124 reviews</span>
+                    <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: '600' }}>
+                        Based on {totalReviews} verified {totalReviews === 1 ? 'review' : 'reviews'}
+                    </span>
                 </div>
 
-                <div style={{ flex: 1, minWidth: '250px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
-                    {[
-                        { label: 'Academics', score: 4.5 },
-                        { label: 'Placements', score: 4.2 },
-                        { label: 'Infrastructure', score: 4.8 },
-                        { label: 'Campus Life', score: 4.0 }
-                    ].map((item, i) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.85rem', fontWeight: '600', color: '#475569' }}>
-                            <span style={{ width: '100px' }}>{item.label}</span>
-                            <div style={{ flex: 1, height: '6px', background: '#F1F5F9', borderRadius: '4px', overflow: 'hidden' }}>
-                                <div style={{ height: '100%', background: '#0F172A', width: `${(item.score / 5) * 100}%` }}></div>
+                {subScores.length > 0 && (
+                    <div style={{ flex: 1, minWidth: '250px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
+                        {subScores.map((item) => (
+                            <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.85rem', fontWeight: '600', color: '#475569' }}>
+                                <span style={{ width: '135px' }}>{item.label}</span>
+                                <div style={{ flex: 1, height: '6px', background: '#e8dcc4', borderRadius: '4px', overflow: 'hidden' }}>
+                                    <div style={{ height: '100%', background: '#14291c', width: `${(item.score / 5) * 100}%` }}></div>
+                                </div>
+                                <span style={{ width: '30px', textAlign: 'right', fontWeight: '800', color: '#14291c' }}>{item.score}</span>
                             </div>
-                            <span style={{ width: '30px', textAlign: 'right', fontWeight: '800', color: '#0F172A' }}>{item.score}</span>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
+                )}
             </div>
 
-            {/* Individual Reviews */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0F172A' }}>Recent Reviews</h3>
-                    <button style={{ background: 'none', border: 'none', color: '#2563EB', fontWeight: '700', fontSize: '0.9rem', cursor: 'pointer' }}>Write a Review</button>
-                </div>
-                
-                {reviews.map((rev, i) => (
-                    <div key={i} style={{ padding: '1.5rem', background: '#ffffff', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#14291c', margin: '0 0 0.5rem 0' }}>
+                    Recent Reviews
+                </h3>
+
+                {reviews.map((rev) => (
+                    <div key={rev.id} style={{ padding: '1.5rem', background: '#ffffff', borderRadius: '12px', border: '1px solid #d9cbb0' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', gap: '1rem', alignItems: 'flex-start' }}>
                             <div>
-                                <h4 style={{ margin: '0 0 2px 0', fontSize: '1rem', fontWeight: '800', color: '#0F172A' }}>{rev.name}</h4>
-                                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: '600' }}>{rev.year}</span>
+                                <h4 style={{ margin: '0 0 2px 0', fontSize: '1rem', fontWeight: '800', color: '#14291c' }}>
+                                    Verified {rev.reviewer_role || 'Student'}
+                                </h4>
+                                <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: '600' }}>
+                                    {[rev.course_name, rev.year_of_study_or_graduation].filter(Boolean).join(' · ') || 'Registered Program'}
+                                </span>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#F0FDF4', color: '#16A34A', padding: '4px 8px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: '800' }}>
-                                <Star size={12} fill="currentColor" /> {rev.rating}
+                                <Star size={12} fill="currentColor" /> {rev.rating_score}
                             </div>
                         </div>
-                        <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.6', margin: '0 0 1rem 0' }}>"{rev.text}"</p>
-                        <div style={{ display: 'flex', gap: '1rem' }}>
-                            <button style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', color: '#64748B', fontSize: '0.8rem', fontWeight: '600', cursor: 'pointer' }}>
-                                <ThumbsUp size={14} /> Helpful ({rev.helpful})
-                            </button>
-                            <button style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', color: '#64748B', fontSize: '0.8rem', fontWeight: '600', cursor: 'pointer' }}>
-                                <MessageSquare size={14} /> Comment
-                            </button>
-                        </div>
+                        <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.6', margin: 0 }}>
+                            {rev.review_text}
+                        </p>
                     </div>
                 ))}
             </div>
-            
-            <button style={{ width: '100%', padding: '12px', marginTop: '1.5rem', background: '#F8FAFC', border: '1px solid #E2E8F0', color: '#0F172A', fontWeight: '700', borderRadius: '8px', cursor: 'pointer' }}>
-                View All Reviews
-            </button>
         </div>
     );
 }

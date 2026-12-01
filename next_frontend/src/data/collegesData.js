@@ -27,18 +27,20 @@ export const coursePrograms = [
 ];
 
 export const states = [
-    'All States', 'Delhi NCR', 'Maharashtra', 'Karnataka', 'Tamil Nadu', 'Telangana', 'West Bengal', 'Rajasthan', 'Gujarat', 'Jharkhand'
+    'All States', 'Kerala', 'Karnataka', 'Tamil Nadu', 'Maharashtra', 'Delhi', 'Uttar Pradesh', 'Telangana', 'West Bengal', 'Rajasthan', 'Gujarat', 'Jharkhand'
 ];
 
 export const citiesByState = {
-    'Delhi NCR': ['New Delhi', 'Sonipat'],
-    'Maharashtra': ['Pune', 'Mumbai'],
-    'Karnataka': ['Bangalore', 'Manipal'],
-    'Tamil Nadu': ['Chennai', 'Vellore', 'Tiruchirappalli', 'Puducherry'],
+    'Kerala': ['Kochi', 'Trivandrum', 'Kozhikode', 'Thrissur'],
+    'Delhi': ['New Delhi'],
+    'Maharashtra': ['Pune', 'Mumbai', 'Nagpur'],
+    'Karnataka': ['Bangalore', 'Mangalore', 'Manipal', 'Mysuru'],
+    'Tamil Nadu': ['Chennai', 'Coimbatore', 'Vellore', 'Tiruchirappalli'],
     'Telangana': ['Hyderabad'],
     'West Bengal': ['Kolkata'],
-    'Rajasthan': ['Pilani'],
-    'Gujarat': ['Ahmedabad'],
+    'Uttar Pradesh': ['Noida', 'Lucknow', 'Kanpur'],
+    'Rajasthan': ['Jaipur', 'Pilani'],
+    'Gujarat': ['Ahmedabad', 'Gandhinagar'],
     'Jharkhand': ['Jamshedpur']
 };
 

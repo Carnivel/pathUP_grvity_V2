@@ -72,7 +72,7 @@ const CompareModal = ({ colleges: initialColleges = [], onClose, onRemoveCollege
                 <div className="compare-modal-header">
                     <h2>
                         College Comparison 
-                        <span className="badge">{comparedColleges.length}/4</span>
+                        <span className="badge">{comparedColleges.length}/5</span>
                     </h2>
                     <button 
                         className="btn-close-modal" 
@@ -330,7 +330,7 @@ const CompareModal = ({ colleges: initialColleges = [], onClose, onRemoveCollege
                                 {/* Facilities Section Header */}
                                 {allFacilities.length > 0 && (
                                     <tr style={{ background: 'var(--color-bg)' }}>
-                                        <td colSpan={comparedColleges.length + 1} style={{ fontWeight: 700, padding: '10px 16px', background: 'rgba(79, 70, 229, 0.05)', color: 'var(--color-primary)' }}>
+                                        <td colSpan={comparedColleges.length + 1} style={{ fontWeight: 700, padding: '10px 16px', background: 'rgba(31, 61, 43, 0.05)', color: 'var(--color-primary)' }}>
                                             Campus Facilities Comparison
                                         </td>
                                     </tr>

@@ -1,6 +1,6 @@
 .footer {
-    background-color: var(--color-surface);
-    border-top: 1px solid var(--color-border);
+    background-color: #e8dcc4;
+    border-top: 1px solid #d2c2a3;
     padding-top: var(--spacing-4xl);
     margin-top: auto;
 }
@@ -25,8 +25,8 @@
     font-family: var(--font-family-heading);
     font-size: 1.75rem;
     font-weight: 800;
-    color: #1E3A8A;
-    /* Rich Navy Blue */
+    color: #1f3d2b;
+    /* Forest Green */
     margin-bottom: var(--spacing-md);
 }
 

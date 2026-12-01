@@ -49,15 +49,15 @@ const CareerPaths = () => {
 
                         <div className="career-stats-row">
                             <div className="career-stat-card">
-                                <div className="stat-icon" style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5' }}><Target size={24} /></div>
+                                <div className="stat-icon" style={{ background: 'rgba(31, 61, 43,0.1)', color: '#1f3d2b' }}><Target size={24} /></div>
                                 <div><strong>70+</strong><span>Career Paths</span></div>
                             </div>
                             <div className="career-stat-card">
-                                <div className="stat-icon" style={{ background: 'rgba(6,182,212,0.1)', color: '#06B6D4' }}><Users size={24} /></div>
+                                <div className="stat-icon" style={{ background: 'rgba(46, 89, 64,0.1)', color: '#2e5940' }}><Users size={24} /></div>
                                 <div><strong>1M+</strong><span>Students Guided</span></div>
                             </div>
                             <div className="career-stat-card">
-                                <div className="stat-icon" style={{ background: 'rgba(244,63,94,0.1)', color: '#F43F5E' }}><TrendingUp size={24} /></div>
+                                <div className="stat-icon" style={{ background: 'rgba(166, 124, 82,0.1)', color: '#a67c52' }}><TrendingUp size={24} /></div>
                                 <div><strong>95%</strong><span>Satisfaction Rate</span></div>
                             </div>
                         </div>

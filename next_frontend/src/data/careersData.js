@@ -10,7 +10,7 @@ export const careerCategories = [
 
 export const careers = [
     {
-        id: 1, title: 'Software Engineering', category: 'tech', icon: 'code', color: '#4F46E5',
+        id: 1, title: 'Software Engineering', category: 'tech', icon: 'code', color: '#1f3d2b',
         description: 'Design, develop, and maintain software applications and systems.',
         avgSalary: '₹8-25 LPA', growth: 'Very High',
         topRoles: ["Full Stack Developer","Backend Engineer"], futureRoles: ["System Architect","CTO"], skills: ["JavaScript/TypeScript","React/Next.js","Node.js","SQL/NoSQL Databases","System Design","Git & Version Control","Unit Testing","API Development","Cloud Basics (AWS/Azure)","Agile Methodology"],
@@ -52,7 +52,7 @@ export const careers = [
         relatedCareers: ["Cloud Architect", "Data Scientist", "DevOps Engineer"]
     },
     {
-        id: 10, title: 'Cyber Security', category: 'tech', icon: 'shieldcheck', color: '#3B82F6',
+        id: 10, title: 'Cyber Security', category: 'tech', icon: 'shieldcheck', color: '#1f3d2b',
         description: 'Protect organizations from cyber threats and secure networks.',
         avgSalary: '₹9-25 LPA', growth: 'Very High',
         topRoles: ["Security Analyst","Ethical Hacker"], futureRoles: ["Chief Information Security Officer","Security Director"], skills: ["Network Security","Penetration Testing","Cryptography","Incident Response","SIEM Tools","Firewall Configuration","Risk Assessment","Ethical Hacking","Python Scripting","Compliance Standards (ISO 27001, GDPR)"],
@@ -94,7 +94,7 @@ export const careers = [
         relatedCareers: ["Network Engineer", "Cloud Architect", "Blockchain Developer"]
     },
     {
-        id: 101, title: 'Cloud Architect', category: 'tech', icon: 'cloud', color: '#0EA5E9',
+        id: 101, title: 'Cloud Architect', category: 'tech', icon: 'cloud', color: '#2e5940',
         description: 'Design and manage robust cloud infrastructure and deployment strategies.',
         avgSalary: '₹12-30 LPA', growth: 'Very High',
         topRoles: ["Cloud Engineer","Solutions Architect"], futureRoles: ["Head of Cloud Infrastructure","Cloud Strategy Director"], skills: ["Cloud Architecture (AWS/Azure/GCP)","Kubernetes/Docker","Infrastructure as Code (Terraform)","Serverless Computing","Cloud Security","Cost Optimization","Linux Administration","Networking Fundamentals","Database Migration","Microservices Architecture"],
@@ -178,7 +178,7 @@ export const careers = [
         relatedCareers: ["Software Engineering", "Cyber Security", "Fintech Analyst"]
     },
     {
-        id: 103, title: 'Game Developer', category: 'tech', icon: 'gamepad', color: '#8B5CF6',
+        id: 103, title: 'Game Developer', category: 'tech', icon: 'gamepad', color: '#2e5940',
         description: 'Create interactive video games for mobile, PC, and consoles.',
         avgSalary: '₹6-20 LPA', growth: 'Moderate',
         topRoles: ["Unity Developer","Unreal Engineer"], futureRoles: ["Gaming Studio Director","Lead Game Engine Architect"], skills: ["C++/C#","Unity/Unreal Engine","3D Mathematics","Physics Engines","Game AI","Graphics Programming (OpenGL/DirectX)","Multiplayer Networking","Asset Optimization","UI/UX Implementation","Version Control (Perforce/Git)"],
@@ -262,7 +262,7 @@ export const careers = [
         relatedCareers: ["Cloud Architect", "Software Engineering", "Cyber Security"]
     },
     {
-        id: 105, title: 'IoT Developer', category: 'tech', icon: 'cpu', color: '#6366F1',
+        id: 105, title: 'IoT Developer', category: 'tech', icon: 'cpu', color: '#2e5940',
         description: 'Develop software for interconnected smart devices and sensors.',
         avgSalary: '₹7-22 LPA', growth: 'High',
         topRoles: ["IoT Architect","Embedded Engineer"], futureRoles: ["Director of IoT Solutions","Hardware/Software Architect"], skills: ["Embedded C/C++","Microcontrollers (Arduino/Raspberry Pi)","IoT Protocols (MQTT/CoAP)","Hardware Design","Wireless Communication (BLE/WiFi/Zigbee)","Edge Computing","Real-time Operating Systems (RTOS)","Sensor Integration","Cloud IoT Platforms","Data Security"],
@@ -346,7 +346,7 @@ export const careers = [
         relatedCareers: ["Game Developer", "UI/UX Designer", "3D Modeler"]
     },
     {
-        id: 107, title: 'Network Engineer', category: 'tech', icon: 'wifi', color: '#3B82F6',
+        id: 107, title: 'Network Engineer', category: 'tech', icon: 'wifi', color: '#1f3d2b',
         description: 'Set up, administer, and upgrade organizational computer networks.',
         avgSalary: '₹5-15 LPA', growth: 'Moderate',
         topRoles: ["Network Administrator","Systems Engineer"], futureRoles: ["Network Architecture Director","VP of IT Infrastructure"], skills: ["Routing and Switching (Cisco/Juniper)","Network Protocols (TCP/IP, BGP, OSPF)","Firewall Administration","VPN Configuration","Network Troubleshooting","Load Balancing","Cloud Networking","Network Security","SD-WAN","Wireshark/Packet Analysis"],
@@ -472,7 +472,7 @@ export const careers = [
         relatedCareers: ["Software Engineering", "Product Manager", "DevOps Engineer"]
     },
     {
-        id: 2, title: 'Medicine & Surgery', category: 'medical', icon: 'stethoscope', color: '#06B6D4',
+        id: 2, title: 'Medicine & Surgery', category: 'medical', icon: 'stethoscope', color: '#2e5940',
         description: 'Diagnose and treat patients, conduct research, and improve public health.',
         avgSalary: '₹10-30 LPA', growth: 'High',
         topRoles: ["General Surgeon","Specialist Doctor"], futureRoles: ["Hospital Director","Medical Researcher"], skills: ["Clinical Diagnosis","Surgical Procedures","Patient Care","Medical Ethics","Pharmacology","Emergency Response","Anatomy & Physiology","Team Leadership","Scientific Research","Stress Management"],
@@ -506,7 +506,7 @@ export const careers = [
         industriesHiring: ["Hospitals","Nursing Homes","Home Healthcare","Schools","Corporate Clinics"]
     },
     {
-        id: 201, title: 'Dentistry', category: 'medical', icon: 'smile', color: '#0EA5E9',
+        id: 201, title: 'Dentistry', category: 'medical', icon: 'smile', color: '#2e5940',
         description: 'Diagnose and treat conditions related to the teeth, gums, and mouth.',
         avgSalary: '₹5-15 LPA', growth: 'Moderate',
         topRoles: ["Dentist","Orthodontist"], futureRoles: ["Clinic Owner","Maxillofacial Surgeon"], skills: ["Dental Surgery & Extraction","Orthodontics Basics","Preventive Dental Care","Endodontics (Root Canals)","Prosthodontics","Dental Radiography","Local Anesthesia","Patient Communication","Clinic Management","Manual Dexterity"],
@@ -574,7 +574,7 @@ export const careers = [
         industriesHiring: ["Veterinary Clinics","Zoos & Wildlife Sanctuaries","Agriculture","Research","Animal Shelters"]
     },
     {
-        id: 205, title: 'Clinical Psychology', category: 'medical', icon: 'brain', color: '#8B5CF6',
+        id: 205, title: 'Clinical Psychology', category: 'medical', icon: 'brain', color: '#2e5940',
         description: 'Assess, diagnose, and treat mental illness and psychological disorders.',
         avgSalary: '₹4-15 LPA', growth: 'Very High',
         topRoles: ["Clinical Psychologist","Therapist"], futureRoles: ["Chief Psychologist","Mental Health Program Director"], skills: ["Psychological Assessment","Cognitive Behavioral Therapy (CBT)","Counseling Techniques","Crisis Intervention","Active Listening","Empathy & Boundary Setting","Diagnosis of Mental Disorders","Treatment Planning","Research Methods","Ethics in Psychology"],
@@ -608,7 +608,7 @@ export const careers = [
         industriesHiring: ["Hospitals","Sports Teams","Fitness Centers","Food Industry","Public Health"]
     },
     {
-        id: 207, title: 'Biomedical Engineering', category: 'medical', icon: 'microscope', color: '#3B82F6',
+        id: 207, title: 'Biomedical Engineering', category: 'medical', icon: 'microscope', color: '#1f3d2b',
         description: 'Design medical devices, prosthetics, and healthcare software.',
         avgSalary: '₹5-15 LPA', growth: 'High',
         topRoles: ["Biomedical Engineer","R&D Engineer"], futureRoles: ["VP of Medical Devices R&D","Chief Innovation Officer"], skills: ["Biomechanics","Medical Device Design","Regulatory Compliance (FDA/CE)","Signal Processing","Biomaterials Base","CAD & 3D Modeling","Prototyping","Quality Assurance","Physiology","Embedded Systems Basics"],
@@ -659,7 +659,7 @@ export const careers = [
         industriesHiring: ["Hospitals","Government Agencies","NGOs","Health Insurance","Consulting"]
     },
     {
-        id: 3, title: 'Business & Management', category: 'business', icon: 'barchart', color: '#F43F5E',
+        id: 3, title: 'Business & Management', category: 'business', icon: 'barchart', color: '#a67c52',
         description: 'Lead teams, manage projects, and drive strategy.',
         avgSalary: '₹12-35 LPA', growth: 'High',
         topRoles: ["CEO / General Manager","Management Consultant"], futureRoles: ["Chief Executive Officer","Venture Capitalist"], skills: ["Strategic Planning","Financial Analysis","Team Leadership","Public Speaking","Negotiation","Marketing Strategy","Operational Efficiency","Data-Driven Decision Making","Project Management","Change Management"],
@@ -710,7 +710,7 @@ export const careers = [
         industriesHiring: ["Investment Banks","Private Equity","Venture Capital","Hedge Funds","Corporate Strategy"]
     },
     {
-        id: 301, title: 'Human Resources (HR)', category: 'business', icon: 'users', color: '#8B5CF6',
+        id: 301, title: 'Human Resources (HR)', category: 'business', icon: 'users', color: '#2e5940',
         description: 'Recruit top talent, manage employee relations.',
         avgSalary: '₹5-18 LPA', growth: 'Moderate',
         topRoles: ["HR Manager","Talent Lead"], futureRoles: ["Chief Human Resources Officer (CHRO)","VP of People"], skills: ["Talent Acquisition","Employee Relations","Performance Management","Employment Law & Compliance","Compensation & Benefits","HRIS Software (Workday)","Conflict Resolution","Organizational Development","Diversity & Inclusion","Onboarding Strategies"],
@@ -761,7 +761,7 @@ export const careers = [
         industriesHiring: ["SaaS & Tech","Real Estate","Pharmaceuticals","Manufacturing","Financial Services"]
     },
     {
-        id: 304, title: 'Project Management', category: 'business', icon: 'clipboard', color: '#06B6D4',
+        id: 304, title: 'Project Management', category: 'business', icon: 'clipboard', color: '#2e5940',
         description: 'Plan, execute, and deliver cross-functional projects.',
         avgSalary: '₹10-25 LPA', growth: 'High',
         topRoles: ["Scrum Master","Project Manager"], futureRoles: ["Head of PMO","VP of Operations"], skills: ["Agile/Scrum Frameworks","Project Scheduling & Budgeting","Risk Management","Stakeholder Management","Resource Allocation","Project Management Tools (Jira, Asana)","Quality Assurance","Scope Management","Team Leadership","Conflict Resolution"],
@@ -812,7 +812,7 @@ export const careers = [
         industriesHiring: ["Private Banks","Wealth Management Firms","Family Offices","Asset Management"]
     },
     {
-        id: 307, title: 'Actuarial Science', category: 'business', icon: 'bar-chart', color: '#6366F1',
+        id: 307, title: 'Actuarial Science', category: 'business', icon: 'bar-chart', color: '#2e5940',
         description: 'Analyze financial risk for insurance and pensions.',
         avgSalary: '₹10-30 LPA', growth: 'Moderate',
         topRoles: ["Actuary","Risk Analyst"], futureRoles: ["Chief Risk Officer","Chief Actuary"], skills: ["Probability & Statistics","Financial Risk Modeling","Insurance Mathematics","VBA / R / Python","Data Analysis","Predictive Modeling","Regulatory Frameworks","Financial Reporting","Problem Solving","Attention to Detail"],
@@ -829,7 +829,7 @@ export const careers = [
         industriesHiring: ["Insurance Providers","Consulting Firms","Government","Pension Funds","Investment Banks"]
     },
     {
-        id: 308, title: 'Management Consulting', category: 'business', icon: 'lightbulb', color: '#F43F5E',
+        id: 308, title: 'Management Consulting', category: 'business', icon: 'lightbulb', color: '#a67c52',
         description: 'Help organizations solve issues, create value, and maximize growth.',
         avgSalary: '₹12-40 LPA', growth: 'High',
         topRoles: ["Strategy Consultant","Consultant"], futureRoles: ["Senior Partner","Global Practice Head"], skills: ["Problem Structuring (MECE)","Financial Modeling","Market Analysis","Client Presentation & Storytelling","Data Analysis","Process Improvement","Strategic Planning","Change Management","Stakeholder Interactions","Advanced PowerPoint & Excel"],
@@ -846,7 +846,7 @@ export const careers = [
         industriesHiring: ["Strategy Consulting (MBB)","Big 4 Accounting","Boutique Advisory Firms","Corporate Strategy"]
     },
     {
-        id: 4, title: 'UX/UI Design', category: 'creative', icon: 'palette', color: '#8B5CF6',
+        id: 4, title: 'UX/UI Design', category: 'creative', icon: 'palette', color: '#2e5940',
         description: 'Create intuitive, beautiful digital experiences.',
         avgSalary: '₹6-20 LPA', growth: 'Very High',
         topRoles: ["Product Designer","UI Specialist"], futureRoles: ["Design Director","Head of Experience"], skills: ["Figma / Adobe XD","User Research","Wireframing & Prototyping","Visual Design","Information Architecture","Interaction Design","Accessibility Standards","Usability Testing","Collaboration with Engineers","Product Strategy"],
@@ -863,7 +863,7 @@ export const careers = [
         industriesHiring: ["Tech & Software","Agencies","E-commerce","Fintech","Media"]
     },
     {
-        id: 11, title: 'Architecture & Urban Planning', category: 'creative', icon: 'building', color: '#6366F1',
+        id: 11, title: 'Architecture & Urban Planning', category: 'creative', icon: 'building', color: '#2e5940',
         description: 'Design buildings and master-plan cities sustainably.',
         avgSalary: '₹5-18 LPA', growth: 'Moderate',
         topRoles: ["Architect","Urban Planner"], futureRoles: ["Principal Architect","City Planning Director"], skills: ["Architectural Design","CAD / AutoCAD / Revit","Urban Planning Regulations","3D Rendering (Lumion/V-Ray)","Building Codes & Zoning","Sustainable Design (LEED)","Project Management","Structural Fundamentals","Client Presentations","Spatial Awareness"],
@@ -914,7 +914,7 @@ export const careers = [
         industriesHiring: ["Advertising","Publishing","Corporate Marketing","Tech Startups","Freelance"]
     },
     {
-        id: 402, title: 'Animation & VFX', category: 'creative', icon: 'video', color: '#3B82F6',
+        id: 402, title: 'Animation & VFX', category: 'creative', icon: 'video', color: '#1f3d2b',
         description: 'Create visual effects and animations for movies and games.',
         avgSalary: '₹4-15 LPA', growth: 'High',
         topRoles: ["VFX Artist","3D Animator"], futureRoles: ["VFX Supervisor","Animation Studio Head"], skills: ["2D/3D Animation","Maya / Blender / After Effects","Motion Graphics","Compositing","Storyboarding","Character Rigging","Lighting & Texturing","Visual Effects (VFX)","Physics & Anatomy for Animation","Rendering Pipelines"],
@@ -931,7 +931,7 @@ export const careers = [
         industriesHiring: ["Film & TV","Gaming","Advertising","Architecture","Education"]
     },
     {
-        id: 403, title: 'Fashion Design', category: 'creative', icon: 'scissors', color: '#F43F5E',
+        id: 403, title: 'Fashion Design', category: 'creative', icon: 'scissors', color: '#a67c52',
         description: 'Design clothing ranges and accessories.',
         avgSalary: '₹4-20 LPA', growth: 'Moderate',
         topRoles: ["Fashion Designer","Stylist"], futureRoles: ["Creative Director of Fashion House","Lead Apparel Designer"], skills: ["Garment Construction","Pattern Making","Textile Knowledge","Fashion Illustration","Trend Forecasting","Adobe Illustrator for Fashion","Sewing Techniques","Brand Development","Sourcing & Manufacturing","Retail Math"],
@@ -965,7 +965,7 @@ export const careers = [
         industriesHiring: ["Interior Design Firms","Real Estate","Hospitality","Retail","Corporate Workspaces"]
     },
     {
-        id: 405, title: 'Product Design', category: 'creative', icon: 'box', color: '#0EA5E9',
+        id: 405, title: 'Product Design', category: 'creative', icon: 'box', color: '#2e5940',
         description: 'Design physical products from electronics to furniture.',
         avgSalary: '₹6-18 LPA', growth: 'High',
         topRoles: ["Industrial Designer","CMF Designer"], futureRoles: ["VP of Product Design","Head of Industrial Design"], skills: ["3D CAD Modeling (SolidWorks/Fusion 360)","Design for Manufacturing (DFM)","Prototyping","Ergonomics","Material Science","Human-Centered Design","User Research","Aesthetics & Form","Rendering","Lifecycle Analysis"],
@@ -999,7 +999,7 @@ export const careers = [
         industriesHiring: ["Film Production","Advertising","Media & Journalism","Events","Freelance"]
     },
     {
-        id: 407, title: 'Copywriting & Advertising', category: 'creative', icon: 'type', color: '#8B5CF6',
+        id: 407, title: 'Copywriting & Advertising', category: 'creative', icon: 'type', color: '#2e5940',
         description: 'Write persuasive copy for ad campaigns and brands.',
         avgSalary: '₹4-15 LPA', growth: 'High',
         topRoles: ["Creative Director","Senior Copywriter"], futureRoles: ["Creative Group Head","Chief Creative Officer"], skills: ["Persuasive Writing","SEO Copywriting","Brand Voice Consistency","Ad Concepting","A/B Testing Copy","Market Research","Editing & Proofreading","Social Media Copy","Creative Strategy","Consumer Psychology"],
@@ -1050,7 +1050,7 @@ export const careers = [
         industriesHiring: ["Law Firms","Corporate Counsel","Government","NGOs","Judiciary"]
     },
     {
-        id: 501, title: 'Cyber Law & Data Privacy', category: 'law', icon: 'shield', color: '#3B82F6',
+        id: 501, title: 'Cyber Law & Data Privacy', category: 'law', icon: 'shield', color: '#1f3d2b',
         description: 'Advise on data protection, tech compliance, and cyber crimes.',
         avgSalary: '₹8-22 LPA', growth: 'Very High',
         topRoles: ["Privacy Counsel","Cyber Lawyer"], futureRoles: ["Chief Privacy Officer","Technology Policy Director"], skills: ["Data Privacy Laws (GDPR, CCPA)","Cybersecurity Frameworks","Technology Contracts","Incident Response Counseling","Risk Assessment","Intellectual Property Basics","Compliance Auditing","Policy Drafting","Cloud Computing Law","Breach Notification Procedures"],
@@ -1067,7 +1067,7 @@ export const careers = [
         industriesHiring: ["Tech Giants","Law Firms","Government agencies","Cybersecurity Firms","Fintech"]
     },
     {
-        id: 502, title: 'Intellectual Property (IP)', category: 'law', icon: 'file-text', color: '#8B5CF6',
+        id: 502, title: 'Intellectual Property (IP)', category: 'law', icon: 'file-text', color: '#2e5940',
         description: 'Protect patents, trademarks, copyrights, and trade secrets.',
         avgSalary: '₹8-20 LPA', growth: 'High',
         topRoles: ["Patent Attorney","IP Consultant"], futureRoles: ["Head of IP Strategy","Patent Office Director"], skills: ["Patent Prosecution","Trademark Registration","Copyright Law","IP Litigation","Licensing Agreements","Technical Background (Science/Engineering)","Prior Art Searching","Trade Secrets","Drafting Patent Claims","Negotiation"],
@@ -1101,7 +1101,7 @@ export const careers = [
         industriesHiring: ["Top-Tier Law Firms","Investment Banks","Private Equity","Fortune 500 Companies"]
     },
     {
-        id: 504, title: 'Taxation Law', category: 'law', icon: 'percent', color: '#F43F5E',
+        id: 504, title: 'Taxation Law', category: 'law', icon: 'percent', color: '#a67c52',
         description: 'Navigate complex tax codes to advise corporations.',
         avgSalary: '₹10-30 LPA', growth: 'Moderate',
         topRoles: ["Tax Consultant","Tax Litigator"], futureRoles: ["Partner (Tax Practice)","Director of Revenue"], skills: ["Corporate Tax Law","International Taxation","Tax Planning & Strategy","Estate Planning","IRS Audit Defense","Accounting Principles","Compliance","Tax Litigation","Wealth Management Law","Detail Orientation"],
@@ -1118,7 +1118,7 @@ export const careers = [
         industriesHiring: ["Audit Firms (Big 4)","Law Firms","Government Revenue Services","Large Corporations"]
     },
     {
-        id: 505, title: 'International & Human Rights Law', category: 'law', icon: 'globe', color: '#0EA5E9',
+        id: 505, title: 'International & Human Rights Law', category: 'law', icon: 'globe', color: '#2e5940',
         description: 'Work with NGOs, UN, and governments on treaties and human rights.',
         avgSalary: '₹5-15 LPA', growth: 'Low',
         topRoles: ["Human Rights Advocate","Policy Advisor"], futureRoles: ["UN Legal Advisor","International Court Judge"], skills: ["International Treaties","Human Rights Advocacy","Diplomacy","Public International Law","Immigration Law","Policy Analysis","Cross-Cultural Communication","NGO Operations","Foreign Languages","Dispute Resolution (Arbitration)"],
@@ -1186,7 +1186,7 @@ export const careers = [
         industriesHiring: ["Government","High Courts","Supreme Court","District Courts"]
     },
     {
-        id: 509, title: 'Sports & Entertainment Law', category: 'law', icon: 'music', color: '#6366F1',
+        id: 509, title: 'Sports & Entertainment Law', category: 'law', icon: 'music', color: '#2e5940',
         description: 'Negotiate contracts for athletes, musicians, and production houses.',
         avgSalary: '₹6-25 LPA', growth: 'Moderate',
         topRoles: ["Entertainment Counsel","Sports Agent"], futureRoles: ["Sports Agency Director","Head of Entertainment Law"], skills: ["Contract Negotiation","IP & Trademark Law","Talent Representation","Endorsement Deals","Media Rights","Labor Law (Unions/Players Assoc.)","Dispute Resolution","Public Relations","Brand Protection","Entertainment Industry Knowledge"],
@@ -1237,7 +1237,7 @@ export const careers = [
         industriesHiring: ["Tech & FAANG","Finance","Healthcare","E-commerce","Consulting"]
     },
     {
-        id: 601, title: 'Data Analytics', category: 'data', icon: 'bar-chart', color: '#3B82F6',
+        id: 601, title: 'Data Analytics', category: 'data', icon: 'bar-chart', color: '#1f3d2b',
         description: 'Analyze historical data to discover trends and empower business decisions.',
         avgSalary: '₹6-15 LPA', growth: 'Very High',
         topRoles: ["Data Analyst","BI Analyst"], futureRoles: ["VP of Analytics","Chief Analytics Officer"], skills: ["SQL & NoSQL","Data Visualization (Tableau/PowerBI)","Python/R for Analytics","A/B Testing","Statistical Analysis","Data Cleaning","Business Intelligence","Excel (Advanced)","Storytelling with Data","Metrics & KPIs"],
@@ -1254,7 +1254,7 @@ export const careers = [
         industriesHiring: ["Tech","Retail","Healthcare","Banking","Marketing"]
     },
     {
-        id: 602, title: 'Data Engineering', category: 'data', icon: 'layers', color: '#8B5CF6',
+        id: 602, title: 'Data Engineering', category: 'data', icon: 'layers', color: '#2e5940',
         description: 'Build pipelines to ingest, store, and process big data.',
         avgSalary: '₹12-28 LPA', growth: 'Very High',
         topRoles: ["Data Engineer","Big Data Architect"], futureRoles: ["Head of Data Infrastructure","VP of Data Engineering"], skills: ["Data Pipelines (ETL/ELT)","Apache Spark/Kafka","Cloud Data Warehouses (Snowflake/BigQuery)","Python/Java/Scala","SQL Optimization","Data Modeling","Airflow/Orchestration","Database Administration","CI/CD","Data Security"],
@@ -1271,7 +1271,7 @@ export const careers = [
         industriesHiring: ["Cloud Tech Companies","Large Enterprises","Fintech","Streaming Services"]
     },
     {
-        id: 603, title: 'Generative AI Engineering', category: 'data', icon: 'zap', color: '#F43F5E',
+        id: 603, title: 'Generative AI Engineering', category: 'data', icon: 'zap', color: '#a67c52',
         description: 'Develop applications using Large Language Models (LLMs).',
         avgSalary: '₹15-40 LPA', growth: 'Extreme',
         topRoles: ["AI Application Engineer","LLM Researcher"], futureRoles: ["Director of AI Research","VP of GenAI Solutions"], skills: ["Large Language Models (LLMs)","Prompt Engineering","Fine-tuning Models","Transformers Architecture","Python (PyTorch/TensorFlow)","Vector Databases (Pinecone, Milvus)","LangChain / LlamaIndex","API Integration","Model Evaluation","AI Safety & Ethics"],
@@ -1305,7 +1305,7 @@ export const careers = [
         industriesHiring: ["Hedge Funds","Investment Banks","Prop Trading Firms","Fintech"]
     },
     {
-        id: 605, title: 'Computer Vision Engineering', category: 'data', icon: 'eye', color: '#0EA5E9',
+        id: 605, title: 'Computer Vision Engineering', category: 'data', icon: 'eye', color: '#2e5940',
         description: 'Train models that enable computers to interpret visual data.',
         avgSalary: '₹12-35 LPA', growth: 'High',
         topRoles: ["CV Engineer","Robotics Researcher"], futureRoles: ["Lead Autonomous Systems Engineer","VP of Computer Vision"], skills: ["Image Processing","Object Detection & Tracking","Deep Learning (PyTorch/TensorFlow)","OpenCV","Convolutional Neural Networks (CNNs)","Python/C++","3D Vision","Edge AI (TensorRT)","Sensor Fusion","Algorithm Optimization"],
@@ -1373,7 +1373,7 @@ export const careers = [
         industriesHiring: ["FMCG Brands","Advertising Agencies","Tech Startups","Consulting Firms"]
     },
     {
-        id: 609, title: 'GIS & Spatial Data Analysis', category: 'data', icon: 'map', color: '#6366F1',
+        id: 609, title: 'GIS & Spatial Data Analysis', category: 'data', icon: 'map', color: '#2e5940',
         description: 'Analyze geographic data for mapping and urban planning.',
         avgSalary: '₹5-16 LPA', growth: 'High',
         topRoles: ["GIS Analyst","Geospatial Engineer"], futureRoles: ["Head of Spatial Data Science","Director of Urban Analytics"], skills: ["Geographic Information Systems (ArcGIS/QGIS)","Spatial Analysis","Python (GeoPandas, GDAL)","Remote Sensing","SQL (PostGIS)","Cartography & Visualization","Data Wrangling","Machine Learning for Spatial Data","Web Mapping (Leaflet)","GPS/GNSS Data Handling"],
@@ -1390,7 +1390,7 @@ export const careers = [
         industriesHiring: ["Logistics (Uber/Zomato)","Urban Planning","Environmental NGOs","Defense/Intelligence"]
     },
     {
-        id: 610, title: 'Business Intelligence Architect', category: 'data', icon: 'layout', color: '#8B5CF6',
+        id: 610, title: 'Business Intelligence Architect', category: 'data', icon: 'layout', color: '#2e5940',
         description: 'Design BI systems to support enterprise decision-making at scale.',
         avgSalary: '₹10-25 LPA', growth: 'High',
         topRoles: ["BI Architect","Enterprise Data Modeler"], futureRoles: ["VP of Business Intelligence","Chief Data Officer"], skills: ["Data Warehousing Design","ETL/ELT Processes","BI Tools (Tableau/Power BI/Looker)","Data Modeling (Star/Snowflake Schemas)","SQL Mastery","Data Governance & Quality","Cloud Platforms","OLAP","Python Scripting","Stakeholder Requirements Gathering"],

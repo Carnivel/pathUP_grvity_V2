@@ -4,7 +4,7 @@ import PageTransition from '../../components/PageTransition';
 import { Search, MapPin, Building2, Filter, Star, BookOpen, GraduationCap, ChevronDown, CheckSquare, Square } from 'lucide-react';
 import { getColleges } from '../../lib/api';
 import { collegeCategories, coursePrograms, states, feeRanges } from '../../data/collegesData';
-import PopularSearches from '../components/colleges/PopularSearches';
+import FinderHeroAndQuickStrips from '../components/colleges/FinderHeroAndQuickStrips';
 import LoadMoreColleges from '../components/colleges/LoadMoreColleges';
 import FilterSidebar from '../components/colleges/FilterSidebar';
 import './CollegeFinder.css'; // Re-use the existing CSS 
@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 export default async function CollegesPage({ searchParams }) {
     // searchParams must be awaited in Next.js 15
     const params = await searchParams;
-    const { name, state, city, stream, course, type, fee, sort } = params || {};
+    const { name, state, city, stream, course, type, fee, accreditation, sort } = params || {};
 
     const queryParams = new URLSearchParams();
     if (name) queryParams.set('name', name);
@@ -29,22 +29,33 @@ export default async function CollegesPage({ searchParams }) {
     if (stream && stream !== 'all') queryParams.set('stream', stream);
     if (course && course !== 'all') queryParams.set('course__degree', course);
     if (type && type !== 'All') queryParams.set('ownership_type', type);
+    if (accreditation) queryParams.set('accreditation', accreditation);
+
+    if (fee === 'under_2l') {
+        queryParams.set('max_tuition_fee', '200000');
+    } else if (fee === '2l_5l') {
+        queryParams.set('min_tuition_fee', '200000');
+        queryParams.set('max_tuition_fee', '500000');
+    } else if (fee === 'above_5l') {
+        queryParams.set('min_tuition_fee', '500000');
+    }
 
     // Since DRF pagination is added, we set the initial limit to 30
     queryParams.set('limit', '30');
     queryParams.set('offset', '0');
 
     const activeSort = sort || 'rating';
-    // Let backend handle sorting (if FilterSet allows `ordering`, otherwise DRF handles it automatically 
-    // if ordering_backends are enabled, or you can implement it in the view's get_queryset)
     if (activeSort === 'rating') queryParams.set('ordering', '-rating');
+    if (activeSort === 'name') queryParams.set('ordering', 'name');
+    if (activeSort === 'oldest') queryParams.set('ordering', 'established_year');
     if (activeSort === 'feeLowHigh') {
-        queryParams.set('ordering', 'offered_courses__tuition_fee');
-        queryParams.set('offered_courses__tuition_fee__gt', '0'); // Ignore zero fee/empty courses for low-to-high
+        queryParams.set('ordering', 'min_fee');
+        queryParams.set('offered_courses__tuition_fee__gt', '0');
     }
 
     // Fetch from backend
     const apiData = await getColleges(queryParams.toString()) || {};
+    const isCatalogUnavailable = Boolean(apiData._offline || apiData._error);
     // Extract results depending on whether the response is paginated
     const collegesList = apiData.results ? apiData.results : (Array.isArray(apiData) ? apiData : []);
     const totalCount = apiData.count || collegesList.length;
@@ -53,15 +64,16 @@ export default async function CollegesPage({ searchParams }) {
     return (
         <PageTransition>
             <div className="college-finder-page">
-                {/* Header */}
-                <section className="finder-header">
-                    <div className="container">
-                        <h1 className="text-gradient">Discover Top Colleges</h1>
-                        <p className="subtitle">Find the best institutions tailored precisely to your ambitions.</p>
-                    </div>
-                </section>
-
-                <PopularSearches />
+                <FinderHeroAndQuickStrips
+                    totalCount={totalCount}
+                    name={name}
+                    state={state}
+                    city={city}
+                    stream={stream}
+                    type={type}
+                    fee={fee}
+                    sort={activeSort}
+                />
 
                 <div className="container">
                     <div className="finder-layout">
@@ -74,6 +86,8 @@ export default async function CollegesPage({ searchParams }) {
                             course={course}
                             type={type}
                             fee={fee}
+                            accreditation={accreditation}
+                            sort={activeSort}
                         />
 
                         {/* RIGHT MAIN CONTENT: Results */}
@@ -90,19 +104,28 @@ export default async function CollegesPage({ searchParams }) {
                                         {course && <input type="hidden" name="course" value={course} />}
                                         {type && <input type="hidden" name="type" value={type} />}
                                         {fee && <input type="hidden" name="fee" value={fee} />}
+                                        {accreditation && <input type="hidden" name="accreditation" value={accreditation} />}
                                         
                                         <label>Sort by:</label>
                                         <select name="sort" className="sort-select" defaultValue={activeSort}>
                                             <option value="rating">Highest Rating</option>
-                                            <option value="relevance">Relevance</option>
-                                            <option value="feeLowHigh">Lowest Fee</option>
+                                            <option value="feeLowHigh">Fees (Low → High)</option>
+                                            <option value="name">Name A–Z</option>
+                                            <option value="oldest">Oldest First</option>
                                         </select>
                                         <button type="submit" className="btn-secondary" style={{ padding: '6px 12px', fontSize: '12px' }}>Sort</button>
                                     </form>
                                 </div>
                             </div>
 
-                            {collegesList.length === 0 ? (
+                            {isCatalogUnavailable ? (
+                                <div className="no-results">
+                                    <Building2 size={48} className="no-res-icon" />
+                                    <h3>College Catalog Temporarily Unavailable</h3>
+                                    <p>We could not connect to the catalog backend right now. Please refresh shortly.</p>
+                                    <Link href="/colleges" className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-block', marginTop: '15px' }}>Retry</Link>
+                                </div>
+                            ) : collegesList.length === 0 ? (
                                 <div className="no-results">
                                     <Building2 size={48} className="no-res-icon" />
                                     <h3>No Colleges Found</h3>

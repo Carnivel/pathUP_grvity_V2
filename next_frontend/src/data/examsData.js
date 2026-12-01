@@ -5,8 +5,7 @@ export const examCategories = [
     { id: 'management', label: 'Management' },
     { id: 'law', label: 'Law' },
     { id: 'design', label: 'Design' },
-    { id: 'civil', label: 'Civil Services' },
-    { id: 'study_abroad', label: 'Study Abroad' }
+    { id: 'civil', label: 'Civil Services' }
 ];
 
 export const examsData = [
@@ -70,7 +69,7 @@ export const examsData = [
         eligibility: 'Class 12 with PCM/PCB (min 45%)',
         mode: 'Computer Based Test',
         registrations: '3.5 Lakh+',
-        color: '#2563EB',
+        color: '#1f3d2b',
         fees: '₹600 - ₹1200',
         about: 'Andhra Pradesh Engineering, Agriculture and Pharmacy Common Entrance Test (AP EAPCET) is a state-level entrance exam for admission into Engineering, Agriculture, and Pharmacy courses offered by colleges in Andhra Pradesh.',
         importantDates: [
@@ -95,7 +94,7 @@ export const examsData = [
         eligibility: 'Class 12 with PCM/PCB (min 45%)',
         mode: 'Computer Based Test',
         registrations: '3 Lakh+',
-        color: '#7C3AED',
+        color: '#1f3d2b',
         fees: '₹900 - ₹1800',
         about: 'Telangana State Engineering, Agriculture and Medical Common Entrance Test (TS EAMCET) is a state-level exam for admission to engineering, agriculture, and pharmacy courses in colleges across Telangana.',
         importantDates: [
@@ -120,7 +119,7 @@ export const examsData = [
         eligibility: 'Class 12 with PCM (min 75%)',
         mode: 'Computer Based Test',
         registrations: '12L+',
-        color: '#4F46E5',
+        color: '#1f3d2b',
         fees: '₹650 - ₹1,600',
         about: 'Joint Entrance Examination (Main) is an all-India standardized computer-based test for admission to various technical undergraduate programs in architecture, engineering, and planning across India.',
         importantDates: [
@@ -141,7 +140,7 @@ export const examsData = [
         eligibility: 'Class 12 with PCB (min 50%)',
         mode: 'Pen & Paper',
         registrations: '20L+',
-        color: '#06B6D4',
+        color: '#2e5940',
         fees: '₹1,600 - ₹1,700',
         about: 'The National Eligibility cum Entrance Test (Undergraduate) is an all India pre-medical entrance test for students who wish to pursue undergraduate medical (MBBS), dental (BDS) and AYUSH (BAMS, BUMS, BHMS, etc.) courses in government and private institutions in India.',
         importantDates: [
@@ -162,7 +161,7 @@ export const examsData = [
         eligibility: 'Graduation with 50%',
         mode: 'Computer Based Test',
         registrations: '2.5L+',
-        color: '#F43F5E',
+        color: '#a67c52',
         fees: '₹2,300 - ₹2,500',
         about: 'The Common Admission Test (CAT) is a computer-based test for admission in a graduate management program. The test consists of three sections: Verbal Ability and Reading Comprehension (VARC), Data Interpretation and Logical Reasoning (DILR), and Quantitative Ability (QA).',
         importantDates: [
@@ -203,7 +202,7 @@ export const examsData = [
         eligibility: 'B.Tech / B.E. final year or graduate',
         mode: 'Computer Based Test',
         registrations: '8L+',
-        color: '#8B5CF6',
+        color: '#2e5940',
         fees: '₹1,700 - ₹1,800',
         about: 'The Graduate Aptitude Test in Engineering (GATE) is an examination that primarily tests the comprehensive understanding of various undergraduate subjects in engineering and science.',
         importantDates: [
@@ -263,7 +262,7 @@ export const examsData = [
         eligibility: 'Qualified JEE Main (Top 2.5L)',
         mode: 'Computer Based Test',
         registrations: '1.6L+',
-        color: '#4F46E5',
+        color: '#1f3d2b',
         fees: '₹2,800 - ₹2,900',
         about: 'Joint Entrance Examination – Advanced is an academic examination held annually in India. It is organized by one of the seven zonal IITs under the guidance of the Joint Admission Board (JAB).',
         importantDates: [
@@ -284,7 +283,7 @@ export const examsData = [
         eligibility: 'Class 12 with PCM (min 75%)',
         mode: 'Computer Based Test',
         registrations: '3L+',
-        color: '#4F46E5',
+        color: '#1f3d2b',
         fees: '₹3,400',
         about: 'BITS Admission Test (BITSAT) is an online computer-based exam for admission to engineering and science degree programs at BITS Pilani campuses in Pilani, Goa, and Hyderabad.',
         importantDates: [
@@ -304,7 +303,7 @@ export const examsData = [
         eligibility: 'Graduation in any discipline',
         mode: 'Computer Based Test',
         registrations: '1L+',
-        color: '#F43F5E',
+        color: '#a67c52',
         fees: '₹2,100',
         about: 'Xavier Aptitude Test (XAT) is a national-level management entrance examination conducted by XLRI on behalf of XAMI. The scores are used by more than 160 institutes for MBA/PGDM admission.',
         importantDates: [
@@ -324,7 +323,7 @@ export const examsData = [
         eligibility: 'MBBS Degree',
         mode: 'Computer Based Test',
         registrations: '80K+',
-        color: '#06B6D4',
+        color: '#2e5940',
         fees: '₹4,000',
         about: 'Institute of National Importance Combined Entrance Test (INI-CET) is for admission to postgraduate medical courses like MD, MS, DM (6 yrs), MCh (6 yrs), and MDS at AIIMS, JIPMER, PGIMER, and NIMHANS.',
         importantDates: [
@@ -382,7 +381,7 @@ export const examsData = [
         eligibility: 'Class 12 pass',
         mode: 'Computer Based Test',
         registrations: '15L+',
-        color: '#8B5CF6',
+        color: '#2e5940',
         fees: '₹750 - ₹1,750',
         about: 'Common University Entrance Test (CUET) is a highly competitive all-India test for admission into various Undergraduate programs in Central Universities under the Ministry of Education.',
         importantDates: [
@@ -401,7 +400,7 @@ export const examsData = [
         eligibility: 'Graduates/Professionals',
         mode: 'Computer Based Test',
         registrations: '2L+ (Global)',
-        color: '#1E3A8A',
+        color: '#1f3d2b',
         fees: '$275',
         about: 'The Graduate Management Admission Test is a computer adaptive test intended to assess certain analytical, writing, quantitative, verbal, and reading skills for admission to a graduate management program globally.',
         importantDates: [
@@ -420,7 +419,7 @@ export const examsData = [
         eligibility: 'Undergraduates/Graduates',
         mode: 'Computer Based Test',
         registrations: '3L+ (Global)',
-        color: '#1E3A8A',
+        color: '#1f3d2b',
         fees: '$220',
         about: 'The Graduate Record Examinations is a standardized test that is an admissions requirement for many graduate schools in the United States and Canada and few in other countries.',
         importantDates: [
@@ -459,7 +458,7 @@ export const examsData = [
         eligibility: 'Anyone looking to study/work abroad',
         mode: 'Computer or Paper',
         registrations: '3M+ (Global)',
-        color: '#1E3A8A',
+        color: '#1f3d2b',
         fees: '₹17,000',
         about: 'The International English Language Testing System (IELTS) is designed to help you work, study or migrate to a country where English is the native language (e.g., Australia, Canada, New Zealand, UK and USA).',
         importantDates: [

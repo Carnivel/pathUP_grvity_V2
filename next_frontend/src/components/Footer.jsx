@@ -26,27 +26,30 @@ const Footer = () => {
 
                 <div className="footer-links">
                     <div className="link-group">
-                        <h3>Explore</h3>
+                        <h3>Indian Colleges</h3>
                         <Link href="/colleges">College Finder</Link>
+                        <Link href="/fee-atlas">Fee Atlas</Link>
+                        <Link href="/predictor">Cutoff Predictor</Link>
+                        <Link href="/compare">Compare Colleges</Link>
                         <Link href="/courses">Courses</Link>
-                        <Link href="/exams">Exams</Link>
+                    </div>
+
+                    <div className="link-group">
+                        <h3>Student Tools</h3>
+                        <Link href="/tools">All Free Tools</Link>
+                        <Link href="/tools/attendance-percentage-calculator">Attendance 75%</Link>
+                        <Link href="/tools/cgpa-to-percentage-calculator">CGPA Calculator</Link>
+                        <Link href="/tools/percentile-rank-calculator">Rank Estimator</Link>
+                        <Link href="/tools/education-loan-emi-calculator">Loan EMI</Link>
+                    </div>
+
+                    <div className="link-group">
+                        <h3>Explore</h3>
+                        <Link href="/exams">Entrance Exams</Link>
                         <Link href="/careers">Career Paths</Link>
+                        <Link href="/guides">Guides</Link>
                         <Link href="/scholarships">Scholarships</Link>
-                    </div>
-
-                    <div className="link-group">
-                        <h3>Company</h3>
-                        <Link href="/about">About Us</Link>
-                        <Link href="/careers">Careers</Link>
-                        <Link href="/contact">Contact</Link>
-                        <Link href="/blog">Blog</Link>
-                    </div>
-
-                    <div className="link-group">
-                        <h3>Legal</h3>
-                        <Link href="/privacy">Privacy Policy</Link>
-                        <Link href="/terms">Terms of Service</Link>
-                        <Link href="/cookies">Cookie Policy</Link>
+                        <Link href="/solutions">PathUp for Institutions</Link>
                     </div>
 
                     <div className="link-group">

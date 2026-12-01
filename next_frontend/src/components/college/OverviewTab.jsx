@@ -1,57 +1,89 @@
 "use client";
 import React from 'react';
+import { Award } from 'lucide-react';
 import CollegeVideoSection from './CollegeVideoSection';
 
 export default function OverviewTab({ college }) {
+    const accreditations = Array.isArray(college.accreditations) ? college.accreditations : [];
+    const facilities = Array.isArray(college.facilities) ? college.facilities : [];
+    const locationStr = [college.city, college.district, college.state].filter(Boolean).join(', ');
+
     return (
         <div className="fade-in">
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1rem', color: '#0F172A' }}>About {college.name}</h2>
-            
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1rem', color: '#14291c' }}>
+                About {college.name}
+            </h2>
+
             <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '1rem', marginBottom: '2rem' }}>
-                {college.description || `${college.name} is a premier ${college.ownership_type?.toLowerCase() || 'educational'} institution situated in the vibrant city of ${college.city}, ${college.state}. With a legacy of excellence since ${college.established_year || 'its inception'}, the college is dedicated to fostering innovation, critical thinking, and leadership among its students. Spread across a modern campus, it offers deeply integrated courses aligned with industry requirements.`}
+                {college.description || (
+                    `${college.name} is a ${college.ownership_type?.toLowerCase() || 'higher education'} institution` +
+                    `${locationStr ? ` located in ${locationStr}` : ''}` +
+                    `${college.established_year ? `, established in ${college.established_year}` : ''}` +
+                    `${college.university?.name ? ` and affiliated to ${college.university.name}` : ''}.`
+                )}
             </p>
 
-            <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1rem', color: '#0F172A', marginTop: '2rem' }}>College Highlights</h3>
-            
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', background: '#F8FAFC', padding: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1rem', color: '#14291c', marginTop: '2rem' }}>
+                College Highlights
+            </h3>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', background: '#f6f1e5', padding: '1.5rem', borderRadius: '12px', border: '1px solid #d9cbb0' }}>
                 <div>
                     <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Established</p>
-                    <p style={{ fontWeight: '800', color: '#0F172A', fontSize: '1.1rem' }}>{college.established_year || 'N/A'}</p>
+                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.1rem', margin: 0 }}>{college.established_year || 'Not listed'}</p>
                 </div>
                 <div>
                     <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Institution Type</p>
-                    <p style={{ fontWeight: '800', color: '#0F172A', fontSize: '1.1rem' }}>{college.ownership_type || 'Private'}</p>
+                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.1rem', margin: 0 }}>{college.ownership_type || 'Not listed'}</p>
                 </div>
                 <div>
-                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Campus Size</p>
-                    <p style={{ fontWeight: '800', color: '#0F172A', fontSize: '1.1rem' }}>120 Acres</p>
+                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Affiliating University</p>
+                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.05rem', margin: 0 }}>{college.university?.name || 'Independent / Not listed'}</p>
                 </div>
                 <div>
-                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Acceptance Rate</p>
-                    <p style={{ fontWeight: '800', color: '#0F172A', fontSize: '1.1rem' }}>Competitive</p>
+                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>AICTE ID</p>
+                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.05rem', margin: 0 }}>{college.aicte_id || 'Not listed'}</p>
                 </div>
             </div>
 
-            <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1rem', color: '#0F172A', marginTop: '2rem' }}>Rankings & Accreditations</h3>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                {college.aicte_id && (
-                    <div style={{ padding: '0.75rem 1.25rem', background: 'white', border: '1px solid #E2E8F0', borderRadius: '8px', boxShadow: '0 1px 2px rgba(0,0,0,0.02)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontWeight: '800', color: '#10B981', fontSize: '1.2rem' }}>A++</span>
-                        <div style={{ display: 'flex', flexDirection: 'column' }}>
-                            <span style={{ fontWeight: '700', color: '#0F172A', fontSize: '0.85rem' }}>NAAC Grade</span>
-                            <span style={{ color: '#64748B', fontSize: '0.75rem' }}>Accredited</span>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1rem', color: '#14291c', marginTop: '2rem' }}>
+                Accreditations &amp; Approvals
+            </h3>
+            {accreditations.length > 0 ? (
+                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                    {accreditations.map((acc, idx) => (
+                        <div key={acc.id || idx} style={{ padding: '0.75rem 1.25rem', background: 'white', border: '1px solid #d9cbb0', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <Award size={20} color="#10B981" />
+                            <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                <span style={{ fontWeight: '800', color: '#14291c', fontSize: '0.95rem' }}>{acc.body_name}</span>
+                                <span style={{ color: '#64748B', fontSize: '0.8rem' }}>
+                                    {acc.grade ? `Grade: ${acc.grade}` : 'Verified'}
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                )}
-                <div style={{ padding: '0.75rem 1.25rem', background: 'white', border: '1px solid #E2E8F0', borderRadius: '8px', boxShadow: '0 1px 2px rgba(0,0,0,0.02)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontWeight: '800', color: '#F59E0B', fontSize: '1.2rem' }}>#45</span>
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                        <span style={{ fontWeight: '700', color: '#0F172A', fontSize: '0.85rem' }}>NIRF Ranking</span>
-                        <span style={{ color: '#64748B', fontSize: '0.75rem' }}>Engineering 2023</span>
-                    </div>
+                    ))}
                 </div>
-            </div>
-            
+            ) : (
+                <p style={{ color: '#64748B', fontSize: '0.9rem', margin: 0, padding: '1rem', background: '#f6f1e5', borderRadius: '8px', border: '1px dashed #d9cbb0' }}>
+                    Official accreditations (NAAC / NBA / NIRF) have not been verified for this profile yet.
+                </p>
+            )}
+
+            {facilities.length > 0 && (
+                <>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '0.75rem', color: '#14291c', marginTop: '2rem' }}>
+                        Verified Campus Facilities
+                    </h3>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        {facilities.map((fac) => (
+                            <span key={fac} style={{ padding: '6px 12px', background: '#f6f1e5', border: '1px solid #d9cbb0', borderRadius: '20px', fontSize: '0.85rem', fontWeight: '600', color: '#14291c' }}>
+                                {fac}
+                            </span>
+                        ))}
+                    </div>
+                </>
+            )}
+
             <CollegeVideoSection videos={college?.videos} />
         </div>
     );

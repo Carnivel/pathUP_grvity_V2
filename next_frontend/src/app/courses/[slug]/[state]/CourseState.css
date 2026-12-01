@@ -1,5 +1,5 @@
 .course-state-header {
-    background-color: var(--course-color, #4F46E5);
+    background-color: var(--course-color, #1f3d2b);
     color: white;
     padding: 60px 0 40px;
     margin-bottom: 40px;
@@ -32,7 +32,7 @@
 }
 .cs-college-card {
     background: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9cbb0;
     border-radius: 12px;
     padding: 24px;
     margin-bottom: 20px;
@@ -50,7 +50,7 @@
 .cs-logo-placeholder {
     width: 50px;
     height: 50px;
-    background: #f1f5f9;
+    background: #e8dcc4;
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -59,7 +59,7 @@
 .cs-card-title h2 {
     margin: 0 0 5px 0;
     font-size: 1.25rem;
-    color: #1e293b;
+    color: #1f3d2b;
 }
 .cs-location {
     display: flex;
@@ -72,8 +72,8 @@
     display: flex;
     gap: 30px;
     padding: 15px 0;
-    border-top: 1px solid #f1f5f9;
-    border-bottom: 1px solid #f1f5f9;
+    border-top: 1px solid #e8dcc4;
+    border-bottom: 1px solid #e8dcc4;
     margin-bottom: 20px;
 }
 .metric {
@@ -89,7 +89,7 @@
 }
 .m-val {
     font-weight: 600;
-    color: #0f172a;
+    color: #14291c;
 }
 .cs-card-actions {
     display: flex;
@@ -110,19 +110,19 @@
     opacity: 0.9;
 }
 .cs-btn-view {
-    background: #f1f5f9;
+    background: #e8dcc4;
     color: #334155;
 }
 .cs-sidebar-card {
     background: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9cbb0;
     border-radius: 12px;
     padding: 24px;
 }
 .cs-sidebar-card h3 {
     margin: 0 0 15px 0;
     font-size: 1.1rem;
-    color: #0f172a;
+    color: #14291c;
 }
 .cs-links-list {
     display: flex;
@@ -136,7 +136,7 @@
     transition: color 0.2s;
 }
 .cs-links-list a:hover {
-    color: #2563eb;
+    color: #1f3d2b;
     text-decoration: underline;
 }
 

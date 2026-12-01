@@ -1,0 +1,277 @@
+/* =============================================
+   College Finder — Hero, Search Bar, Photo Strips & Quick Pills
+   Uses PathUp's Forest Green & Sand Beige palette
+   ============================================= */
+
+.finder-hero-wrap {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 2rem 0 1.5rem;
+}
+
+.finder-hero-head {
+    text-align: left;
+    margin-bottom: 1.15rem;
+}
+
+.finder-hero-head h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.finder-hero-sub {
+    color: var(--color-text-secondary);
+    font-size: 0.98rem;
+    margin-bottom: 0.35rem;
+}
+
+.finder-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Prominent Search Bar */
+.finder-search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: 16px;
+    padding: 0.45rem 0.5rem 0.45rem 1.1rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    margin-bottom: 1.35rem;
+}
+
+.finder-search-box:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(31, 61, 43, 0.1);
+}
+
+.finder-search-icon {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.finder-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.98rem;
+    color: var(--color-text-primary);
+}
+
+.finder-search-box input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.finder-search-submit {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.62rem 1.35rem;
+    border-radius: 11px;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.finder-search-submit:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Photo Quick Search Strips */
+.finder-photo-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.photo-strip-row {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.photo-strip-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.photo-strip-scroll {
+    display: flex;
+    gap: 0.55rem;
+    overflow-x: auto;
+    padding: 0.2rem 0.1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+}
+
+.photo-strip-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.photo-quick-card {
+    position: relative;
+    flex: 0 0 128px;
+    height: 54px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1f3d2b;
+    border: 2px solid transparent;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.42rem 0.6rem;
+}
+
+.photo-quick-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.photo-quick-card:hover img {
+    transform: scale(1.08);
+}
+
+.photo-quick-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.78) 100%);
+}
+
+.photo-quick-title {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.photo-quick-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.photo-quick-card.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(31, 61, 43, 0.25);
+}
+
+/* Quick Filter Pills Bar */
+.finder-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quick-pill-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: border-color var(--transition-fast);
+}
+
+.quick-pill-select:hover,
+.quick-pill-select:focus-within {
+    border-color: var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+.quick-pill-select select {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    padding-right: 0.2rem;
+}
+
+.quick-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.44rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.quick-pill-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: rgba(31, 61, 43, 0.05);
+}
+
+.quick-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.46rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+.quick-pill-cta:hover {
+    background: var(--color-primary-dark);
+}
+
+@media (max-width: 640px) {
+    .finder-hero-wrap {
+        padding: 1.25rem 0 1rem;
+    }
+
+    .photo-strip-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+
+    .photo-quick-card {
+        flex: 0 0 116px;
+        height: 48px;
+    }
+}

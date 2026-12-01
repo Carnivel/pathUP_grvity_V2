@@ -1,60 +1,52 @@
 "use client";
 import React from 'react';
-import { BookOpen, Building, Users, Briefcase, CheckCircle, Coffee, Monitor, HeartPulse, ShieldCheck, Bus } from 'lucide-react';
+import { Building2, CheckCircle2 } from 'lucide-react';
 
 export default function CampusLifeTab({ college }) {
-    const facilities = [
-        { name: 'Central Library', desc: 'Over 50,000+ books & digital resources', icon: <BookOpen size={24} /> },
-        { name: 'Hostel Facilities', desc: 'Separate blocks for Boys & Girls', icon: <Building size={24} /> },
-        { name: 'Sports Complex', desc: 'Indoor & outdoor stadiums', icon: <Users size={24} /> },
-        { name: 'Cafeteria', desc: 'Hygienic multi-cuisine food court', icon: <Coffee size={24} /> },
-        { name: 'Computer Labs', desc: 'High-speed internet & latest tech', icon: <Monitor size={24} /> },
-        { name: 'Medical Center', desc: '24/7 emergency care & ambulance', icon: <HeartPulse size={24} /> },
-        { name: 'Wi-Fi Campus', desc: 'High-speed connectivity 24/7', icon: <CheckCircle size={24} /> },
-        { name: 'Transport', desc: 'Bus grid covering the entire city', icon: <Bus size={24} /> },
-        { name: 'Security', desc: 'CCTV & round-the-clock guards', icon: <ShieldCheck size={24} /> },
-    ];
+    const facilities = Array.isArray(college.facilities) ? college.facilities : [];
+
+    if (facilities.length === 0) {
+        return (
+            <div className="fade-in" style={{ textAlign: 'center', padding: '4rem 2rem', background: '#f6f1e5', borderRadius: '12px', border: '1px dashed #d9cbb0' }}>
+                <Building2 size={44} color="#94A3B8" style={{ marginBottom: '1rem' }} />
+                <h2 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#14291c', margin: '0 0 8px 0' }}>
+                    Campus Facilities Not Verified Yet
+                </h2>
+                <p style={{ color: '#64748B', fontSize: '0.95rem', margin: 0, maxWidth: '480px', marginInline: 'auto', lineHeight: 1.6 }}>
+                    Verified campus amenities (hostels, labs, library, transport) for {college.name} have not been added to this profile yet.
+                </p>
+            </div>
+        );
+    }
 
     return (
         <div className="fade-in">
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: '#0F172A' }}>
-                Facilities & Infrastructure
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1rem', color: '#14291c' }}>
+                Verified Facilities &amp; Infrastructure
             </h2>
-            
-            <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '0.95rem', marginBottom: '2rem' }}>
-                The {college.name} campus provides a vibrant, safe, and academically enriching environment. Equipped with state-of-the-art infrastructure, it ensures students have access to the best resources for their holistic development.
+
+            <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
+                Facilities recorded on {college.name}&apos;s profile:
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
-                {facilities.map((fac, i) => (
-                    <div key={i} style={{ 
-                        display: 'flex', 
-                        alignItems: 'flex-start', 
-                        gap: '1rem', 
-                        padding: '1.25rem', 
-                        background: '#ffffff', 
-                        borderRadius: '12px', 
-                        border: '1px solid #E2E8F0', 
-                        boxShadow: '0 1px 2px rgba(0,0,0,0.02)',
-                        transition: 'box-shadow 0.2s ease, border-color 0.2s ease'
-                    }} className="facility-card">
-                        <div style={{ padding: '10px', background: '#F8FAFC', color: '#0F172A', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                            {fac.icon}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                {facilities.map((facName) => (
+                    <div key={facName} style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.85rem',
+                        padding: '1.1rem 1.25rem',
+                        background: '#ffffff',
+                        borderRadius: '12px',
+                        border: '1px solid #d9cbb0',
+                    }}>
+                        <div style={{ padding: '8px', background: '#f6f1e5', color: '#14291c', borderRadius: '8px', border: '1px solid #d9cbb0', flexShrink: 0 }}>
+                            <CheckCircle2 size={20} color="#10B981" />
                         </div>
-                        <div>
-                            <span style={{ display: 'block', fontWeight: '800', color: '#0F172A', fontSize: '1rem', marginBottom: '4px' }}>{fac.name}</span>
-                            <span style={{ display: 'block', color: '#64748B', fontSize: '0.85rem', lineHeight: '1.4' }}>{fac.desc}</span>
-                        </div>
+                        <span style={{ fontWeight: '800', color: '#14291c', fontSize: '0.98rem' }}>{facName}</span>
                     </div>
                 ))}
             </div>
-
-            <style jsx>{`
-                .facility-card:hover {
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
-                    border-color: #CBD5E1 !important;
-                }
-            `}</style>
         </div>
     );
 }

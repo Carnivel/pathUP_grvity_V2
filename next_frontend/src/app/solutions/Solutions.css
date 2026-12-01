@@ -1,0 +1,309 @@
+.solutions-page {
+    padding-bottom: 5rem;
+}
+
+.solutions-hero {
+    background: linear-gradient(135deg, #f6f1e5 0%, #e8dcc4 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding: 3rem 0;
+}
+
+.sol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: rgba(31, 61, 43, 0.1);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.85rem;
+}
+
+.solutions-hero h1 {
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    max-width: 760px;
+    margin-bottom: 0.65rem;
+}
+
+.solutions-hero p {
+    color: var(--color-text-secondary);
+    max-width: 660px;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+.sol-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.sol-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.94rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.sol-primary-btn:hover {
+    background: var(--color-primary-dark);
+}
+
+.sol-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+.sol-modules-section {
+    padding-top: 3rem;
+}
+
+.sol-section-head span {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-secondary);
+}
+
+.sol-section-head h2 {
+    font-size: 1.75rem;
+    margin: 0.35rem 0 1.5rem;
+}
+
+.sol-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.sol-module-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.sol-module-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background: rgba(31, 61, 43, 0.1);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sol-module-card h3 {
+    font-size: 1.08rem;
+}
+
+.sol-module-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.sol-demo-section {
+    padding-top: 3rem;
+}
+
+.sol-demo-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.sol-demo-info h2 {
+    font-size: 1.55rem;
+    margin-bottom: 0.65rem;
+}
+
+.sol-demo-info p {
+    color: var(--color-text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+.sol-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.sol-demo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.sol-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.sol-demo-form input,
+.sol-demo-form select,
+.sol-demo-form textarea {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    font-size: 0.9rem;
+}
+
+.sol-success-box {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+@media (max-width: 900px) {
+    .sol-modules-grid,
+    .sol-demo-card,
+    .sol-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sol-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sol-hero-stat strong {
+    display: block;
+    font-size: 1.65rem;
+    font-family: var(--font-family-heading);
+    color: #2e5940;
+}
+
+.sol-hero-stat span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.sol-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sol-filter-pill {
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.sol-filter-pill:hover {
+    border-color: #2e5940;
+    color: #fff;
+}
+
+.sol-filter-pill.active {
+    background: linear-gradient(135deg, #2e5940, #1f3d2b);
+    border-color: transparent;
+    color: #fff;
+}
+
+.sol-module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sol-upcoming-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: rgba(31, 61, 43, 0.18);
+    color: #93C5FD;
+}
+
+.sol-faq-section {
+    padding-top: 3.5rem;
+}
+
+.sol-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.sol-faq-item {
+    background: #1f3d2b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.sol-faq-q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: #fff;
+}
+
+.sol-faq-q .rotated {
+    transform: rotate(180deg);
+}
+
+.sol-faq-a {
+    padding: 0 1.25rem 1.1rem;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}

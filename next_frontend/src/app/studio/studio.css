@@ -1,0 +1,251 @@
+/* PathUp CMS — Olive & Sage SaaS Design System (Scoped strictly to /studio/*) */
+
+.cms-studio-root {
+  --cms-bg: #f7f8f5;
+  --cms-surface: #ffffff;
+  --cms-surface-subtle: #f3f6ef;
+  --cms-border: #e5eae0;
+  --cms-border-strong: #d4ddcb;
+  --cms-sidebar-top: #3d5233;
+  --cms-sidebar-bottom: #46583b;
+  --cms-active-surface: #e8eedc;
+  --cms-active-text: #1e2b18;
+  --cms-primary-sage: #a3b18a;
+  --cms-action-green: #5b7349;
+  --cms-action-green-hover: #46583b;
+  --cms-text-primary: #1e2b18;
+  --cms-text-secondary: #51604a;
+  --cms-text-muted: #76846f;
+  --cms-icon-badge-bg: #657952;
+  --cms-header-height: 64px;
+  --cms-sidebar-width: 248px;
+
+  background-color: var(--cms-bg);
+  color: var(--cms-text-primary);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.cms-studio-root[data-cms-theme="dark"] {
+  --cms-bg: #151b13;
+  --cms-surface: #1d251b;
+  --cms-surface-subtle: #242e21;
+  --cms-border: #2e3b2a;
+  --cms-border-strong: #3f4f39;
+  --cms-sidebar-top: #1a2417;
+  --cms-sidebar-bottom: #212e1d;
+  --cms-active-surface: #2d3d27;
+  --cms-active-text: #edf2e6;
+  --cms-primary-sage: #8da270;
+  --cms-action-green: #6b8756;
+  --cms-action-green-hover: #7c9b64;
+  --cms-text-primary: #eef2ea;
+  --cms-text-secondary: #bcc8b4;
+  --cms-text-muted: #8b9a84;
+  --cms-icon-badge-bg: #516841;
+}
+
+.cms-card {
+  background-color: var(--cms-surface);
+  border: 1px solid var(--cms-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(24, 38, 20, 0.03);
+}
+
+.cms-sidebar {
+  width: var(--cms-sidebar-width);
+  background: linear-gradient(180deg, var(--cms-sidebar-top) 0%, var(--cms-sidebar-bottom) 100%);
+  color: #f3f7ee;
+  transition: width 180ms ease, transform 200ms ease;
+}
+
+.cms-sidebar-collapsed {
+  width: 74px;
+}
+
+.cms-topbar {
+  height: var(--cms-header-height);
+  background-color: var(--cms-surface);
+  border-bottom: 1px solid var(--cms-border);
+}
+
+.cms-btn-primary {
+  background-color: var(--cms-action-green);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cms-btn-primary:hover:not(:disabled) {
+  background-color: var(--cms-action-green-hover);
+}
+
+.cms-btn-secondary {
+  background-color: var(--cms-surface);
+  color: var(--cms-text-primary);
+  border: 1px solid var(--cms-border-strong);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.cms-btn-secondary:hover:not(:disabled) {
+  background-color: var(--cms-surface-subtle);
+}
+
+.cms-input {
+  background-color: var(--cms-surface);
+  color: var(--cms-text-primary);
+  border: 1px solid var(--cms-border-strong);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.cms-input:focus {
+  outline: 2px solid var(--cms-action-green);
+  outline-offset: 1px;
+}
+
+.cms-studio-root button:focus-visible,
+.cms-studio-root a:focus-visible,
+.cms-studio-root input:focus-visible,
+.cms-studio-root select:focus-visible,
+.cms-studio-root textarea:focus-visible {
+  outline: 2px solid var(--cms-action-green);
+  outline-offset: 2px;
+}
+
+.cms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Olive Toggle Switch matching Screen 10 */
+.cms-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #cbd5c2;
+  transition: background-color 160ms ease;
+  cursor: pointer;
+  border: none;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.cms-switch[data-checked="true"] {
+  background-color: var(--cms-action-green);
+}
+
+.cms-switch:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cms-switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: transform 160ms ease;
+}
+
+.cms-switch[data-checked="true"] .cms-switch-thumb {
+  transform: translateX(16px);
+}
+
+/* Article Editor V2 Document Canvas Typography & Prose Styling */
+.pathup-editor-prose {
+  outline: none;
+  color: var(--cms-text-primary);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.pathup-editor-prose > * + * {
+  margin-top: 0.9em;
+}
+
+.pathup-editor-prose h2 {
+  font-size: 1.65rem;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.8em;
+  margin-bottom: 0.55em;
+  color: var(--cms-text-primary);
+}
+
+.pathup-editor-prose h3 {
+  font-size: 1.32rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin-top: 1.45em;
+  margin-bottom: 0.45em;
+  color: var(--cms-text-primary);
+}
+
+.pathup-editor-prose h4,
+.pathup-editor-prose h5,
+.pathup-editor-prose h6 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.35em;
+  color: var(--cms-text-primary);
+}
+
+.pathup-editor-prose p.is-editor-empty:first-child::before,
+.pathup-editor-prose p.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--cms-text-muted);
+  opacity: 0.72;
+  pointer-events: none;
+  height: 0;
+}
+
+.pathup-editor-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.pathup-editor-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.pathup-editor-prose li > p {
+  margin: 0.2rem 0;
+}
+
+.pathup-editor-prose a {
+  color: #46583b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pathup-editor-prose code {
+  background: var(--cms-surface-subtle);
+  border: 1px solid var(--cms-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+
+.pathup-editor-prose hr {
+  border: none;
+  border-top: 1px solid var(--cms-border-strong);
+  margin: 1.6em 0;
+}
+
+.pathup-editor-prose .ProseMirror-selectednode {
+  outline: 2px solid var(--cms-action-green);
+  outline-offset: 3px;
+  border-radius: 10px;
+}

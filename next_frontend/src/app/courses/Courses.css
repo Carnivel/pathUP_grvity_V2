@@ -22,7 +22,7 @@
     width: 400px;
     height: 400px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(31, 61, 43, 0.08) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
     display: flex;
     align-items: center;
     background: #ffffff;
-    border: 1px solid var(--color-border, #e2e8f0);
+    border: 1px solid var(--color-border, #d9cbb0);
     border-radius: var(--radius-full, 50px);
     padding: 0.65rem 1.5rem;
     box-shadow: 0 4px 12px rgba(18, 28, 45, 0.05);
@@ -65,7 +65,7 @@
 
 .courses-search-bar:focus-within {
     border-color: var(--color-primary);
-    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.15);
+    box-shadow: 0 4px 20px rgba(31, 61, 43, 0.15);
 }
 
 .courses-search-bar .icon {
@@ -175,7 +175,7 @@
 /* Single Course Row */
 .course-row {
     padding: var(--spacing-md) 0;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed #d9cbb0;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -250,13 +250,13 @@
     text-decoration: none;
     display: inline-block;
     transition: all 0.15s ease;
-    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 2px 4px rgba(31, 61, 43, 0.2);
 }
 
 .btn-apply-now:hover {
     background-color: var(--color-primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 8px rgba(31, 61, 43, 0.3);
 }
 
 /* Right Aligned Badges */
@@ -303,12 +303,12 @@
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.15s ease;
-    box-shadow: 0 2px 5px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 2px 5px rgba(31, 61, 43, 0.2);
 }
 
 .btn-view-all:hover {
     background-color: var(--color-primary-dark);
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 10px rgba(31, 61, 43, 0.3);
     transform: translateY(-1px);
 }
 
@@ -420,9 +420,9 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(246, 241, 229, 0.96);
     backdrop-filter: blur(12px);
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #d9cbb0;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
     z-index: 1000;
     padding: 1rem 2rem;
@@ -511,7 +511,7 @@
 }
 
 .btn-submit-compare:disabled {
-    background-color: #cbd5e1;
+    background-color: #d9cbb0;
     color: #94a3b8;
     cursor: not-allowed;
 }

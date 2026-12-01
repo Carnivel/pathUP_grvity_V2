@@ -16,13 +16,13 @@ const scholarships = [
     {
         id: 1, name: 'INSPIRE Scholarship', provider: 'Dept. of Science & Technology, Govt. of India',
         amount: '₹80,000/year', deadline: 'October 2026', eligibility: 'Top 1% in Class 12 Board Exam',
-        category: 'government', beneficiaries: '10,000+', color: '#4F46E5',
+        category: 'government', beneficiaries: '10,000+', color: '#1f3d2b',
         description: 'Innovation in Science Pursuit for Inspired Research — for students pursuing B.Sc, M.Sc, or integrated courses in natural and basic sciences.',
     },
     {
         id: 2, name: 'Central Sector Scheme', provider: 'Ministry of Education, Govt. of India',
         amount: '₹20,000 - 30,000/year', deadline: 'November 2026', eligibility: 'Top 20th percentile, family income < ₹8 LPA',
-        category: 'government', beneficiaries: '82,000+', color: '#06B6D4',
+        category: 'government', beneficiaries: '82,000+', color: '#2e5940',
         description: 'Available for graduates pursuing regular courses at NAAC accredited institutions. Covers tuition and living expenses.',
     },
     {
@@ -34,7 +34,7 @@ const scholarships = [
     {
         id: 4, name: 'Reliance Foundation Scholarship', provider: 'Reliance Foundation',
         amount: 'Up to ₹4,00,000/year', deadline: 'September 2026', eligibility: 'UG students in STEM, Arts, or Humanities',
-        category: 'private', beneficiaries: '5,000+', color: '#F43F5E',
+        category: 'private', beneficiaries: '5,000+', color: '#a67c52',
         description: 'Multi-disciplinary scholarship for meritorious undergraduate students from economically weaker backgrounds.',
     },
     {
@@ -46,19 +46,19 @@ const scholarships = [
     {
         id: 6, name: 'Aditya Birla Scholarship', provider: 'Aditya Birla Group',
         amount: 'Up to ₹1,80,000/year', deadline: 'August 2026', eligibility: 'Students admitted to IITs, IIMs, BITS, XLRI, Law Schools',
-        category: 'merit', beneficiaries: '50', color: '#8B5CF6',
+        category: 'merit', beneficiaries: '50', color: '#2e5940',
         description: 'Prestigious merit scholarship for top-performing students admitted to premier institutions in India.',
     },
     {
         id: 7, name: 'Post-Matric Scholarship (SC/ST)', provider: 'Ministry of Social Justice',
         amount: 'Full tuition + maintenance', deadline: 'January 2027', eligibility: 'SC/ST students, family income < ₹2.5 LPA',
-        category: 'government', beneficiaries: '50L+', color: '#4F46E5',
+        category: 'government', beneficiaries: '50L+', color: '#1f3d2b',
         description: 'Government scheme covering full tuition fees and a maintenance allowance for SC/ST students in post-matric education.',
     },
     {
         id: 8, name: 'Narotam Sekhsaria Scholarship', provider: 'Narotam Sekhsaria Foundation',
         amount: 'Up to ₹20,00,000', deadline: 'March 2027', eligibility: 'Indian students admitted to top global universities',
-        category: 'private', beneficiaries: '100+', color: '#F43F5E',
+        category: 'private', beneficiaries: '100+', color: '#a67c52',
         description: 'Interest-free loan scholarship for Indian students pursuing higher education abroad at top-ranked universities.',
     },
 ];

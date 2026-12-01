@@ -52,11 +52,11 @@ export default function CollegeDetailClient({ college }) {
                 <div className="content-grid" style={{ display: 'grid', gap: '2rem', alignItems: 'start' }}>
 
                     {/* LEFT COLUMN - TABS & CONTENT */}
-                    <div className="content-main" style={{ background: 'white', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #F1F5F9', overflow: 'hidden' }}>
+                    <div className="content-main" style={{ background: 'white', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', border: '1px solid #e8dcc4', overflow: 'hidden' }}>
 
                         {/* Sticky Tab Navigation */}
                         <div id="tab-nav-container" className="tab-nav-scroll" style={{ 
-                            display: 'flex', overflowX: 'auto', padding: '1rem', borderBottom: '1px solid #F1F5F9', gap: '0.5rem', 
+                            display: 'flex', overflowX: 'auto', padding: '1rem', borderBottom: '1px solid #e8dcc4', gap: '0.5rem', 
                             scrollbarWidth: 'thin', position: 'sticky', top: '0', background: 'white', zIndex: 100 
                         }}>
                             {tabs.map(tab => (
@@ -66,8 +66,8 @@ export default function CollegeDetailClient({ college }) {
                                     style={{
                                         whiteSpace: 'nowrap',
                                         padding: '0.6rem 1.2rem',
-                                        background: activeTab === tab.id ? '#0F172A' : '#F8FAFC',
-                                        border: activeTab === tab.id ? '1px solid #0F172A' : '1px solid #E2E8F0',
+                                        background: activeTab === tab.id ? '#14291c' : '#f6f1e5',
+                                        border: activeTab === tab.id ? '1px solid #14291c' : '1px solid #d9cbb0',
                                         color: activeTab === tab.id ? 'white' : '#475569',
                                         fontSize: '0.85rem',
                                         fontWeight: activeTab === tab.id ? '700' : '600',
@@ -88,7 +88,7 @@ export default function CollegeDetailClient({ college }) {
                         {/* TAB CONTENT RENDERER */}
                         <div style={{ padding: '2rem 1.5rem', minHeight: '500px' }}>
                             {activeTab === 'overview' && <OverviewTab college={college} />}
-                            {activeTab === 'courses' && <CoursesAndFeesTab courses={college.courses} />}
+                            {activeTab === 'courses' && <CoursesAndFeesTab courses={college.courses} websiteUrl={college.website_url} />}
                             {activeTab === 'admissions' && <AdmissionsTab college={college} />}
                             {activeTab === 'cutoffs' && <CutoffsTab college={college} />}
                             {activeTab === 'placements' && <PlacementsTab college={college} />}
@@ -149,7 +149,7 @@ export default function CollegeDetailClient({ college }) {
                         text-align: left !important;
                         align-items: flex-start !important;
                         margin-top: 0.5rem;
-                        background: #F8FAFC;
+                        background: #f6f1e5;
                         padding: 0.5rem;
                         border-radius: 6px;
                         width: 100%;
@@ -162,7 +162,7 @@ export default function CollegeDetailClient({ college }) {
                 }
 
                 .compact-course-card:hover {
-                    border-color: #CBD5E1 !important;
+                    border-color: #d9cbb0 !important;
                     box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
                 }
                 

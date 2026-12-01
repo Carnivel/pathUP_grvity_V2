@@ -48,7 +48,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 1rem;
-    background-color: rgba(79, 70, 229, 0.1);
+    background-color: rgba(31, 61, 43, 0.1);
     color: var(--color-primary);
     border-radius: var(--radius-full);
     font-weight: 600;

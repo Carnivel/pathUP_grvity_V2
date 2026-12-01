@@ -10,6 +10,17 @@ const nextConfig = {
         pathname: '/media/**', // Allow all media assets from Django
       },
       {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '8000',
+        pathname: '/media/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.pravatar.cc',
+        pathname: '/**',
+      },
+      {
         protocol: 'https',
         hostname: '*.ngrok-free.dev',
         pathname: '/**', // Allow media through ngrok

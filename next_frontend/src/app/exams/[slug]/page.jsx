@@ -203,7 +203,7 @@ const ExamDetails = async ({ params }) => {
                                     </div>
                                 </div>
 
-                                <div className="sidebar-widget help-widget" style={{ background: `linear-gradient(135deg, ${exam.color}, #1E3A8A)` }}>
+                                <div className="sidebar-widget help-widget" style={{ background: `linear-gradient(135deg, ${exam.color}, #1f3d2b)` }}>
                                     <div className="help-content">
                                         <h3>Need Guidance?</h3>
                                         <p>Get personalized tips, mock test strategies, and expert counseling for {exam.name}.</p>

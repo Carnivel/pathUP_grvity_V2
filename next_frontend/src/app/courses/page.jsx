@@ -22,10 +22,10 @@ const streamIcons = {
 };
 
 const streamColors = {
-    engineering: "#4F46E5",
+    engineering: "#1f3d2b",
     medical: "#10B981",
-    arts: "#F43F5E",
-    science: "#06B6D4",
+    arts: "#a67c52",
+    science: "#2e5940",
     commerce: "#F59E0B",
     law: "#6B7280",
 };
@@ -177,7 +177,7 @@ const CoursesInner = () => {
                                 const isExpanded = !!expandedStreams[stream.id];
                                 const visibleCourses = isExpanded ? streamCourses : streamCourses.slice(0, 4);
                                 const IconComponent = streamIcons[stream.id] || GraduationCap;
-                                const accentColor = streamColors[stream.id] || "#4F46E5";
+                                const accentColor = streamColors[stream.id] || "#1f3d2b";
 
                                 return (
                                     <div 

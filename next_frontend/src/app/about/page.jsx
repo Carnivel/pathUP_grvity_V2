@@ -26,13 +26,13 @@ const About = () => {
             icon: <Target size={32} />,
             title: 'Student-First Approach',
             description: 'Every feature we build is designed with students in mind — from career path exploration to finding the right college and course.',
-            color: '#4F46E5'
+            color: '#1f3d2b'
         },
         {
             icon: <Lightbulb size={32} />,
             title: 'Data-Driven Guidance',
             description: 'We use real salary data, industry trends, and demand analysis to provide actionable insights — not guesswork.',
-            color: '#06B6D4'
+            color: '#2e5940'
         },
         {
             icon: <Shield size={32} />,

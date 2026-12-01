@@ -28,7 +28,7 @@ export default function TableOfContents({ sections }) {
   if (!sections || sections.length === 0) return null;
 
   return (
-    <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm sticky top-24">
+    <div className="bg-[#f6f1e5] p-6 rounded-xl border border-gray-100 shadow-sm sticky top-24">
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Table of Contents</h3>
       <ul className="space-y-3">
         {sections.map((section) => (
@@ -37,7 +37,7 @@ export default function TableOfContents({ sections }) {
               href={`#${section.id}`}
               className={`text-sm transition-colors duration-200 block ${
                 activeId === section.id
-                  ? "text-blue-600 font-medium border-l-2 border-blue-600 pl-3 -ml-[14px]"
+                  ? "text-[#1f3d2b] font-medium border-l-2 border-[#1f3d2b] pl-3 -ml-[14px]"
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >

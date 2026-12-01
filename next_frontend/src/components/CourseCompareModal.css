@@ -33,7 +33,7 @@
     justify-content: space-between;
     padding: var(--spacing-xl) var(--spacing-2xl);
     border-bottom: 1px solid var(--color-border);
-    background: #f8fafc;
+    background: #f6f1e5;
 }
 
 .course-compare-header h2 {
@@ -101,7 +101,7 @@
 
 .feature-col {
     width: 200px;
-    background: #f8fafc;
+    background: #f6f1e5;
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-text-secondary);
@@ -127,7 +127,7 @@
     position: absolute;
     top: 1rem;
     right: 1rem;
-    background: #f1f5f9;
+    background: #e8dcc4;
     border: none;
     border-radius: 50%;
     width: 28px;
@@ -173,7 +173,7 @@
     gap: 0.5rem;
     font-weight: 600;
     color: var(--color-text-primary);
-    background: #f8fafc;
+    background: #f6f1e5;
 }
 
 .course-compare-table tbody td {

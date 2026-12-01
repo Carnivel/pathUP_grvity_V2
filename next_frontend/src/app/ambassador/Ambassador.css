@@ -5,7 +5,7 @@
 
 /* Hero */
 .amb-hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    background: linear-gradient(135deg, #14291c 0%, #1e1b4b 50%, #14291c 100%);
     padding: 6rem 0 5rem;
     position: relative;
     overflow: hidden;
@@ -18,7 +18,7 @@
     right: -15%;
     width: 650px;
     height: 650px;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.18) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(31, 61, 43, 0.18) 0%, transparent 70%);
     border-radius: 50%;
 }
 
@@ -29,7 +29,7 @@
     left: -10%;
     width: 450px;
     height: 450px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(46, 89, 64, 0.12) 0%, transparent 70%);
     border-radius: 50%;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .amb-section-badge {
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(6, 182, 212, 0.1));
+    background: linear-gradient(135deg, rgba(31, 61, 43, 0.1), rgba(46, 89, 64, 0.1));
     color: var(--color-primary);
 }
 
@@ -90,7 +90,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: linear-gradient(135deg, var(--color-primary), #7C3AED);
+    background: linear-gradient(135deg, var(--color-primary), #1f3d2b);
     color: white;
     padding: 0.85rem 2rem;
     border-radius: var(--radius-full);
@@ -100,12 +100,12 @@
     border: none;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 4px 16px rgba(31, 61, 43, 0.35);
 }
 
 .amb-btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(79, 70, 229, 0.45);
+    box-shadow: 0 6px 22px rgba(31, 61, 43, 0.45);
 }
 
 .amb-btn-outline {
@@ -459,9 +459,9 @@
     align-items: center;
     gap: 0.75rem;
     padding: 1rem 1.5rem;
-    background: rgba(79, 70, 229, 0.06);
+    background: rgba(31, 61, 43, 0.06);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(79, 70, 229, 0.15);
+    border: 1px solid rgba(31, 61, 43, 0.15);
     color: var(--color-primary);
     max-width: 700px;
     margin: 0 auto;
@@ -580,7 +580,7 @@
 
 .amb-apply-info {
     padding: 3rem;
-    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    background: linear-gradient(135deg, #14291c, #1e1b4b);
     color: white;
 }
 
@@ -670,7 +670,7 @@
 .amb-form-group select:focus,
 .amb-form-group textarea:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 3px rgba(31, 61, 43, 0.1);
 }
 
 .amb-form-group textarea {
@@ -683,7 +683,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background: linear-gradient(135deg, var(--color-primary), #7C3AED);
+    background: linear-gradient(135deg, var(--color-primary), #1f3d2b);
     color: white;
     padding: 0.9rem 2rem;
     border-radius: var(--radius-full);
@@ -692,13 +692,13 @@
     border: none;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 16px rgba(31, 61, 43, 0.3);
     margin-top: 0.5rem;
 }
 
 .amb-submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(79, 70, 229, 0.45);
+    box-shadow: 0 6px 22px rgba(31, 61, 43, 0.45);
 }
 
 .amb-form-success {
@@ -801,7 +801,7 @@
 }
 
 .amb-closing-card {
-    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    background: linear-gradient(135deg, #14291c, #1e1b4b);
     border-radius: var(--radius-xl);
     padding: 4rem;
     text-align: center;
@@ -816,7 +816,7 @@
     right: -25%;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(31, 61, 43, 0.2) 0%, transparent 70%);
     border-radius: 50%;
 }
 

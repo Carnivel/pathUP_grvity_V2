@@ -47,13 +47,13 @@ export default function GalleryTab({ college }) {
 
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', margin: 0 }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#14291c', margin: 0 }}>
                     Campus Gallery
                 </h2>
                 {images.length > 0 && (
                     <span style={{
                         fontSize: '0.8rem', fontWeight: '600', color: '#64748B',
-                        background: '#F1F5F9', padding: '0.35rem 0.85rem', borderRadius: '20px', border: '1px solid #E2E8F0'
+                        background: '#e8dcc4', padding: '0.35rem 0.85rem', borderRadius: '20px', border: '1px solid #d9cbb0'
                     }}>
                         {images.length} {images.length === 1 ? 'Photo' : 'Photos'}
                     </span>
@@ -77,8 +77,8 @@ export default function GalleryTab({ college }) {
                                 borderRadius: '12px',
                                 overflow: 'hidden',
                                 cursor: 'pointer',
-                                background: '#F1F5F9',
-                                border: '1px solid #E2E8F0',
+                                background: '#e8dcc4',
+                                border: '1px solid #d9cbb0',
                                 transition: 'transform 0.25s ease, box-shadow 0.25s ease',
                                 aspectRatio: '4 / 3'
                             }}
@@ -137,15 +137,15 @@ export default function GalleryTab({ college }) {
                     ))}
                 </div>
             ) : (
-                <div style={{ textAlign: 'center', padding: '3rem 2rem', background: '#F8FAFC', borderRadius: '12px', border: '1px dashed #CBD5E1' }}>
+                <div style={{ textAlign: 'center', padding: '3rem 2rem', background: '#f6f1e5', borderRadius: '12px', border: '1px dashed #d9cbb0' }}>
                     <div style={{
                         width: '64px', height: '64px', margin: '0 auto 1rem',
-                        background: '#F1F5F9',
+                        background: '#e8dcc4',
                         borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center'
                     }}>
                         <ImageIcon size={28} style={{ color: '#94A3B8' }} />
                     </div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: '700', color: '#1E293B', marginBottom: '0.25rem' }}>
+                    <h3 style={{ fontSize: '1rem', fontWeight: '700', color: '#1f3d2b', marginBottom: '0.25rem' }}>
                         No Photos Available Yet
                     </h3>
                     <p style={{ color: '#64748B', fontSize: '0.85rem', maxWidth: '340px', margin: '0 auto' }}>

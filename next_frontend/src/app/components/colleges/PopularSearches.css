@@ -66,11 +66,11 @@
 
 .popular-search-chip:hover, 
 .popular-search-chip:focus {
-    background: rgba(79, 70, 229, 0.05); /* very light primary */
+    background: rgba(31, 61, 43, 0.05); /* very light primary */
     color: var(--color-primary);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: rgba(31, 61, 43, 0.3);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 4px 10px rgba(31, 61, 43, 0.1);
     outline: none;
 }
 

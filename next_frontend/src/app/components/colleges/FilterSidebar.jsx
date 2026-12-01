@@ -6,9 +6,20 @@ import { Search, MapPin, Building2, Filter, GraduationCap, ChevronDown, Square, 
 import { collegeCategories, coursePrograms, states, feeRanges } from '../../../data/collegesData';
 
 export default function FilterSidebar({ 
-    name, state, city, stream, course, type, fee 
+    name, state, city, stream, course, type, fee, accreditation, sort 
 }) {
     const [isOpen, setIsOpen] = useState(false);
+
+    const activeCount = [
+        name,
+        state && state !== 'All States' ? state : '',
+        city,
+        stream && stream !== 'all' ? stream : '',
+        course && course !== 'all' ? course : '',
+        type && type !== 'All' ? type : '',
+        fee && fee !== 'all' ? fee : '',
+        accreditation,
+    ].filter(Boolean).length;
 
     return (
         <>
@@ -19,7 +30,7 @@ export default function FilterSidebar({
                     className="mobile-filter-btn" 
                 >
                     <SlidersHorizontal size={18} />
-                    <span>Filter Colleges</span>
+                    <span>Filter Colleges{activeCount > 0 ? ` (${activeCount})` : ''}</span>
                 </button>
             </div>
 
@@ -30,8 +41,11 @@ export default function FilterSidebar({
 
             <aside className={`filter-sidebar ${isOpen ? 'show' : ''}`}>
                 <form action="/colleges" method="GET">
+                    {sort && <input type="hidden" name="sort" value={sort} />}
                     <div className="sidebar-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid var(--color-border)' }}>
-                        <h3 style={{ margin: 0 }}>Filters</h3>
+                        <h3 style={{ margin: 0 }}>
+                            Filters {activeCount > 0 && <span style={{ fontSize: '0.78rem', background: 'var(--color-primary)', color: '#fff', padding: '2px 8px', borderRadius: '999px', marginLeft: '6px' }}>{activeCount}</span>}
+                        </h3>
                         
                         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                             <Link href="/colleges" className="btn-clear-filters" style={{ textDecoration: 'none' }}>
@@ -95,6 +109,20 @@ export default function FilterSidebar({
                         </div>
                     </div>
 
+                    {/* City */}
+                    <div className="filter-group">
+                        <h3>City</h3>
+                        <div className="search-input-wrapper">
+                            <MapPin className="icon" size={16} />
+                            <input
+                                type="text"
+                                name="city"
+                                defaultValue={city || ''}
+                                placeholder="e.g. Bangalore, Kochi, Pune"
+                            />
+                        </div>
+                    </div>
+
                     {/* Course / Degree */}
                     <div className="filter-group">
                         <h3>Course Level</h3>
@@ -116,8 +144,25 @@ export default function FilterSidebar({
                             <Building2 size={16} className="select-icon" />
                             <select name="type" defaultValue={type || 'All'} className="filter-select">
                                 <option value="All">All Types</option>
+                                <option value="Government">Government</option>
                                 <option value="Private">Private</option>
-                                <option value="Public/Government">Public/Government</option>
+                                <option value="Aided">Aided</option>
+                            </select>
+                            <ChevronDown size={16} className="select-arrow" />
+                        </div>
+                    </div>
+
+                    {/* Accreditation */}
+                    <div className="filter-group">
+                        <h3>Accreditation</h3>
+                        <div className="custom-select-wrapper">
+                            <GraduationCap size={16} className="select-icon" />
+                            <select name="accreditation" defaultValue={accreditation || ''} className="filter-select">
+                                <option value="">Any Accreditation</option>
+                                <option value="NAAC">NAAC Accredited</option>
+                                <option value="NBA">NBA Accredited</option>
+                                <option value="AICTE">AICTE Approved</option>
+                                <option value="UGC">UGC Recognized</option>
                             </select>
                             <ChevronDown size={16} className="select-arrow" />
                         </div>

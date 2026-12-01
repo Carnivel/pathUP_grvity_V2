@@ -1,0 +1,295 @@
+/* =============================================
+   PathUp Acadamix — Navbar (Dark Enterprise)
+   ============================================= */
+.ax-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(31, 61, 43, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232, 220, 196, 0.16);
+    padding: 0.65rem 0;
+}
+
+.ax-nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* ---- Brand ---- */
+.ax-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.ax-nav-logo .custom-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+.ax-logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+}
+
+.ax-logo-name {
+    font-family: var(--font-family-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.ax-logo-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: #e8dcc4;
+    color: #1f3d2b;
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-full);
+}
+
+/* ---- Desktop Links ---- */
+.ax-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.ax-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.72);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.ax-nav-link:hover,
+.ax-dropdown-wrap.open .ax-dropdown-trigger {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.ax-chevron {
+    transition: transform var(--transition-fast);
+}
+
+.ax-chevron.rotated {
+    transform: rotate(180deg);
+}
+
+/* ---- Products Dropdown ---- */
+.ax-dropdown-wrap {
+    position: relative;
+}
+
+.ax-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    width: min(560px, calc(100vw - 2rem));
+    background: #14291c;
+    border: 1px solid rgba(232, 220, 196, 0.16);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    z-index: 600;
+}
+
+.ax-dropdown-wrap.open .ax-dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.ax-dropdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+}
+
+.ax-product-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+}
+
+.ax-product-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.ax-product-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background: rgba(232, 220, 196, 0.15);
+    color: #e8dcc4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.ax-product-link strong {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ax-product-link span {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.35;
+}
+
+/* ---- Right Actions ---- */
+.ax-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.ax-student-link {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 0.4rem 0.5rem;
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+}
+
+.ax-student-link:hover {
+    color: #fff;
+}
+
+.ax-demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #e8dcc4;
+    color: #1f3d2b;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.ax-demo-btn:hover {
+    transform: translateY(-1px);
+    background: #f6f1e5;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.ax-mobile-btn {
+    display: none;
+    color: #fff;
+    padding: 0.25rem;
+}
+
+/* ---- Mobile ---- */
+.ax-mobile-drawer {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .ax-nav-links,
+    .ax-nav-right .ax-student-link,
+    .ax-nav-right .ax-demo-btn:not(.ax-mobile-cta) {
+        display: none;
+    }
+
+    .ax-mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ax-mobile-drawer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 1rem 1.25rem 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: #1E293B;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+
+    .ax-mobile-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 0.5rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: rgba(255, 255, 255, 0.85);
+        border-radius: var(--radius-md);
+    }
+
+    .ax-mobile-link:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .ax-mobile-sub-link {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.5rem 0.45rem 1.5rem;
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .ax-mobile-sub-link:hover {
+        color: #fff;
+    }
+
+    .ax-mobile-heading {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.4);
+        padding: 0.5rem 0.5rem 0.1rem;
+    }
+
+    .ax-mobile-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin: 0.35rem 0;
+    }
+
+    .ax-mobile-cta {
+        margin-top: 0.5rem;
+        justify-content: center;
+        padding: 0.7rem 1rem;
+    }
+}

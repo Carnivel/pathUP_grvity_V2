@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageTransition from '../../../../components/PageTransition';
-import { ArrowLeft, MapPin, Building, GraduationCap, ChevronRight, Briefcase } from 'lucide-react';
-import { getCollegesByCourseAndState, getTopCourseStateCombinations, getRelatedCourses, getStatesByCourse } from '../../../../lib/courseApi';
+import { ArrowLeft, MapPin, Building } from 'lucide-react';
+import { getCollegesByCourseAndState, getRelatedCourses, getStatesByCourse } from '../../../../lib/courseApi';
 import { courses } from '../../../../data/coursesData';
 import './CourseState.css';
 
@@ -75,7 +75,7 @@ export default async function CourseStatePage({ params, searchParams }) {
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
             />
             <PageTransition>
                 <div className="course-state-page">
@@ -87,7 +87,7 @@ export default async function CourseStatePage({ params, searchParams }) {
 
                             <div className="header-content">
                                 <h1>Top Colleges for {course.name} in {formattedState}</h1>
-                                <p>Compare <strong>{collegesData.count || collegesList.length}</strong> top-ranked colleges in {formattedState} based on 2024 Ranking, Fees, and Placements.</p>
+                                <p>Explore <strong>{collegesData.count || collegesList.length}</strong> colleges in {formattedState} offering {course.stream || 'degree'} programs.</p>
                             </div>
                         </div>
                     </div>
@@ -96,46 +96,85 @@ export default async function CourseStatePage({ params, searchParams }) {
                         <div className="cs-main">
                             {/* Colleges List */}
                             <div className="colleges-feed">
-                                {collegesList.length === 0 ? (
+                                {collegesData._unavailable ? (
                                     <div className="empty-state">
-                                        <h3>No Colleges Found</h3>
-                                        <p>We couldn't find any verified colleges offering {course.name} in {formattedState} at the moment.</p>
+                                        <h3>Catalog Temporarily Unavailable</h3>
+                                        <p>Could not connect to the college database right now. Please try refreshing shortly.</p>
+                                    </div>
+                                ) : collegesList.length === 0 ? (
+                                    <div className="space-y-6">
+                                        <div className="empty-state">
+                                            <h3>No Direct {course.name} Offerings Verified in {formattedState} Yet</h3>
+                                            <p>We only list colleges verified to offer this exact course specialization.</p>
+                                        </div>
+                                        {Array.isArray(collegesData.related_stream_results) && collegesData.related_stream_results.length > 0 && (
+                                            <div className="space-y-4">
+                                                <h3 className="text-lg font-bold text-[#14291c]">
+                                                    Related {course.stream || 'Degree'} Colleges in {formattedState}
+                                                </h3>
+                                                {collegesData.related_stream_results.map((college) => (
+                                                    <div key={college.id} className="cs-college-card">
+                                                        <div className="cs-card-header">
+                                                            <div className="cs-logo-placeholder">
+                                                                <Building size={24} color="#94a3b8" />
+                                                            </div>
+                                                            <div className="cs-card-title">
+                                                                <h2>{college.name}</h2>
+                                                                <span className="cs-location"><MapPin size={14} /> {[college.city, college.state].filter(Boolean).join(', ') || formattedState}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div className="cs-card-actions">
+                                                            <Link href={`/colleges/${college.slug || college.id}`} className="cs-btn cs-btn-view">
+                                                                View Profile &amp; Courses
+                                                            </Link>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
                                 ) : (
-                                    collegesList.map((college) => (
-                                        <div key={college.id} className="cs-college-card">
-                                            <div className="cs-card-header">
-                                                <div className="cs-logo-placeholder">
-                                                    <Building size={24} color="#94a3b8" />
-                                                </div>
-                                                <div className="cs-card-title">
-                                                    <h2>{college.name || `University of ${formattedState}`}</h2>
-                                                    <span className="cs-location"><MapPin size={14} /> {college.city || formattedState}</span>
-                                                </div>
-                                            </div>
-                                            <div className="cs-card-metrics">
-                                                <div className="metric">
-                                                    <span className="m-label">First Year Fee</span>
-                                                    <span className="m-val">{college.firstYearFee || '₹1,20,000'}</span>
-                                                </div>
-                                                <div className="metric">
-                                                    <span className="m-label">Avg Package</span>
-                                                    <span className="m-val">{college.avgPackage || '₹6.5 LPA'}</span>
-                                                </div>
-                                            </div>
-                                            <div className="cs-card-actions">
-                                                <Link href={`/colleges/${college.slug || college.id}`} className="cs-btn cs-btn-view">
-                                                    View Details
-                                                </Link>
-                                                <button className="cs-btn cs-btn-apply" style={{ background: course.color, color: 'white' }}>
-                                                    Apply Now
-                                                </button>
-                                            </div>
-                                        </div>
-                                    ))
-                                )}
+                                    collegesList.map((college) => {
+                                        const minFeeVal = Number(college.min_fee);
+                                        const feeText = Number.isFinite(minFeeVal) && minFeeVal > 0
+                                            ? `₹${Math.round(minFeeVal).toLocaleString('en-IN')}`
+                                            : 'Not listed';
+                                        const ratingText = college.rating ? `${college.rating} / 5` : 'N/A';
 
-                                {/* Pagination Controls logic would go here */}
+                                        return (
+                                            <div key={college.id} className="cs-college-card">
+                                                <div className="cs-card-header">
+                                                    <div className="cs-logo-placeholder">
+                                                        <Building size={24} color="#94a3b8" />
+                                                    </div>
+                                                    <div className="cs-card-title">
+                                                        <h2>{college.name}</h2>
+                                                        <span className="cs-location"><MapPin size={14} /> {[college.city, college.state].filter(Boolean).join(', ') || formattedState}</span>
+                                                    </div>
+                                                </div>
+                                                <div className="cs-card-metrics">
+                                                    <div className="metric">
+                                                        <span className="m-label">Starting Tuition</span>
+                                                        <span className="m-val">{feeText}</span>
+                                                    </div>
+                                                    <div className="metric">
+                                                        <span className="m-label">Rating</span>
+                                                        <span className="m-val">{ratingText}</span>
+                                                    </div>
+                                                    <div className="metric">
+                                                        <span className="m-label">Type</span>
+                                                        <span className="m-val">{college.ownership_type || 'Institution'}</span>
+                                                    </div>
+                                                </div>
+                                                <div className="cs-card-actions">
+                                                    <Link href={`/colleges/${college.slug || college.id}`} className="cs-btn cs-btn-view">
+                                                        View Profile &amp; Fees
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        );
+                                    })
+                                )}
                             </div>
                         </div>
 

@@ -21,7 +21,7 @@
     color: white;
     border-radius: var(--radius-full);
     font-weight: 500;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 4px 12px rgba(31, 61, 43, 0.2);
 }
 
 /* Layout Grid */
@@ -60,7 +60,7 @@
 }
 
 .btn-clear-filters {
-    background: rgba(79, 70, 229, 0.1);
+    background: rgba(31, 61, 43, 0.1);
     color: var(--color-primary);
     border: none;
     padding: 0.4rem 0.8rem;
@@ -72,7 +72,7 @@
 }
 
 .btn-clear-filters:hover {
-    background: rgba(79, 70, 229, 0.2);
+    background: rgba(31, 61, 43, 0.2);
 }
 
 .filter-group:last-child {
@@ -115,7 +115,7 @@
 .search-input-wrapper input:focus {
     border-color: var(--color-primary);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 3px rgba(31, 61, 43, 0.1);
 }
 
 .filter-options {
@@ -264,7 +264,7 @@
 
 .college-card {
     background: #ffffff;
-    border: 1px solid rgba(79, 70, 229, 0.1);
+    border: 1px solid rgba(31, 61, 43, 0.1);
     border-radius: 20px;
     padding: var(--spacing-xl);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -287,8 +287,8 @@
 
 .college-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.08);
-    border-color: rgba(79, 70, 229, 0.25);
+    box-shadow: 0 12px 30px rgba(31, 61, 43, 0.08);
+    border-color: rgba(31, 61, 43, 0.25);
 }
 
 .college-card::before {
@@ -333,12 +333,12 @@
 .placeholder-logo {
     width: 64px;
     height: 64px;
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(79, 70, 229, 0.15));
+    background: linear-gradient(135deg, rgba(31, 61, 43, 0.05), rgba(31, 61, 43, 0.15));
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(79, 70, 229, 0.1);
+    border: 1px solid rgba(31, 61, 43, 0.1);
 }
 
 .type-badge.standalone {
@@ -421,18 +421,18 @@
 }
 
 .college-card:hover .course-tags .tag {
-    border-color: rgba(79, 70, 229, 0.2);
-    background: rgba(79, 70, 229, 0.02);
+    border-color: rgba(31, 61, 43, 0.2);
+    background: rgba(31, 61, 43, 0.02);
 }
 
 .more-tag {
-    background: rgba(79, 70, 229, 0.05) !important;
+    background: rgba(31, 61, 43, 0.05) !important;
     color: var(--color-primary) !important;
-    border-color: rgba(79, 70, 229, 0.1) !important;
+    border-color: rgba(31, 61, 43, 0.1) !important;
 }
 
 .cutoff-bar {
-    background: rgba(6, 182, 212, 0.08);
+    background: rgba(46, 89, 64, 0.08);
     color: #0369A1;
     padding: 0.6rem 0.8rem;
     border-radius: var(--radius-md);
@@ -549,7 +549,7 @@
 
 .college-card.comparing-card {
     border-color: var(--color-primary) !important;
-    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25), 0 10px 25px -5px rgba(79, 70, 229, 0.1) !important;
+    box-shadow: 0 0 0 2px rgba(31, 61, 43, 0.25), 0 10px 25px -5px rgba(31, 61, 43, 0.1) !important;
 }
 
 .btn-apply-primary {
@@ -561,7 +561,7 @@
     font-size: 0.95rem;
     text-align: center;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 4px 12px rgba(31, 61, 43, 0.2);
     text-decoration: none;
     display: inline-block;
 }
@@ -569,7 +569,7 @@
 .btn-apply-primary:hover {
     background: var(--color-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 6px 16px rgba(31, 61, 43, 0.3);
 }
 
 /* Compare Toggle Button */
@@ -595,9 +595,9 @@
 }
 
 .btn-compare-toggle.active {
-    background: rgba(79, 70, 229, 0.1);
+    background: rgba(31, 61, 43, 0.1);
     color: var(--color-primary);
-    border-color: rgba(79, 70, 229, 0.3);
+    border-color: rgba(31, 61, 43, 0.3);
 }
 
 /* Floating Compare Drawer */
@@ -721,7 +721,7 @@
     }
 
     .mobile-filter-icon-btn:active {
-        background: rgba(79, 70, 229, 0.08);
+        background: rgba(31, 61, 43, 0.08);
         border-color: var(--color-primary);
         color: var(--color-primary);
     }
@@ -741,7 +741,7 @@
         align-items: center;
         justify-content: center;
         line-height: 1;
-        box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+        box-shadow: 0 2px 4px rgba(31, 61, 43, 0.3);
     }
 
     .mobile-filter-chips {
@@ -786,14 +786,14 @@
 
     .mobile-filter-chip:active,
     .mobile-filter-chip.open {
-        background: rgba(79, 70, 229, 0.06);
-        border-color: rgba(79, 70, 229, 0.3);
+        background: rgba(31, 61, 43, 0.06);
+        border-color: rgba(31, 61, 43, 0.3);
         color: var(--color-primary);
     }
 
     .mobile-filter-chip.active {
-        background: rgba(79, 70, 229, 0.1);
-        border-color: rgba(79, 70, 229, 0.35);
+        background: rgba(31, 61, 43, 0.1);
+        border-color: rgba(31, 61, 43, 0.35);
         color: var(--color-primary);
         font-weight: 600;
     }
@@ -886,11 +886,11 @@
     }
 
     .chip-option:active {
-        background: rgba(79, 70, 229, 0.04);
+        background: rgba(31, 61, 43, 0.04);
     }
 
     .chip-option.selected {
-        background: rgba(79, 70, 229, 0.06);
+        background: rgba(31, 61, 43, 0.06);
         color: var(--color-primary);
         font-weight: 600;
     }
@@ -1004,8 +1004,8 @@
     }
 
     .btn-close-filter {
-        background: rgba(244, 63, 94, 0.1);
-        color: #F43F5E;
+        background: rgba(166, 124, 82, 0.1);
+        color: #a67c52;
         border: none;
         width: 36px;
         height: 36px;
@@ -1018,7 +1018,7 @@
     }
 
     .btn-close-filter:hover {
-        background: rgba(244, 63, 94, 0.2);
+        background: rgba(166, 124, 82, 0.2);
     }
 }
 

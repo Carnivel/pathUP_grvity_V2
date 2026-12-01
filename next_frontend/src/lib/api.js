@@ -1,22 +1,20 @@
 /**
  * Centralized API utility for executing fetch requests against the Django backend.
- * Provides default headers, explicit error handling (preventing soft-404s), 
- * and Incremental Static Regeneration (ISR) caching logic.
+ * Provides explicit error/offline markers without serving fake college data.
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-if (!API_BASE_URL) {
-    console.warn("⚠️ WARNING: NEXT_PUBLIC_API_URL is not defined. API calls will use fallback mock data.");
-}
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 export async function fetchAPI(endpoint, options = {}) {
-    const url = `${API_BASE_URL}${endpoint}`;
+    if (!API_BASE_URL) {
+        return { results: [], count: 0, _offline: true, _error: true };
+    }
 
+    const url = `${API_BASE_URL}${endpoint}`;
     const defaultOptions = {
         headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
         },
-        // Default to ISR: Revalidate cached pages every 1 hour (3600 seconds)
         next: { revalidate: 3600 },
         ...options,
     };
@@ -29,98 +27,45 @@ export async function fetchAPI(endpoint, options = {}) {
                 return null;
             }
             console.warn(`[Warning] Failed to fetch API from ${url} (Status: ${response.status})`);
-            return { results: [], count: 0, _error: true };
+            return { results: [], count: 0, _error: true, status: response.status };
         }
 
         return await response.json();
     } catch (error) {
         console.warn(`[Network Error] API unreachable at ${url}: ${error.message}`);
-        
-        // --- FALLBACK MOCK DATA ---
-        if (endpoint.includes('courses')) {
-            try {
-                const { courses } = require('../data/coursesData');
-                if (endpoint.includes('slug')) return courses[0];
-                return { results: courses.slice(0, 10), count: courses.length, _offline: true };
-            } catch(e) {}
-        }
-        
-        if (endpoint.includes('colleges')) {
-            // Provide a few dummy colleges so it looks populated
-            const dummyColleges = [
-                {
-                    id: 1,
-                    name: "Indian Institute of Technology (IIT), Bombay",
-                    slug: "iit-bombay",
-                    location: "Mumbai, Maharashtra",
-                    type: "Public",
-                    category: "engineering",
-                    rating: 4.8,
-                    image: "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop",
-                    description: "One of the premier engineering institutes in India.",
-                    courses: [{ name: "B.Tech Computer Science", fees: "₹2,50,000" }],
-                    facilities: ["Hostel", "Library", "Labs", "Sports"]
-                },
-                {
-                    id: 2,
-                    name: "All India Institute of Medical Sciences (AIIMS)",
-                    slug: "aiims-delhi",
-                    location: "New Delhi",
-                    type: "Public",
-                    category: "medical",
-                    rating: 4.9,
-                    image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=1000&auto=format&fit=crop",
-                    description: "India's top medical college and hospital.",
-                    courses: [{ name: "MBBS", fees: "₹5,000" }],
-                    facilities: ["Hospital", "Library", "Labs"]
-                },
-                {
-                    id: 3,
-                    name: "Indian Institute of Management (IIM), Ahmedabad",
-                    slug: "iim-ahmedabad",
-                    location: "Ahmedabad, Gujarat",
-                    type: "Public",
-                    category: "management",
-                    rating: 4.8,
-                    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop",
-                    description: "The best B-School in the country.",
-                    courses: [{ name: "MBA", fees: "₹25,00,000" }],
-                    facilities: ["Library", "AC Classrooms", "Auditorium"]
-                }
-            ];
-            
-            if (endpoint.includes('iit-bombay')) return dummyColleges[0];
-            if (endpoint.includes('aiims-delhi')) return dummyColleges[1];
-            if (endpoint.includes('iim-ahmedabad')) return dummyColleges[2];
-
-            return { results: dummyColleges, count: dummyColleges.length, _offline: true };
-        }
-
-        return { results: [], count: 0, _offline: true };
+        return { results: [], count: 0, _offline: true, _error: true };
     }
 }
 
-/**
- * Convenience functions for specific data models
- */
+async function postJSON(endpoint, payload, defaultError) {
+    if (!API_BASE_URL) {
+        throw new Error('Backend API URL is not configured.');
+    }
 
-export async function getColleges(queryParams = "") {
-    // Disable caching for dynamic filter/sort queries so we always get fresh DB results
-    return fetchAPI(`/colleges/?${queryParams}`, { cache: 'no-store', next: { revalidate: 0 } });
+    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || err.error || defaultError);
+    }
+
+    return res.json();
+}
+
+export async function getColleges(queryParams = '', fetchOptions = { cache: 'no-store', next: { revalidate: 0 } }) {
+    const suffix = queryParams ? `?${queryParams}` : '';
+    return fetchAPI(`/colleges/${suffix}`, fetchOptions);
 }
 
 export async function getCollegeBySlug(slug) {
-    // Always fetch fresh data to ensure images and latest changes are reflected
     const data = await fetchAPI(`/colleges/${slug}/`, { cache: 'no-store', next: { revalidate: 0 } });
-    return data;
-}
-
-export async function getCourses(queryParams = "") {
-    return fetchAPI(`/courses/?${queryParams}`);
-}
-
-export async function getCourseBySlug(slug) {
-    const data = await fetchAPI(`/courses/${slug}/`);
+    if (data && (data._offline || data._error)) {
+        return { _unavailable: true };
+    }
     return data;
 }
 
@@ -129,4 +74,51 @@ export async function getCollegesComparison({ ids = [], slugs = [] } = {}) {
     if (ids && ids.length > 0) params.set('ids', ids.join(','));
     if (slugs && slugs.length > 0) params.set('slugs', slugs.join(','));
     return fetchAPI(`/colleges/compare/?${params.toString()}`, { cache: 'no-store', next: { revalidate: 0 } });
+}
+
+export async function searchColleges(query = '', { limit = 12, offset = 0, city = '', state = '', course = '' } = {}) {
+    const params = new URLSearchParams();
+    if (query) params.set('q', query);
+    params.set('limit', String(limit));
+    params.set('offset', String(offset));
+    if (city) params.set('city', city);
+    if (state) params.set('state', state);
+    if (course) params.set('course', course);
+    return fetchAPI(`/colleges/search/?${params.toString()}`, { cache: 'no-store', next: { revalidate: 0 } });
+}
+
+export async function getFeeAtlas(queryParams = '') {
+    return fetchAPI(`/insights/fee-atlas/?${queryParams}`, { cache: 'no-store', next: { revalidate: 0 } });
+}
+
+export async function getCutoffPrediction(queryParams = '') {
+    return fetchAPI(`/predictor/?${queryParams}`, { cache: 'no-store', next: { revalidate: 0 } });
+}
+
+export async function reportCollegeCorrection(slug, payload) {
+    return postJSON(
+        `/colleges/${slug}/report-correction/`,
+        payload,
+        'Could not submit correction report.'
+    );
+}
+
+export async function getStatesSummary() {
+    return fetchAPI('/seo/states/');
+}
+
+export async function getCitiesSummary() {
+    return fetchAPI('/seo/cities/');
+}
+
+export async function getCampusOverview(params = '') {
+    return fetchAPI(`/campus/overview/?${params}`, { cache: 'no-store', next: { revalidate: 0 } });
+}
+
+export async function markCampusAttendance(payload) {
+    return postJSON('/campus/attendance/mark/', payload, 'Could not save attendance session.');
+}
+
+export async function submitInstitutionLead(payload) {
+    return postJSON('/campus/leads/', payload, 'Could not submit inquiry.');
 }

@@ -32,11 +32,11 @@ const Ambassador = () => {
 
     const benefits = [
         { icon: <DollarSign size={28} />, title: 'Earn Referral Rewards', description: 'Earn rewards for every successful admission that happens through your referral link.', color: '#059669' },
-        { icon: <Award size={28} />, title: 'Official Certificate', description: 'Receive an official PathUp Ambassador certificate to boost your resume and LinkedIn.', color: '#4F46E5' },
+        { icon: <Award size={28} />, title: 'Official Certificate', description: 'Receive an official PathUp Ambassador certificate to boost your resume and LinkedIn.', color: '#1f3d2b' },
         { icon: <TrendingUp size={28} />, title: 'Leadership Experience', description: 'Develop real-world leadership, communication, and networking skills while still in school.', color: '#D97706' },
-        { icon: <Users size={28} />, title: 'Build Your Network', description: 'Connect with students, educational institutions, and the PathUp team across India.', color: '#06B6D4' },
+        { icon: <Users size={28} />, title: 'Build Your Network', description: 'Connect with students, educational institutions, and the PathUp team across India.', color: '#2e5940' },
         { icon: <Star size={28} />, title: 'Resume Builder', description: 'Stand out in college applications and interviews with a verified ambassador role.', color: '#EC4899' },
-        { icon: <Gift size={28} />, title: 'Exclusive Perks', description: 'Get early access to new features, special events, and ambassador-only merchandise.', color: '#8B5CF6' },
+        { icon: <Gift size={28} />, title: 'Exclusive Perks', description: 'Get early access to new features, special events, and ambassador-only merchandise.', color: '#2e5940' },
     ];
 
     const steps = [
@@ -56,7 +56,7 @@ const Ambassador = () => {
     ];
 
     const rewards = [
-        { tier: 'Registration', description: 'A student registers on PathUp through your link', reward: 'Points + Badge', icon: <UserCheck size={22} />, color: '#06B6D4' },
+        { tier: 'Registration', description: 'A student registers on PathUp through your link', reward: 'Points + Badge', icon: <UserCheck size={22} />, color: '#2e5940' },
         { tier: 'Application', description: 'A student submits a college application via PathUp', reward: 'Bonus Points', icon: <FileText size={22} />, color: '#D97706' },
         { tier: 'Admission', description: 'A student successfully takes admission through PathUp', reward: 'Referral Reward Payout', icon: <GraduationCap size={22} />, color: '#059669' },
     ];
@@ -273,7 +273,7 @@ const Ambassador = () => {
                             <div className="amb-elig-list">
                                 {eligibility.map((e, idx) => (
                                     <div key={idx} className="amb-elig-item">
-                                        <CheckCircle2 size={20} color="#4F46E5" />
+                                        <CheckCircle2 size={20} color="#1f3d2b" />
                                         <span>{e}</span>
                                     </div>
                                 ))}

@@ -1,11 +1,11 @@
 .premium-template {
-    background: #f8fafc;
+    background: #f6f1e5;
     min-height: 100vh;
 }
 
 /* Premium Dark Hero Section */
 .premium-hero {
-    background: #0f172a;
+    background: #14291c;
     padding: var(--spacing-4xl) 0 8rem;
     position: relative;
     overflow: hidden;
@@ -216,7 +216,7 @@
 
 .card-header h2 {
     font-size: 1.6rem;
-    color: #1e293b;
+    color: #1f3d2b;
     margin: 0;
     padding: 0;
     border: none;
@@ -239,10 +239,10 @@
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    background: #f8fafc;
+    background: #f6f1e5;
     padding: 1.25rem;
     border-radius: 16px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9cbb0;
     transition: all 0.2s ease;
 }
 
@@ -265,7 +265,7 @@
 }
 
 .date-value {
-    color: #0f172a;
+    color: #14291c;
     font-weight: 700;
     font-size: 1.05rem;
 }
@@ -284,12 +284,12 @@
     padding: 1.25rem 1.5rem;
     background: white;
     border-radius: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9cbb0;
     transition: all 0.2s ease;
 }
 
 .syllabus-row:hover {
-    background: #f8fafc;
+    background: #f6f1e5;
     transform: translateX(6px);
 }
 
@@ -331,7 +331,7 @@
 
 .eligibility-widget h3 {
     font-size: 1.4rem;
-    color: #0f172a;
+    color: #14291c;
     margin-bottom: 1.5rem;
 }
 
@@ -352,7 +352,7 @@
 
 .req-value {
     font-size: 1.15rem;
-    color: #0f172a;
+    color: #14291c;
     font-weight: 600;
     line-height: 1.5;
 }
@@ -400,7 +400,7 @@
 
 .btn-light {
     background: white;
-    color: #0f172a;
+    color: #14291c;
     font-weight: 700;
     padding: 0.8rem 2rem;
     border-radius: 50px;

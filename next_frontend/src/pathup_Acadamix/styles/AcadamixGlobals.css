@@ -1,0 +1,295 @@
+/* =============================================
+   PathUp Acadamix — Global Style Overrides
+   Forest Green (#1f3d2b) & Sand Beige (#e8dcc4)
+   ============================================= */
+
+.ax-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.ax-main-content {
+    flex: 1;
+}
+
+/* ---- Institution-specific typography accents ---- */
+.ax-app .text-gradient {
+    background: linear-gradient(135deg, #e8dcc4, #f6f1e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---- Institution hero background variant ---- */
+.ax-app .solutions-hero {
+    background: linear-gradient(135deg, #14291c 0%, #1f3d2b 60%, #14291c 100%);
+    border-bottom: 1px solid rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .solutions-hero h1 {
+    color: #f6f1e5;
+}
+
+.ax-app .solutions-hero p {
+    color: rgba(232, 220, 196, 0.85);
+}
+
+.ax-app .sol-badge {
+    background: rgba(232, 220, 196, 0.15);
+    color: #e8dcc4;
+}
+
+.ax-app .sol-primary-btn {
+    background: #e8dcc4;
+    color: #1f3d2b;
+    font-weight: 700;
+}
+
+.ax-app .sol-primary-btn:hover {
+    background: #f6f1e5;
+}
+
+.ax-app .sol-secondary-btn {
+    border-color: rgba(232, 220, 196, 0.3);
+    background: rgba(232, 220, 196, 0.08);
+    color: #f6f1e5;
+}
+
+/* ---- Module cards with dark forest accents ---- */
+.ax-app .sol-module-card {
+    background: #1f3d2b;
+    border-color: rgba(232, 220, 196, 0.14);
+    color: #f6f1e5;
+}
+
+.ax-app .sol-module-card p {
+    color: rgba(232, 220, 196, 0.78);
+}
+
+.ax-app .sol-module-icon {
+    background: rgba(232, 220, 196, 0.14);
+    color: #e8dcc4;
+}
+
+.ax-app .sol-section-head span {
+    color: #e8dcc4;
+}
+
+.ax-app .sol-section-head h2 {
+    color: #f6f1e5;
+}
+
+.ax-app .sol-hero-stat strong {
+    color: #e8dcc4;
+}
+
+.ax-app .sol-hero-stat span {
+    color: rgba(232, 220, 196, 0.75);
+}
+
+.ax-app .sol-filter-pill {
+    border-color: rgba(232, 220, 196, 0.2);
+    background: rgba(232, 220, 196, 0.06);
+    color: rgba(232, 220, 196, 0.8);
+}
+
+.ax-app .sol-filter-pill:hover {
+    border-color: #e8dcc4;
+    color: #f6f1e5;
+}
+
+.ax-app .sol-filter-pill.active {
+    background: #e8dcc4;
+    border-color: transparent;
+    color: #1f3d2b;
+}
+
+.ax-app .sol-upcoming-badge {
+    background: rgba(232, 220, 196, 0.16);
+    color: #e8dcc4;
+}
+
+.ax-app .sol-faq-item {
+    background: #1f3d2b;
+    border-color: rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .sol-faq-q {
+    color: #f6f1e5;
+}
+
+.ax-app .sol-faq-a {
+    color: rgba(232, 220, 196, 0.78);
+}
+
+/* ---- Demo form card dark variant ---- */
+.ax-app .sol-demo-card {
+    background: #1f3d2b;
+    border-color: rgba(232, 220, 196, 0.16);
+}
+
+.ax-app .sol-demo-info h2 {
+    color: #f6f1e5;
+}
+
+.ax-app .sol-demo-info p {
+    color: rgba(232, 220, 196, 0.78);
+}
+
+.ax-app .sol-inline-link {
+    color: #e8dcc4;
+}
+
+.ax-app .sol-demo-form input,
+.ax-app .sol-demo-form select,
+.ax-app .sol-demo-form textarea {
+    background: #14291c;
+    border-color: rgba(232, 220, 196, 0.2);
+    color: #f6f1e5;
+}
+
+.ax-app .sol-demo-form input::placeholder,
+.ax-app .sol-demo-form textarea::placeholder {
+    color: rgba(232, 220, 196, 0.45);
+}
+
+/* ---- Campus portal dark forest overrides ---- */
+.ax-app .campus-header {
+    background: linear-gradient(135deg, #14291c 0%, #1f3d2b 100%);
+    border-bottom: 1px solid rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .campus-back {
+    color: rgba(232, 220, 196, 0.75);
+}
+
+.ax-app .campus-header h1 {
+    color: #f6f1e5;
+}
+
+.ax-app .campus-header p {
+    color: rgba(232, 220, 196, 0.78);
+}
+
+.ax-app .campus-mode-pill {
+    background: rgba(232, 220, 196, 0.14);
+    color: #e8dcc4;
+}
+
+.ax-app .campus-export-btn {
+    border-color: rgba(232, 220, 196, 0.25);
+    background: rgba(232, 220, 196, 0.08);
+    color: #f6f1e5;
+}
+
+.ax-app .campus-kpi-card {
+    background: #1f3d2b;
+    border-color: rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .campus-kpi-card span {
+    color: rgba(232, 220, 196, 0.72);
+}
+
+.ax-app .campus-kpi-card strong {
+    color: #f6f1e5;
+}
+
+.ax-app .campus-card {
+    background: #1f3d2b;
+    border-color: rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .campus-card h2,
+.ax-app .campus-card h3,
+.ax-app .campus-side-col h3 {
+    color: #f6f1e5;
+}
+
+.ax-app .campus-quick-marks button {
+    border-color: rgba(232, 220, 196, 0.22);
+    background: rgba(232, 220, 196, 0.08);
+    color: #e8dcc4;
+}
+
+.ax-app .campus-session-inputs label {
+    color: rgba(232, 220, 196, 0.78);
+}
+
+.ax-app .campus-session-inputs input,
+.ax-app .campus-session-inputs select {
+    background: #14291c;
+    border-color: rgba(232, 220, 196, 0.2);
+    color: #f6f1e5;
+}
+
+.ax-app .campus-table th {
+    color: rgba(232, 220, 196, 0.65);
+}
+
+.ax-app .campus-table td {
+    color: #f6f1e5;
+    border-bottom-color: rgba(232, 220, 196, 0.1);
+}
+
+.ax-app .campus-table th {
+    border-bottom-color: rgba(232, 220, 196, 0.15);
+}
+
+.ax-app .campus-elig-row {
+    background: rgba(232, 220, 196, 0.07);
+}
+
+.ax-app .campus-elig-row strong {
+    color: #f6f1e5;
+}
+
+.ax-app .campus-elig-row small {
+    color: rgba(232, 220, 196, 0.6);
+}
+
+.ax-app .campus-session-item {
+    background: rgba(232, 220, 196, 0.07);
+    color: #f6f1e5;
+}
+
+.ax-app .campus-session-item span {
+    color: rgba(232, 220, 196, 0.65);
+}
+
+.ax-app .campus-save-btn {
+    background: #e8dcc4;
+    color: #1f3d2b;
+    font-weight: 700;
+}
+
+.ax-app .campus-save-bar {
+    border-top-color: rgba(232, 220, 196, 0.14);
+}
+
+.ax-app .st-btn {
+    border-color: rgba(232, 220, 196, 0.22);
+    color: rgba(232, 220, 196, 0.85);
+}
+
+/* Body bg override when institution layout is active */
+.ax-app .campus-page,
+.ax-app .solutions-page {
+    background: #14291c;
+}
+
+/* Success box in dark mode */
+.ax-app .sol-success-box {
+    background: rgba(232, 220, 196, 0.1);
+    border-color: rgba(232, 220, 196, 0.28);
+}
+
+.ax-app .sol-success-box h3 {
+    color: #f6f1e5;
+}
+
+.ax-app .sol-success-box p {
+    color: rgba(232, 220, 196, 0.8);
+}

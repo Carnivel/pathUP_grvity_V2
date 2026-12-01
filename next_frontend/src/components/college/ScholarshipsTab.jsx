@@ -1,70 +1,66 @@
 "use client";
-import React, { useState } from 'react';
-import { Award, IndianRupee, CheckCircle, ExternalLink } from 'lucide-react';
+import React from 'react';
+import Link from 'next/link';
+import { Award, ExternalLink, ArrowRight } from 'lucide-react';
 
 export default function ScholarshipsTab({ college }) {
-    const scholarships = [
+    const publicSchemes = [
         {
-            name: 'Merit-Based Scholarship',
-            amount: 'Up to ₹1,00,000/year',
-            eligibility: 'Students scoring 90%+ in qualifying exam or top 10% in entrance exam.',
-            type: 'Merit',
-            color: '#10B981'
+            name: 'National Scholarship Portal (NSP)',
+            scope: 'Central & State Govt. Schemes',
+            note: 'Covers Central Sector Scholarship, AICTE Pragati/Saksham, and minority/category post-matric scholarships.',
+            color: '#1f3d2b',
         },
         {
-            name: 'SC/ST/OBC Scholarship',
-            amount: 'Full Tuition Fee Waiver',
-            eligibility: 'Students belonging to SC/ST/OBC category with valid caste certificate.',
-            type: 'Category',
-            color: '#8B5CF6'
-        },
-        {
-            name: 'Sports Scholarship',
-            amount: 'Up to ₹50,000/year',
-            eligibility: 'National/State level sports achievements with supporting certificates.',
-            type: 'Sports',
-            color: '#F59E0B'
-        },
-        {
-            name: 'Central Govt. Scholarship (NSP)',
-            amount: 'Varies by scheme',
-            eligibility: 'Family income below ₹8 LPA. Apply via National Scholarship Portal.',
-            type: 'Government',
-            color: '#3B82F6'
+            name: 'State Higher-Education Grants & Fee Concessions',
+            scope: 'State Government Eligibility',
+            note: 'Includes state-level e-Grantz / category tuition waivers and merit-cum-means grants based on income and reservation rules.',
+            color: '#2e5940',
         },
     ];
 
     return (
         <div className="fade-in">
-            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '0.5rem', color: '#0F172A', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Award size={22} color="#F59E0B" /> Scholarships & Financial Aid
+            <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '0.5rem', color: '#14291c', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Award size={22} color="#F59E0B" /> Scholarships &amp; Financial Aid
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '2rem', lineHeight: '1.6' }}>
-                {college.name} offers various scholarships to support students from diverse backgrounds. Below are the key financial aid options available.
-            </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                {scholarships.map((s, i) => (
-                    <div key={i} style={{ display: 'flex', gap: '1rem', padding: '1.25rem', background: '#ffffff', borderRadius: '10px', border: '1px solid #E2E8F0', boxShadow: '0 1px 2px rgba(0,0,0,0.02)', transition: 'box-shadow 0.2s', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ padding: '1rem 1.25rem', background: '#f6f1e5', border: '1px dashed #d9cbb0', borderRadius: '10px', marginBottom: '1.5rem' }}>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569', lineHeight: '1.6' }}>
+                    Institution-specific merit waivers for <strong style={{ color: '#14291c' }}>{college.name}</strong> are not tracked directly on this profile yet. Check the official college portal or apply via eligible government scholarship schemes below.
+                </p>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.75rem' }}>
+                {publicSchemes.map((s) => (
+                    <div key={s.name} style={{ display: 'flex', gap: '1rem', padding: '1.25rem', background: '#ffffff', borderRadius: '10px', border: '1px solid #d9cbb0', position: 'relative', overflow: 'hidden' }}>
                         <div style={{ position: 'absolute', top: 0, left: 0, width: '4px', height: '100%', background: s.color }}></div>
                         <div style={{ paddingLeft: '12px', flex: 1 }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-                                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: '#0F172A' }}>{s.name}</h3>
-                                <span style={{ fontSize: '0.75rem', fontWeight: '700', padding: '3px 10px', borderRadius: '20px', background: `${s.color}15`, color: s.color, border: `1px solid ${s.color}30` }}>{s.type}</span>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
+                                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: '#14291c' }}>{s.name}</h3>
+                                <span style={{ fontSize: '0.75rem', fontWeight: '700', padding: '3px 10px', borderRadius: '20px', background: '#f6f1e5', color: '#14291c', border: '1px solid #d9cbb0' }}>{s.scope}</span>
                             </div>
-                            <p style={{ margin: '0 0 8px 0', fontSize: '1.1rem', fontWeight: '800', color: s.color }}>{s.amount}</p>
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748B', lineHeight: '1.5' }}>
-                                <strong style={{ color: '#475569' }}>Eligibility:</strong> {s.eligibility}
-                            </p>
+                            <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748B', lineHeight: '1.5' }}>{s.note}</p>
                         </div>
                     </div>
                 ))}
             </div>
 
-            <div style={{ marginTop: '2rem', padding: '1.25rem', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px' }}>
-                <p style={{ margin: 0, fontSize: '0.9rem', color: '#92400E', fontWeight: '600', lineHeight: '1.6' }}>
-                    💡 <strong>Pro Tip:</strong> Apply for government scholarships via the <a href="https://scholarships.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#B45309', fontWeight: '700' }}>National Scholarship Portal (NSP)</a> before the deadline. Many students miss out simply because they don't apply on time.
-                </p>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <a
+                    href="https://scholarships.gov.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: '#14291c', color: 'white', borderRadius: '8px', fontWeight: '700', fontSize: '0.9rem', textDecoration: 'none' }}
+                >
+                    National Scholarship Portal <ExternalLink size={15} />
+                </a>
+                <Link
+                    href="/scholarships"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: 'white', color: '#14291c', border: '1px solid #d9cbb0', borderRadius: '8px', fontWeight: '700', fontSize: '0.9rem', textDecoration: 'none' }}
+                >
+                    Explore All Scholarships <ArrowRight size={15} />
+                </Link>
             </div>
         </div>
     );

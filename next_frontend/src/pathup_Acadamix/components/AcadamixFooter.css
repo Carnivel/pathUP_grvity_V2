@@ -1,0 +1,154 @@
+/* =============================================
+   PathUp Acadamix — Footer (Forest Green & Sand Beige)
+   ============================================= */
+.ax-footer {
+    background: #14291c;
+    border-top: 1px solid rgba(232, 220, 196, 0.12);
+    padding-top: var(--spacing-4xl);
+    margin-top: auto;
+    color: rgba(232, 220, 196, 0.8);
+}
+
+.ax-footer-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3xl);
+    margin-bottom: var(--spacing-3xl);
+}
+
+@media (min-width: 768px) {
+    .ax-footer-container {
+        grid-template-columns: 1fr 2.5fr;
+    }
+}
+
+/* ---- Brand ---- */
+.ax-footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.ax-footer-logo .custom-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,0.3));
+}
+
+.ax-footer-name {
+    font-family: var(--font-family-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #f6f1e5;
+}
+
+.ax-footer-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: #e8dcc4;
+    color: #1f3d2b;
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--radius-full);
+    margin-left: 0.35rem;
+}
+
+.ax-footer-desc {
+    color: rgba(232, 220, 196, 0.65);
+    max-width: 300px;
+    margin-bottom: var(--spacing-lg);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.ax-footer-socials {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.ax-footer-socials a {
+    color: rgba(232, 220, 196, 0.55);
+    transition: color var(--transition-fast);
+}
+
+.ax-footer-socials a:hover {
+    color: #e8dcc4;
+}
+
+/* ---- Link Grid ---- */
+.ax-footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.ax-link-group h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #f6f1e5;
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ax-link-group a {
+    display: block;
+    color: rgba(232, 220, 196, 0.65);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.88rem;
+    transition: color var(--transition-fast);
+}
+
+.ax-link-group a:hover {
+    color: #e8dcc4;
+}
+
+.ax-loc-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: rgba(232, 220, 196, 0.6);
+    margin-bottom: 0.5rem;
+    font-size: 0.88rem;
+}
+
+/* ---- Bottom Bar ---- */
+.ax-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: var(--spacing-lg) 0;
+    border-top: 1px solid rgba(232, 220, 196, 0.12);
+    margin: 0 auto;
+    max-width: 1280px;
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .ax-footer-bottom {
+        padding-left: var(--spacing-xl);
+        padding-right: var(--spacing-xl);
+    }
+}
+
+.ax-footer-bottom p {
+    font-size: 0.82rem;
+    color: rgba(232, 220, 196, 0.5);
+}
+
+.ax-footer-student-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(232, 220, 196, 0.65);
+    transition: color var(--transition-fast);
+}
+
+.ax-footer-student-link:hover {
+    color: #e8dcc4;
+}

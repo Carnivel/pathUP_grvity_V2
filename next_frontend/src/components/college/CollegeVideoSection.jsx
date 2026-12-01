@@ -53,7 +53,7 @@ const LiteYouTubeEmbed = ({ video }) => {
                     borderRadius: '12px',
                     overflow: 'hidden',
                     cursor: 'pointer',
-                    background: '#0F172A',
+                    background: '#14291c',
                     boxShadow: isHovered ? '0 10px 30px rgba(0,0,0,0.15)' : 'none',
                     transition: 'all 0.3s ease'
                 }}
@@ -122,7 +122,7 @@ const LiteYouTubeEmbed = ({ video }) => {
                     margin: 0, 
                     fontSize: '0.95rem', 
                     fontWeight: '600', 
-                    color: '#1E293B',
+                    color: '#1f3d2b',
                     display: '-webkit-box',
                     WebkitLineClamp: 2,
                     WebkitBoxOrient: 'vertical',
@@ -142,7 +142,7 @@ export default function CollegeVideoSection({ videos }) {
     return (
         <div style={{ marginTop: '3rem', marginBottom: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0F172A', margin: 0 }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#14291c', margin: 0 }}>
                     Campus Videos
                 </h2>
             </div>

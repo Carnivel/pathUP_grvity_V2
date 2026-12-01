@@ -16,11 +16,11 @@ export default function FAQSection({ faqs }) {
             className="border border-gray-200 rounded-xl overflow-hidden hover:border-gray-300 transition-colors bg-white shadow-sm"
           >
             <button
-              className="w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="w-full px-6 py-5 flex justify-between items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1f3d2b]"
               onClick={() => setOpenIndex(index === openIndex ? null : index)}
             >
               <span className="font-semibold text-gray-900 text-lg pr-4">{faq.question}</span>
-              <span className="text-gray-400 flex-shrink-0 bg-gray-50 rounded-full p-2 h-8 w-8 flex items-center justify-center">
+              <span className="text-gray-400 flex-shrink-0 bg-[#f6f1e5] rounded-full p-2 h-8 w-8 flex items-center justify-center">
                 {openIndex === index ? "−" : "+"}
               </span>
             </button>
