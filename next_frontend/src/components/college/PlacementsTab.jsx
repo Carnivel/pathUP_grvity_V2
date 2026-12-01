@@ -1,18 +1,38 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { TrendingUp, Briefcase } from 'lucide-react';
 import { formatSalaryValue } from '../../lib/formatters';
+
+function isValidImageUrl(url) {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+    try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+        return false;
+    }
+}
 
 export default function PlacementsTab({ college }) {
     const placements = Array.isArray(college.placements) ? college.placements : [];
     const summary = college.placements_summary || {};
-    const highestFormatted = formatSalaryValue(summary.highest_salary);
-    const avgFormatted = formatSalaryValue(summary.avg_salary);
-    const rateFormatted = summary.avg_placement_rate != null ? `${summary.avg_placement_rate}%` : null;
+    const highestFormatted = formatSalaryValue(summary.highest_salary ?? college.highest_salary);
+    const avgFormatted = formatSalaryValue(summary.avg_salary ?? college.average_salary);
+    const rawRate = summary.avg_placement_rate ?? college.placement_rate;
+    const rateFormatted = rawRate != null ? `${rawRate}%` : null;
+    const placementYear = summary.placement_year || college.placement_year || '';
+    const rawImageUrl = (summary.placement_image_url || college.placement_image_url || '').trim();
+    const validImageUrl = isValidImageUrl(rawImageUrl) ? rawImageUrl : '';
     const recruiters = Array.isArray(summary.recruiters) ? summary.recruiters : [];
 
+    const [brokenUrl, setBrokenUrl] = useState('');
+    const showPlacementImage = Boolean(validImageUrl && brokenUrl !== validImageUrl);
+
     const hasAnyData = Boolean(
-        highestFormatted || avgFormatted || rateFormatted || placements.length > 0 || recruiters.length > 0
+        highestFormatted || avgFormatted || rateFormatted || placements.length > 0 || recruiters.length > 0 || showPlacementImage
     );
 
     if (!hasAnyData) {
@@ -32,29 +52,44 @@ export default function PlacementsTab({ college }) {
     return (
         <div className="fade-in">
             <h2 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: '#14291c', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <TrendingUp size={22} color="#10B981" /> Placement Highlights
+                <TrendingUp size={22} color="#10B981" />
+                <span>Placement Highlights{placementYear ? ` (${placementYear})` : ''}</span>
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
-                <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
-                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Highest Package</p>
-                    <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: highestFormatted ? '#10B981' : '#64748B' }}>
-                        {highestFormatted || 'Not listed'}
-                    </h3>
+            {(highestFormatted || avgFormatted || rateFormatted) && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+                    <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
+                        <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Highest Package</p>
+                        <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: highestFormatted ? '#10B981' : '#64748B' }}>
+                            {highestFormatted || 'Not listed'}
+                        </h3>
+                    </div>
+                    <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
+                        <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Average Package</p>
+                        <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: avgFormatted ? '#1f3d2b' : '#64748B' }}>
+                            {avgFormatted || 'Not listed'}
+                        </h3>
+                    </div>
+                    <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
+                        <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Placement Rate</p>
+                        <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: rateFormatted ? '#2e5940' : '#64748B' }}>
+                            {rateFormatted || 'Not listed'}
+                        </h3>
+                    </div>
                 </div>
-                <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
-                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Average Package</p>
-                    <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: avgFormatted ? '#1f3d2b' : '#64748B' }}>
-                        {avgFormatted || 'Not listed'}
-                    </h3>
+            )}
+
+            {showPlacementImage && (
+                <div style={{ marginBottom: '2rem', borderRadius: '12px', overflow: 'hidden', border: '1px solid #d9cbb0', background: '#ffffff' }}>
+                    <img
+                        key={validImageUrl}
+                        src={validImageUrl}
+                        alt={`${college.name} placement highlights`}
+                        onError={() => setBrokenUrl(validImageUrl)}
+                        style={{ display: 'block', width: '100%', maxHeight: '420px', objectFit: 'contain' }}
+                    />
                 </div>
-                <div style={{ background: '#f6f1e5', border: '1px solid #d9cbb0', padding: '1.5rem', borderRadius: '12px' }}>
-                    <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '8px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Placement Rate</p>
-                    <h3 style={{ fontSize: '1.8rem', fontWeight: '800', margin: 0, color: rateFormatted ? '#2e5940' : '#64748B' }}>
-                        {rateFormatted || 'Not listed'}
-                    </h3>
-                </div>
-            </div>
+            )}
 
             {placements.length > 0 && (
                 <>

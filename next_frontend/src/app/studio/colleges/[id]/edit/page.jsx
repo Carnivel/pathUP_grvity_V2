@@ -29,6 +29,7 @@ import {
   X,
 } from "lucide-react";
 import StudioShell, { STATUS_BADGE_MAP } from "../../../StudioShell";
+import MediaPickerModal from "../../../components/editor/MediaPickerModal";
 import { studioApi } from "@/lib/studioApi";
 
 const TABS = [
@@ -86,6 +87,7 @@ function CollegeEditorWorkspace({ collegeId, user }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [placementMediaOpen, setPlacementMediaOpen] = useState(false);
 
   // Active proposal tracking & citations
   const [activeProposalId, setActiveProposalId] = useState(null);
@@ -156,6 +158,12 @@ function CollegeEditorWorkspace({ collegeId, user }) {
         admissions_info: col.admissions_info && typeof col.admissions_info === "object" ? col.admissions_info : {},
         scholarships_info: Array.isArray(col.scholarships_info) ? col.scholarships_info : [],
         college_faqs: Array.isArray(col.college_faqs) ? col.college_faqs : [],
+        placement_rate: col.placement_rate ?? "",
+        average_salary: col.average_salary ?? "",
+        highest_salary: col.highest_salary ?? "",
+        placement_year: col.placement_year || "",
+        major_recruiters: col.major_recruiters || "",
+        placement_image_url: col.placement_image_url || "",
       };
       // Check local draft recovery
       if (typeof window !== "undefined") {
@@ -218,6 +226,9 @@ function CollegeEditorWorkspace({ collegeId, user }) {
         established_year: form.established_year ? Number(form.established_year) : null,
         nirf_rank: form.nirf_rank ? Number(form.nirf_rank) : null,
         nirf_year: form.nirf_year ? Number(form.nirf_year) : null,
+        placement_rate: form.placement_rate !== "" && form.placement_rate != null ? Number(form.placement_rate) : null,
+        average_salary: form.average_salary !== "" && form.average_salary != null ? Number(form.average_salary) : null,
+        highest_salary: form.highest_salary !== "" && form.highest_salary != null ? Number(form.highest_salary) : null,
       };
       let prop;
       if (activeProposalId) {
@@ -747,23 +758,141 @@ function CollegeEditorWorkspace({ collegeId, user }) {
           )}
 
           {activeTab === "placements" && (
-            <div className="cms-card p-5 space-y-3 text-xs">
-              <h2 className="text-sm font-bold">Placement Outcomes Snapshot</h2>
-              <p className="text-[var(--cms-text-muted)]">
-                Course-wise placement rates, average packages, and highest packages are edited inside each offering under &ldquo;Fees &amp; Offerings&rdquo;.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(data.offerings || []).slice(0, 6).map((off) => (
-                  <div key={off.id} className="p-3 rounded-xl border border-[var(--cms-border)] bg-[var(--cms-surface-subtle)]/40">
-                    <div className="font-bold truncate">{off.course_name}</div>
-                    <div className="mt-1.5 space-y-1 text-[11px]">
-                      <div>Rate: {off.placement_rate != null ? `${off.placement_rate}%` : "Not reported"}</div>
-                      <div>Avg Salary: {off.average_salary != null ? `₹${Number(off.average_salary).toLocaleString("en-IN")}` : "—"}</div>
-                      <div>Highest: {off.highest_salary != null ? `₹${Number(off.highest_salary).toLocaleString("en-IN")}` : "—"}</div>
+            <div className="space-y-4 text-xs">
+              <div className="cms-card p-5 space-y-4">
+                <div>
+                  <h2 className="text-sm font-bold">College Placement Highlights</h2>
+                  <p className="text-[var(--cms-text-muted)] mt-0.5">
+                    Enter overall college placement statistics (NIRF / brochure figures). Changes stage into a Data Proposal for review before going live.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div>
+                    <label className="block font-semibold mb-1">Placement Rate (%)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      min="0"
+                      max="100"
+                      value={form.placement_rate}
+                      onChange={(e) => setForm({ ...form, placement_rate: e.target.value })}
+                      placeholder="e.g. 88.5"
+                      className="cms-input w-full px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold mb-1">Average Package (₹ / yr)</label>
+                    <input
+                      type="number"
+                      step="1"
+                      min="0"
+                      value={form.average_salary}
+                      onChange={(e) => setForm({ ...form, average_salary: e.target.value })}
+                      placeholder="e.g. 650000"
+                      className="cms-input w-full px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold mb-1">Highest Package (₹ / yr)</label>
+                    <input
+                      type="number"
+                      step="1"
+                      min="0"
+                      value={form.highest_salary}
+                      onChange={(e) => setForm({ ...form, highest_salary: e.target.value })}
+                      placeholder="e.g. 2400000"
+                      className="cms-input w-full px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold mb-1">Placement Year</label>
+                    <input
+                      type="text"
+                      value={form.placement_year}
+                      onChange={(e) => setForm({ ...form, placement_year: e.target.value })}
+                      placeholder="e.g. 2026"
+                      className="cms-input w-full px-3 py-2"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-semibold mb-1">Top Recruiters (comma-separated)</label>
+                  <input
+                    type="text"
+                    value={form.major_recruiters}
+                    onChange={(e) => setForm({ ...form, major_recruiters: e.target.value })}
+                    placeholder="e.g. TCS, Infosys, Wipro, Bosch"
+                    className="cms-input w-full px-3 py-2"
+                  />
+                </div>
+
+                <div className="rounded-xl border border-[var(--cms-border)] bg-[var(--cms-surface-subtle)]/40 p-4 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="font-bold text-[var(--cms-text-primary)]">Placement Photo / Highlight Banner (Optional)</div>
+                      <div className="text-[11px] text-[var(--cms-text-muted)]">
+                        Shown on the public Placements tab only when a valid image is set. Leave empty if unavailable.
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPlacementMediaOpen(true)}
+                        className="cms-btn-secondary px-3 py-1.5 inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5" /> {form.placement_image_url ? "Change Image" : "Upload / Choose Image"}
+                      </button>
+                      {form.placement_image_url && (
+                        <button
+                          type="button"
+                          onClick={() => setForm({ ...form, placement_image_url: "" })}
+                          className="text-rose-700 font-semibold hover:underline cursor-pointer"
+                        >
+                          Remove
+                        </button>
+                      )}
                     </div>
                   </div>
-                ))}
+                  <input
+                    type="url"
+                    value={form.placement_image_url}
+                    onChange={(e) => setForm({ ...form, placement_image_url: e.target.value })}
+                    placeholder="https://... or choose from Studio Media"
+                    className="cms-input w-full px-3 py-1.5 font-mono"
+                  />
+                  {form.placement_image_url && (
+                    <div className="pt-1">
+                      <img
+                        src={form.placement_image_url}
+                        alt={`${form.name} placement preview`}
+                        className="max-h-48 rounded-lg border border-[var(--cms-border)] object-contain bg-white"
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
+
+              {(data.offerings || []).length > 0 && (
+                <div className="cms-card p-5 space-y-3">
+                  <h3 className="text-sm font-bold">Course-Wise Placement Overrides (Optional)</h3>
+                  <p className="text-[var(--cms-text-muted)]">
+                    Individual course-level metrics (when available) appear alongside college-level highlights.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {data.offerings.slice(0, 6).map((off) => (
+                      <div key={off.id} className="p-3 rounded-xl border border-[var(--cms-border)] bg-[var(--cms-surface-subtle)]/40">
+                        <div className="font-bold truncate">{off.course_name}</div>
+                        <div className="mt-1.5 space-y-1 text-[11px]">
+                          <div>Rate: {off.placement_rate != null ? `${off.placement_rate}%` : "Not reported"}</div>
+                          <div>Avg Salary: {off.average_salary != null ? `₹${Number(off.average_salary).toLocaleString("en-IN")}` : "—"}</div>
+                          <div>Highest: {off.highest_salary != null ? `₹${Number(off.highest_salary).toLocaleString("en-IN")}` : "—"}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1193,6 +1322,20 @@ function CollegeEditorWorkspace({ collegeId, user }) {
           </form>
         </div>
       )}
+
+      {/* Placement Image Picker Modal */}
+      <MediaPickerModal
+        open={placementMediaOpen}
+        initialAssets={[]}
+        onClose={() => setPlacementMediaOpen(false)}
+        onSelect={(asset) => {
+          const pickedUrl = asset?.url || asset?.file_url || asset?.external_url || "";
+          if (pickedUrl) {
+            setForm((prev) => ({ ...prev, placement_image_url: pickedUrl }));
+          }
+          setPlacementMediaOpen(false);
+        }}
+      />
 
       {/* Rollback Confirmation Modal */}
       {rollbackSnap && (
