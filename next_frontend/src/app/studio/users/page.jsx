@@ -339,14 +339,14 @@ function UsersAndSettingsInner({ user }) {
                             {u.is_active ? "Active" : "Inactive"}
                           </span>
                         </td>
-                        <td className="py-3 px-2 text-right relative">
+                        <td className="py-3 px-2 text-right relative whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => setOpenMenuId(openMenuId === u.id ? null : u.id)}
-                            className="p-1 rounded hover:bg-[var(--cms-border)] cursor-pointer"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-[var(--cms-border)] cursor-pointer shrink-0"
                             aria-label={`Manage ${u.username}`}
                           >
-                            <MoreVertical className="w-4 h-4" />
+                            <MoreVertical className="w-4 h-4 shrink-0" />
                           </button>
                           {openMenuId === u.id && (
                             <div className="absolute right-4 top-10 w-44 cms-card py-1 z-30 shadow-lg text-left">

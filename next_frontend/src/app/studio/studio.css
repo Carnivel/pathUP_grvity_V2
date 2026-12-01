@@ -249,3 +249,10 @@
   outline-offset: 3px;
   border-radius: 10px;
 }
+
+.cms-studio-root td svg,
+.cms-studio-root th svg,
+.cms-studio-root button svg,
+.cms-studio-root a svg {
+  flex-shrink: 0;
+}

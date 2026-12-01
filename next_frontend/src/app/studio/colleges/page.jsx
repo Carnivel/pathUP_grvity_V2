@@ -527,30 +527,33 @@ function CollegesDirectoryWorkspace({ user }) {
                       <td className="px-3 py-2.5 text-[11px] text-[var(--cms-text-muted)]">
                         {formatRelative(c.updated_at)}
                       </td>
-                      <td className="px-4 py-2.5 text-right">
-                        <div className="inline-flex items-center gap-1">
+                      <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-1.5">
                           <Link
                             href={`/studio/colleges/${c.id}/preview`}
-                            className="p-1.5 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[var(--cms-text-secondary)]"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[var(--cms-text-secondary)] shrink-0"
                             title="Preview Studio Page"
+                            aria-label={`Preview ${c.name}`}
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-4 h-4 shrink-0" />
                           </Link>
                           <Link
                             href={`/studio/colleges/${c.id}/edit`}
-                            className="p-1.5 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[#46583B]"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[#46583B] shrink-0"
                             title="Open 9-Tab Editor"
+                            aria-label={`Edit ${c.name}`}
                           >
-                            <Pencil className="w-3.5 h-3.5" />
+                            <Pencil className="w-4 h-4 shrink-0" />
                           </Link>
                           {canAuthorData && (
                             <button
                               type="button"
                               onClick={() => handleStageArchive(c)}
-                              className="p-1.5 rounded-md hover:bg-rose-50 text-[var(--cms-text-muted)] hover:text-rose-700 cursor-pointer"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-rose-50 text-[var(--cms-text-muted)] hover:text-rose-700 cursor-pointer shrink-0"
                               title={c.is_archived ? "Propose Unarchive" : "Propose Archive"}
+                              aria-label={c.is_archived ? `Propose unarchive ${c.name}` : `Propose archive ${c.name}`}
                             >
-                              <Archive className="w-3.5 h-3.5" />
+                              <Archive className="w-4 h-4 shrink-0" />
                             </button>
                           )}
                         </div>

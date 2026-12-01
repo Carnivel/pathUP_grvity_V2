@@ -288,8 +288,8 @@ function ArticlesWorkspaceInner({ user }) {
                         <td className="px-3 py-3 text-[var(--cms-text-muted)]">
                           {new Date(art.updated_at).toLocaleDateString("en-IN")}
                         </td>
-                        <td className="px-4 py-3 text-right">
-                          <div className="inline-flex items-center gap-1">
+                        <td className="px-4 py-3 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center justify-end gap-1.5">
                             {statusFilter === "TRASH" ? (
                               <button
                                 type="button"
@@ -297,14 +297,19 @@ function ArticlesWorkspaceInner({ user }) {
                                   await studioApi.restoreArticle(art.id);
                                   await loadData();
                                 }}
-                                className="cms-btn-secondary px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer"
+                                className="cms-btn-secondary px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer shrink-0"
                               >
-                                <RotateCcw className="w-3 h-3" /> Restore
+                                <RotateCcw className="w-3.5 h-3.5 shrink-0" /> Restore
                               </button>
                             ) : (
                               <>
-                                <Link href={`/studio/articles/${art.id}/edit`} className="p-1.5 rounded hover:bg-[var(--cms-surface-subtle)] text-inherit" title="Edit">
-                                  <FileEdit className="w-3.5 h-3.5" />
+                                <Link
+                                  href={`/studio/articles/${art.id}/edit`}
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[#46583B] shrink-0"
+                                  title="Edit"
+                                  aria-label={`Edit ${art.title}`}
+                                >
+                                  <FileEdit className="w-4 h-4 shrink-0" />
                                 </Link>
                                 <button
                                   type="button"
@@ -312,10 +317,11 @@ function ArticlesWorkspaceInner({ user }) {
                                     const copy = await studioApi.duplicateArticle(art.id);
                                     router.push(`/studio/articles/${copy.id}/edit`);
                                   }}
-                                  className="p-1.5 rounded hover:bg-[var(--cms-surface-subtle)] cursor-pointer"
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-[var(--cms-surface-subtle)] text-[var(--cms-text-secondary)] cursor-pointer shrink-0"
                                   title="Duplicate article"
+                                  aria-label={`Duplicate ${art.title}`}
                                 >
-                                  <Copy className="w-3.5 h-3.5" />
+                                  <Copy className="w-4 h-4 shrink-0" />
                                 </button>
                                 {art.status !== "PUBLISHED" && (
                                   <button
@@ -324,10 +330,11 @@ function ArticlesWorkspaceInner({ user }) {
                                       await studioApi.trashArticle(art.id, "Moved to Trash from Articles list");
                                       await loadData();
                                     }}
-                                    className="p-1.5 rounded hover:bg-rose-50 text-rose-700 cursor-pointer"
+                                    className="inline-flex items-center justify-center w-7 h-7 rounded-md hover:bg-rose-50 text-rose-700 cursor-pointer shrink-0"
                                     title="Move to Trash"
+                                    aria-label={`Move ${art.title} to Trash`}
                                   >
-                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <Trash2 className="w-4 h-4 shrink-0" />
                                   </button>
                                 )}
                               </>
