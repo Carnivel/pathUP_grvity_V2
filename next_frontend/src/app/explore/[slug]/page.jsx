@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Building2, MapPin, Star } from "lucide-react";
 import { fetchPublicSeoLandingPageBySlug } from "@/lib/cmsApi";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

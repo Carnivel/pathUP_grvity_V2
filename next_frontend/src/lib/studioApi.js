@@ -662,4 +662,84 @@ export const studioApi = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }),
+
+  // Phase 5 (Milestone 1): Studio Integrations - Outbox, Search & Cache Revalidation
+  listIntegrationOutbox: (statusFilter = "", limit = 50) => {
+    const qs = new URLSearchParams();
+    if (statusFilter) qs.set("status", statusFilter);
+    if (limit) qs.set("limit", String(limit));
+    return studioFetch(proxyUrl(`integrations/outbox?${qs.toString()}`));
+  },
+  retryOutboxEvent: (eventId) =>
+    studioFetch(proxyUrl(`integrations/outbox/${eventId}/retry`), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
+  runIntegrationOutboxSweep: (limit = 25) =>
+    studioFetch(proxyUrl("integrations/outbox/sweep"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit }),
+    }),
+  replayDeadLetterOutbox: (payload = {}) =>
+    studioFetch(proxyUrl("integrations/outbox/replay-dead-letters"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  getMeilisearchStatus: () => studioFetch(proxyUrl("integrations/meilisearch")),
+  triggerMeilisearchReindex: () =>
+    studioFetch(proxyUrl("integrations/meilisearch/reindex"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
+
+  triggerNextRevalidate: (payload) =>
+    studioFetch(proxyUrl("integrations/revalidate"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  // Phase 5 (Milestone 2): Transactional Webhooks
+  listWebhooks: () => studioFetch(proxyUrl("integrations/webhooks")),
+  createWebhook: (payload) =>
+    studioFetch(proxyUrl("integrations/webhooks"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  updateWebhook: (webhookId, payload) =>
+    studioFetch(proxyUrl(`integrations/webhooks/${webhookId}`), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  deleteWebhook: (webhookId) =>
+    studioFetch(proxyUrl(`integrations/webhooks/${webhookId}`), {
+      method: "DELETE",
+    }),
+  rotateWebhookSecret: (webhookId) =>
+    studioFetch(proxyUrl(`integrations/webhooks/${webhookId}/rotate-secret`), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
+  testWebhook: (webhookId) =>
+    studioFetch(proxyUrl(`integrations/webhooks/${webhookId}/test`), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
+  listWebhookDeliveries: (webhookId) =>
+    studioFetch(proxyUrl(`integrations/webhooks/${webhookId}/deliveries`)),
+  retryWebhookDelivery: (deliveryId) =>
+    studioFetch(proxyUrl(`integrations/webhooks/deliveries/${deliveryId}/retry`), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
 };
