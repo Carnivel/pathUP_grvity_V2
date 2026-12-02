@@ -34,7 +34,6 @@ const STATUS_BADGE = {
 
 export default function IntegrationsWorkspace() {
   const [activeTab, setActiveTab] = useState("search");
-  const [demo, setDemo] = useState(true);
   const [check, setCheck] = useState(null);
   const [operationsOpen, setOperationsOpen] = useState(false);
   const [banner, setBanner] = useState(null);
@@ -55,7 +54,7 @@ export default function IntegrationsWorkspace() {
 
   // Search & Cache state
   const [meiliData, setMeiliData] = useState(null);
-  const [loadingSearch, setLoadingSearch] = useState(false);
+  const [loadingSearch, setLoadingSearch] = useState(true);
   const [revalidateInput, setRevalidateInput] = useState("/colleges\n/sitemap.xml");
   const [revalidateResult, setRevalidateResult] = useState(null);
 
@@ -124,15 +123,13 @@ export default function IntegrationsWorkspace() {
     }
   }, [activeTab, loadWebhooks]);
 
+  useEffect(() => {
+    loadMeili(true);
+  }, [loadMeili]);
+
   const testConnection = () => {
-    setDemo(false);
     setBanner(null);
     loadMeili(true);
-  };
-
-  const toggleDemo = () => {
-    if (demo) testConnection();
-    else setDemo(true);
   };
 
   const handleRetryEvent = async (eventId) => {
@@ -366,14 +363,14 @@ export default function IntegrationsWorkspace() {
   };
 
   return (
-    <ConnectionsLayout active={activeTab} demo={demo} connected={meiliData?.meilisearch?.connected}
-      loading={loadingSearch} onToggleDemo={toggleDemo} onSelect={(id) => {
+    <ConnectionsLayout active={activeTab} connected={meiliData?.meilisearch?.connected}
+      loading={loadingSearch} onSelect={(id) => {
         if (id === activeTab) return;
         setBanner(null);
         setActiveTab(id);
       }}>
       {activeTab === "search" && (
-        <SearchInspector demo={demo} check={check} loading={loadingSearch} onTest={testConnection}
+        <SearchInspector check={check} loading={loadingSearch} onTest={testConnection}
           operationsOpen={operationsOpen} setOperationsOpen={setOperationsOpen} />
       )}
       {banner && (

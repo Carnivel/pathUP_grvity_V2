@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { beforeEach, expect, it, vi } from "vitest";
 import IntegrationsWorkspace from "./IntegrationsWorkspace";
 import { studioApi } from "@/lib/studioApi";
 
@@ -10,6 +10,8 @@ vi.mock("@/lib/studioApi", () => ({
     listWebhooks: vi.fn().mockResolvedValue({ supported_events: [], endpoints: [], recent_deliveries: [] }),
   },
 }));
+
+beforeEach(() => vi.clearAllMocks());
 
 it("filters the connections without losing the selected service and opens the existing webhook controls", async () => {
   render(<IntegrationsWorkspace />);
@@ -29,14 +31,21 @@ it("filters the connections without losing the selected service and opens the ex
   expect(search.value).toBe("webhook");
 });
 
-it("replaces demo metrics with live status when testing the connection", async () => {
+it("loads live status on entry and checks it again on request", async () => {
   render(<IntegrationsWorkspace />);
-  expect(screen.getByText("84 ms")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
-  expect(await screen.findByText("Test passed")).toBeTruthy();
+  const connections = screen.getByRole("region", { name: "Connections" });
+  expect(screen.queryByText(/Demo workspace|View demo/)).toBeNull();
+  expect(await within(connections).findByRole("button", { name: /College search.*Connected/ })).toBeTruthy();
   expect(studioApi.getMeilisearchStatus).toHaveBeenCalledTimes(1);
   expect(screen.getAllByText("Not measured")).toHaveLength(5);
   expect(screen.queryByText("84 ms")).toBeNull();
+
+  studioApi.getMeilisearchStatus.mockResolvedValueOnce({ meilisearch: { connected: false, error: "Service offline" } });
+  fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+  expect(await screen.findByText("Test failed")).toBeTruthy();
+  expect(studioApi.getMeilisearchStatus).toHaveBeenCalledTimes(2);
+  expect(within(connections).getByRole("button", { name: /College search.*Needs attention/ })).toBeTruthy();
+
   fireEvent.click(screen.getByRole("button", { name: "Edit settings" }));
   expect(screen.getByRole("button", { name: "Rebuild Colleges Index (Atomic Swap)" })).toBeTruthy();
 });
