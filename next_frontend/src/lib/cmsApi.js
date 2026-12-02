@@ -162,3 +162,28 @@ export async function fetchPublicGuideSitemap() {
         return getAllGuides().map((g) => ({ slug: g.slug, updated_at: g.publishDate }));
     }
 }
+
+export async function fetchPublicSeoLandingPages() {
+    const base = getBackendApiBase();
+    try {
+        const res = await fetch(`${base}/cms/public/seo-pages/`, { next: { revalidate: 120 } });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return data.results || [];
+    } catch {
+        return [];
+    }
+}
+
+export async function fetchPublicSeoLandingPageBySlug(slug) {
+    const base = getBackendApiBase();
+    try {
+        const res = await fetch(`${base}/cms/public/seo-pages/${encodeURIComponent(slug)}/`, {
+            next: { revalidate: 60 },
+        });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch {
+        return null;
+    }
+}

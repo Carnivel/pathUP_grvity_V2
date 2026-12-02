@@ -608,4 +608,58 @@ export const studioApi = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }),
+
+  // Phase 4: SEO Control Center, Redirects, 404 Monitor & Static Pages
+  listSeoPages: () => studioFetch(proxyUrl("seo/pages")),
+  createSeoPage: (payload) =>
+    studioFetch(proxyUrl("seo/pages"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  updateSeoPage: (pageId, payload) =>
+    studioFetch(proxyUrl(`seo/pages/${pageId}`), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  deleteSeoPage: (pageId) => studioFetch(proxyUrl(`seo/pages/${pageId}`), { method: "DELETE" }),
+
+  listRedirects: () => studioFetch(proxyUrl("seo/redirects")),
+  createRedirect: (payload) =>
+    studioFetch(proxyUrl("seo/redirects"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  updateRedirect: (ruleId, payload) =>
+    studioFetch(proxyUrl(`seo/redirects/${ruleId}`), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+  deleteRedirect: (ruleId) => studioFetch(proxyUrl(`seo/redirects/${ruleId}`), { method: "DELETE" }),
+
+  listNotFoundEvents: () => studioFetch(proxyUrl("seo/not-found")),
+  updateNotFoundEvent: (payload) =>
+    studioFetch(proxyUrl("seo/not-found"), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  precomputeSeoAggregates: () =>
+    studioFetch(proxyUrl("seo/precompute"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    }),
+
+  listStaticPages: () => studioFetch(proxyUrl("pages")),
+  upsertStaticPage: (payload) =>
+    studioFetch(proxyUrl("pages"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
 };

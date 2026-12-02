@@ -34,6 +34,8 @@ const ALLOWED_PROXY_ROOTS = new Set([
   "proposals",
   "corrections",
   "outbox",
+  "seo",
+  "pages",
 ]);
 
 function isHttpsRequest(request) {

@@ -1,5 +1,5 @@
 import { getColleges } from '../lib/api';
-import { fetchPublicGuideSitemap } from '../lib/cmsApi';
+import { fetchPublicGuideSitemap, fetchPublicSeoLandingPages } from '../lib/cmsApi';
 import { courses } from '../data/coursesData';
 import { careers } from '../data/careersData';
 import { examsData } from '../data/examsData';
@@ -73,11 +73,20 @@ export default async function sitemap() {
     const liveGuides = await fetchPublicGuideSitemap();
     const guideEntries = liveGuides.map((guide) => ({
         url: `${baseUrl}/guides/${guide.slug}`,
-        lastModified: new Date(guide.updated_at || guide.published_at || Date.now()),
+        lastModified: new Date(guide.updated_at || guide.published_at || '2026-11-30T00:00:00Z'),
         changeFrequency: 'weekly',
         priority: 0.75,
     }));
 
+    const seoLandingPages = await fetchPublicSeoLandingPages();
+    const exploreEntries = seoLandingPages.map((lp) => ({
+        url: `${baseUrl}/explore/${lp.slug}`,
+        lastModified: new Date(lp.updated_at || '2026-11-30T00:00:00Z'),
+        changeFrequency: 'weekly',
+        priority: 0.85,
+    }));
+
+    const staticLastMod = new Date('2026-11-30T00:00:00Z');
     const staticRoutes = [
         '',
         '/colleges',
@@ -94,13 +103,14 @@ export default async function sitemap() {
         '/about',
     ].map((route) => ({
         url: `${baseUrl}${route}`,
-        lastModified: new Date(),
+        lastModified: staticLastMod,
         changeFrequency: route === '' ? 'daily' : 'weekly',
         priority: route === '' ? 1 : 0.9,
     }));
 
     return [
         ...staticRoutes,
+        ...exploreEntries,
         ...collegeEntries,
         ...courseEntries,
         ...careerEntries,
