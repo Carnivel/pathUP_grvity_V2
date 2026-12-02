@@ -256,3 +256,17 @@
 .cms-studio-root a svg {
   flex-shrink: 0;
 }
+
+.cms-studio-root[data-integrations] .cms-sidebar {
+  background: #3c5033;
+}
+
+.cms-studio-root[data-integrations] .cms-sidebar-brand-icon,
+.cms-studio-root[data-integrations] .cms-sidebar nav a {
+  border-radius: 999px;
+}
+
+.cms-studio-root[data-integrations] .cms-sidebar nav a[aria-current="page"] {
+  background: #e7edda;
+  color: #182819;
+}

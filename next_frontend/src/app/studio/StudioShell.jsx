@@ -122,6 +122,7 @@ function StudioShellInner({ children }) {
   const pathname = usePathname() || "";
   const router = useRouter();
   const cleanPath = pathname.replace(/\/+$/, "");
+  const isIntegrationsRoute = cleanPath === "/studio/integrations";
   const isArticleEditorRoute =
     cleanPath === "/studio/articles/new" || /^\/studio\/articles\/\d+\/edit$/.test(cleanPath);
 
@@ -320,7 +321,7 @@ function StudioShellInner({ children }) {
         {/* Brand Header */}
         <div className="h-[64px] px-4 flex items-center justify-between border-b border-white/10">
           <Link href="/studio/dashboard" className="flex items-center gap-2.5 text-white no-underline min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
+            <div className="cms-sidebar-brand-icon w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
             {!sidebarCollapsed && (
@@ -354,6 +355,7 @@ function StudioShellInner({ children }) {
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 title={sidebarCollapsed ? item.label : undefined}
+                aria-current={active ? "page" : undefined}
                 className={`flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium transition no-underline ${
                   active
                     ? "bg-[#E8EEDC] text-[#1E2B18] font-semibold shadow-sm"
@@ -399,14 +401,14 @@ function StudioShellInner({ children }) {
               <ExternalLink className="w-3 h-3 opacity-80" />
             </Link>
           </div>
-          <SidebarCampusIllustration />
+          {!isIntegrationsRoute && <SidebarCampusIllustration />}
         </div>
       )}
     </div>
   );
 
   return (
-    <div className="cms-studio-root flex" data-cms-theme={theme}>
+    <div className="cms-studio-root flex" data-cms-theme={theme} data-integrations={isIntegrationsRoute || undefined}>
       {/* Desktop Sidebar (hidden in Focus Mode) */}
       {!focusMode && (
         <aside
@@ -657,7 +659,7 @@ function StudioShellInner({ children }) {
         )}
 
         {/* Sub-breadcrumb bar when inside non-editor sub-pages */}
-        {pathname !== "/studio/dashboard" && !isArticleEditorRoute && !focusMode && (
+        {pathname !== "/studio/dashboard" && !isArticleEditorRoute && !isIntegrationsRoute && !focusMode && (
           <div className="px-4 lg:px-6 py-2 border-b border-[var(--cms-border)] bg-[var(--cms-surface)]/70 flex items-center gap-2 text-xs text-[var(--cms-text-muted)]">
             <Link href="/studio/dashboard" className="hover:underline no-underline text-[var(--cms-text-secondary)]">
               Studio
