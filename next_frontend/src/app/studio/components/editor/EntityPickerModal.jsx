@@ -16,25 +16,30 @@ export default function EntityPickerModal({
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     let active = true;
     const timer = setTimeout(async () => {
       setLoading(true);
+      setUnavailable(false);
       try {
         if (kind === "college") {
-          const res = await studioApi.searchCoreColleges(query.trim());
+          const res = await studioApi.searchCoreColleges(query.trim(), { versionBound: true });
           if (active) setResults(res?.results || []);
         } else if (kind === "course") {
-          const res = await studioApi.searchCoreCourses(query.trim());
+          const res = await studioApi.searchCoreCourses(query.trim(), { versionBound: true });
           if (active) setResults(res?.results || []);
         } else {
           const res = await studioApi.getLinkSuggestions(query.trim(), "guide");
           if (active) setResults(res?.results || []);
         }
       } catch {
-        if (active) setResults([]);
+        if (active) {
+          setResults([]);
+          setUnavailable(true);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -91,6 +96,8 @@ export default function EntityPickerModal({
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
           {loading ? (
             <div className="py-8 text-center text-xs text-[var(--cms-text-muted)]">Searching PathUp registry...</div>
+          ) : unavailable ? (
+            <div role="status" className="py-8 text-center text-xs text-[var(--cms-text-muted)]">The reference search is temporarily unavailable.</div>
           ) : results.length === 0 ? (
             <div className="py-8 text-center text-xs text-[var(--cms-text-muted)]">No matching records found.</div>
           ) : (

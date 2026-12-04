@@ -8,6 +8,8 @@ import {
     Search, ChevronRight, ChevronDown, Check, HelpCircle, BookOpen, Clock, Activity, Coins
 } from 'lucide-react';
 import { streams, courses } from '../../data/coursesData';
+import { fetchAPI } from '../../lib/api';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 import CourseCompareModal from '../../components/CourseCompareModal';
 import './Courses.css';
 
@@ -37,6 +39,17 @@ const CoursesInner = () => {
     const [selectedCourses, setSelectedCourses] = useState([]);
     const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
     const [activeFaq, setActiveFaq] = useState(null);
+    const [verified, setVerified] = useState(null);
+
+    useEffect(() => {
+        if (!CORE_V2_PREVIEW) return;
+        let active = true;
+        const query = new URLSearchParams({ q: searchTerm, limit: '30' });
+        fetchAPI(`/seo/courses/?${query}`).then(result => {
+            if (active) setVerified(result || { _error: true });
+        });
+        return () => { active = false; };
+    }, [searchTerm]);
 
     useEffect(() => {
         const search = searchParams.get('search');
@@ -145,7 +158,7 @@ const CoursesInner = () => {
                     </section>
 
                     {/* Quick Facts Section */}
-                    <section className="quick-facts">
+                    {!CORE_V2_PREVIEW && <section className="quick-facts">
                         <div className="quick-facts-card">
                             <h3>Courses After 12th: Quick Facts</h3>
                             <div className="quick-facts-grid">
@@ -167,10 +180,22 @@ const CoursesInner = () => {
                                 </div>
                             </div>
                         </div>
-                    </section>
+                    </section>}
 
                     {/* Main Stream Cards Listing */}
                     <main className="courses-container">
+                        {CORE_V2_PREVIEW && <section className="mb-6 rounded-lg border p-5">
+                            <h2>Verified course catalog</h2>
+                            {verified?._error && <p role="status">The verified catalog is temporarily unavailable.</p>}
+                            {verified?.results?.length === 0 && !verified?._error && <p>No verified courses match.</p>}
+                            <ul>
+                                {verified?.results?.map(item => <li key={item.id}>
+                                    <Link href={item.canonical_path}>{item.name}</Link>
+                                    {' · '}{item.total_colleges} verified colleges
+                                </li>)}
+                            </ul>
+                            <h2>Editorial course guides</h2>
+                        </section>}
                         {activeStreams.length > 0 ? (
                             activeStreams.map(stream => {
                                 const streamCourses = filteredCourses.filter(c => c.stream === stream.id);

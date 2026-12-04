@@ -3,6 +3,9 @@
  * Provides explicit error/offline markers without serving fake college data.
  */
 
+import { pilotFetch } from "@/lib/pilotFetch";
+import { CORE_V2_PREVIEW } from './catalogMode';
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 export async function fetchAPI(endpoint, options = {}) {
@@ -20,10 +23,20 @@ export async function fetchAPI(endpoint, options = {}) {
     };
 
     try {
-        const response = await fetch(url, defaultOptions);
+        if (CORE_V2_PREVIEW) {
+            defaultOptions.cache = 'no-store';
+            delete defaultOptions.next;
+        }
+        const response = await pilotFetch(url, defaultOptions);
 
         if (!response.ok) {
-            if (response.status === 404) {
+            if (CORE_V2_PREVIEW && response.status === 308) {
+                const data = await response.json();
+                if (/^\/(colleges|courses)\/[a-z0-9-]+\/?$/i.test(data.redirect || '')) {
+                    return { _redirect: data.redirect };
+                }
+            }
+            if (response.status === 404 || response.status === 410) {
                 return null;
             }
             console.warn(`[Warning] Failed to fetch API from ${url} (Status: ${response.status})`);
@@ -42,7 +55,7 @@ async function postJSON(endpoint, payload, defaultError) {
         throw new Error('Backend API URL is not configured.');
     }
 
-    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const res = await pilotFetch(`${API_BASE_URL}${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -62,17 +75,18 @@ export async function getColleges(queryParams = '', fetchOptions = { cache: 'no-
 }
 
 export async function getCollegeBySlug(slug) {
-    const data = await fetchAPI(`/colleges/${slug}/`, { cache: 'no-store', next: { revalidate: 0 } });
+    const data = await fetchAPI(`/colleges/${encodeURIComponent(slug)}/`, { cache: 'no-store', next: { revalidate: 0 } });
     if (data && (data._offline || data._error)) {
         return { _unavailable: true };
     }
     return data;
 }
 
-export async function getCollegesComparison({ ids = [], slugs = [] } = {}) {
+export async function getCollegesComparison({ ids = [], slugs = [], feeScope = null } = {}) {
     const params = new URLSearchParams();
     if (ids && ids.length > 0) params.set('ids', ids.join(','));
     if (slugs && slugs.length > 0) params.set('slugs', slugs.join(','));
+    if (feeScope) for (const [key, value] of Object.entries(feeScope)) params.set(key, String(value));
     return fetchAPI(`/colleges/compare/?${params.toString()}`, { cache: 'no-store', next: { revalidate: 0 } });
 }
 

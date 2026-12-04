@@ -38,6 +38,10 @@ export default function ResponsivePreviewModal({
         const a = assetsMap[blk.asset_id];
         return { ...blk, url: a.url || blk.url, alt: blk.alt || a.alt_text };
       }
+      if (blk.catalog_reference) {
+        const field = blk.type === "course_card" ? "course" : "college";
+        return { ...blk, [field]: { name: blk.catalog_label || "Verified catalog reference", available: false } };
+      }
       if ((blk.type === "college_card" || blk.type === "college_embed") && blk.college_id) {
         return {
           ...blk,

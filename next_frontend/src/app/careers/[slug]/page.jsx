@@ -11,6 +11,8 @@ import {
     Layers, Zap, Eye, MessageSquare, Dna, PieChart, Map, Layout, Clock, Monitor
 } from 'lucide-react';
 import { careers } from '../../../data/careersData';
+import { fetchAPI } from '../../../lib/api';
+import { CORE_V2_PREVIEW } from '../../../lib/catalogMode';
 import './CareerDetails.css';
 
 const getIcon = (iconName, size = 40) => {
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }) {
 
     const career = careers.find(c => c.id.toString() === slug);
 
-    if (!career) return { title: 'Career Not Found' };
+    if (!career) return { title: CORE_V2_PREVIEW && /^[a-z0-9-]+$/.test(slug) ? 'Verified Career Courses' : 'Career Not Found' };
 
     return {
         title: `${career.title} - Career Pathway & Salaries`,
@@ -62,7 +64,24 @@ const CareerDetails = async ({ params }) => {
     const career = careers.find(c => c.id.toString() === slug);
 
     if (!career) {
-        notFound();
+        if (!CORE_V2_PREVIEW || !/^[a-z0-9-]+$/.test(slug)) notFound();
+        const result = await fetchAPI(`/v2/catalog/career-courses/?career_slug=${encodeURIComponent(slug)}`);
+        if (!result || result._error) return <p role="status">Verified career relationships are temporarily unavailable.</p>;
+        const related = result.results || [];
+        const identity = related.flatMap(row => row.career_links || []).find(link => link.slug === slug);
+        if (!identity) notFound();
+        return (
+            <PageTransition>
+                <div className="career-details-page container">
+                    <Link href="/careers">Back to Careers</Link>
+                    <h1>{identity.name}</h1>
+                    <section className="detail-section">
+                        <h2>Verified Related Courses</h2>
+                        <ul>{related.map(course => <li key={course.slug}><Link href={course.canonical_path}>{course.name}</Link></li>)}</ul>
+                    </section>
+                </div>
+            </PageTransition>
+        );
     }
 
     const generateRoadmap = () => {
@@ -115,7 +134,7 @@ const CareerDetails = async ({ params }) => {
         'data': 'computer'
     };
     const stream = mapping[career.category] || 'all';
-    const collegeSearchUrl = `/colleges?stream=${stream}&name=${encodeURIComponent(career.title)}`;
+    const collegeSearchUrl = CORE_V2_PREVIEW ? '/colleges' : `/colleges?stream=${stream}&name=${encodeURIComponent(career.title)}`;
 
     return (
         <>
@@ -330,7 +349,7 @@ const CareerDetails = async ({ params }) => {
                                 <div className="cta-pre-roadmap" style={{ marginTop: '3rem', marginBottom: '2.5rem', textAlign: 'center', padding: '2.5rem', backgroundColor: `${career.color}0A`, borderRadius: '16px', border: `1px solid ${career.color}20` }}>
                                     <h3 style={{ marginBottom: '0.8rem', color: 'var(--color-text-primary)' }}>Find Your Ideal College</h3>
                                     <p style={{ marginBottom: '1.5rem', color: 'var(--color-text-secondary)', maxWidth: '500px', marginInline: 'auto' }}>
-                                        Discover top institutions offering programs in {career.title} and allied paths.
+                                        {CORE_V2_PREVIEW ? 'This editorial guide has no approved college or course mapping.' : `Discover top institutions offering programs in ${career.title} and allied paths.`}
                                     </p>
                                     <Link 
                                         href={collegeSearchUrl}
@@ -372,8 +391,8 @@ const CareerDetails = async ({ params }) => {
                                     <h3>Education Pathway</h3>
                                 </div>
                                 <p className="education-req">{career.education}</p>
-                                <Link href={`/courses?search=${encodeURIComponent(career.title)}`} className="btn-secondary full-width" style={{ color: career.color, borderColor: career.color, display: 'flex', textDecoration: 'none', marginBottom: '0.8rem' }}>
-                                    Find Courses
+                                <Link href={CORE_V2_PREVIEW ? '/courses' : `/courses?search=${encodeURIComponent(career.title)}`} className="btn-secondary full-width" style={{ color: career.color, borderColor: career.color, display: 'flex', textDecoration: 'none', marginBottom: '0.8rem' }}>
+                                    {CORE_V2_PREVIEW ? 'Browse Courses' : 'Find Courses'}
                                 </Link>
                                 <Link 
                                     href={collegeSearchUrl} 

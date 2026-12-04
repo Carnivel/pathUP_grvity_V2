@@ -13,6 +13,21 @@ import {
 import RichTextRenderer from "../../../../components/guides/RichTextRenderer";
 
 describe("PathUp Article Editor V2 Block Adapter (Schema v1 / v2 / v3)", () => {
+  it("keeps a verified card and omits blank paragraphs created around it", () => {
+    const doc = {
+      type: "doc",
+      content: [
+        { type: "paragraph" },
+        { type: "pathupStructuredBlock", attrs: { blockId: "catalog", blockType: "course_card",
+          payload: { type: "course_card", catalog_reference: "signed-fixture" } } },
+        { type: "paragraph" },
+      ],
+    };
+    expect(tiptapDocToPathupBlocks(doc)).toEqual([
+      { id: "catalog", type: "course_card", catalog_reference: "signed-fixture" },
+    ]);
+  });
+
   it("supports all 31 formalized block keys (v1+v2+v3+v4 P1)", () => {
     expect(ALLOWED_BLOCK_TYPES.size).toBe(31);
     expect(ALLOWED_BLOCK_TYPES.has("divider")).toBe(true);

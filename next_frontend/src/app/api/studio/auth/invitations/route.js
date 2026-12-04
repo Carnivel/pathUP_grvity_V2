@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { NextResponse } from "next/server";
 import { getBackendApiBase } from "@/lib/cmsApi";
 import { applyAuthCookies, generateCsrfToken } from "@/lib/studioServer";
@@ -7,7 +8,7 @@ export async function GET(request) {
   const token = searchParams.get("token") || "";
   const base = getBackendApiBase();
   try {
-    const backendRes = await fetch(`${base}/cms/auth/invitations/accept/?token=${encodeURIComponent(token)}`, {
+    const backendRes = await pilotFetch(`${base}/cms/auth/invitations/accept/?token=${encodeURIComponent(token)}`, {
       cache: "no-store",
     });
     const data = await backendRes.json().catch(() => ({}));
@@ -21,7 +22,7 @@ export async function POST(request) {
   const body = await request.json().catch(() => ({}));
   const base = getBackendApiBase();
   try {
-    const backendRes = await fetch(`${base}/cms/auth/invitations/accept/`, {
+    const backendRes = await pilotFetch(`${base}/cms/auth/invitations/accept/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

@@ -6,7 +6,7 @@ import { Building2, Star, MapPin, BookOpen, CheckSquare, Square } from 'lucide-r
 import { getColleges } from '../../../lib/api';
 import { useCompare } from '../../../context/CompareContext';
 
-export default function LoadMoreColleges({ initialColleges, searchParamsString, totalCount }) {
+export default function LoadMoreColleges({ initialColleges, searchParamsString, totalCount, release }) {
     const [colleges, setColleges] = useState(initialColleges);
     const [offset, setOffset] = useState(30);
     const [isLoading, setIsLoading] = useState(false);
@@ -22,10 +22,12 @@ export default function LoadMoreColleges({ initialColleges, searchParamsString, 
             const currentParams = new URLSearchParams(searchParamsString);
             currentParams.set('limit', '30');
             currentParams.set('offset', offset.toString());
+            if (release) currentParams.set('release', release);
 
             const data = await getColleges(currentParams.toString());
             if (!data || data._offline || data._error) {
-                setNotice('Could not load additional colleges right now. Please try again.');
+                setNotice(data?.status === 409 ? 'The verified catalog changed. Refresh to continue.' :
+                    'Could not load additional colleges right now. Please try again.');
                 return;
             }
 

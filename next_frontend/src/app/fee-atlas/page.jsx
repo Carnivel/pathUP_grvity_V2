@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { getFeeAtlas } from '../../lib/api';
 import { useCompare } from '../../context/CompareContext';
+import FeeScopeSelect, { formatFee } from '../../components/FeeScopeSelect';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 import PageTransition from '../../components/PageTransition';
 import './FeeAtlas.css';
 
@@ -19,26 +21,6 @@ const BUDGET_PRESETS = [
     { label: '₹10 Lakh', value: 1000000 },
     { label: '₹20 Lakh', value: 2000000 },
 ];
-
-const FALLBACK_ATLAS_ITEMS = [
-    { id: 101, name: 'College of Engineering Trivandrum (CET)', slug: 'cet-trivandrum', city: 'Thiruvananthapuram', state: 'Kerala', ownership_type: 'Government', rating: 4.6, course_name: 'B.Tech in Computer Science', annual_fee: 38000, duration_years: 4, total_fee: 152000 },
-    { id: 102, name: 'NIT Calicut', slug: 'nit-calicut', city: 'Kozhikode', state: 'Kerala', ownership_type: 'Government', rating: 4.8, course_name: 'B.Tech in Computer Science', annual_fee: 125000, duration_years: 4, total_fee: 500000 },
-    { id: 103, name: 'COEP Technological University', slug: 'coep-pune', city: 'Pune', state: 'Maharashtra', ownership_type: 'Government', rating: 4.7, course_name: 'B.Tech in Mechanical', annual_fee: 95000, duration_years: 4, total_fee: 380000 },
-    { id: 104, name: 'PSG College of Technology', slug: 'psg-tech', city: 'Coimbatore', state: 'Tamil Nadu', ownership_type: 'Aided', rating: 4.5, course_name: 'B.Tech in ECE', annual_fee: 85000, duration_years: 4, total_fee: 340000 },
-    { id: 105, name: 'RV College of Engineering', slug: 'rvce-bangalore', city: 'Bangalore', state: 'Karnataka', ownership_type: 'Private', rating: 4.5, course_name: 'B.Tech in CSE', annual_fee: 260000, duration_years: 4, total_fee: 1040000 },
-    { id: 106, name: 'VIT Vellore', slug: 'vit-vellore', city: 'Vellore', state: 'Tamil Nadu', ownership_type: 'Private', rating: 4.4, course_name: 'B.Tech in CSE', annual_fee: 198000, duration_years: 4, total_fee: 792000 },
-];
-
-const DEGREE_COURSE_LABELS = {
-    'B.Tech': 'B.Tech in Computer Science & Engineering',
-    'M.Tech': 'M.Tech in Data Science & Systems',
-    'MBA': 'MBA in Finance & Business Analytics',
-    'MCA': 'Master of Computer Applications (MCA)',
-    'BBA': 'BBA in Management Studies',
-    'BCA': 'BCA in Cloud & Software Engineering',
-    'MBBS': 'MBBS (Bachelor of Medicine & Surgery)',
-    'B.Arch': 'B.Arch (Bachelor of Architecture)',
-};
 
 function FeeAtlasContent() {
     const searchParams = useSearchParams();
@@ -54,18 +36,17 @@ function FeeAtlasContent() {
     const [accreditation, setAccreditation] = useState('');
     const [sortBy, setSortBy] = useState('closest');
 
+    const [scope, setScope] = useState(null);
+    const [retry, setRetry] = useState(0);
     const [atlasData, setAtlasData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [apiUnavailable, setApiUnavailable] = useState(false);
 
     useEffect(() => {
-        if (apiUnavailable) {
-            setIsLoading(false);
-            return;
-        }
         let cancelled = false;
         const load = async () => {
             setIsLoading(true);
+            setApiUnavailable(false);
             const params = new URLSearchParams({
                 degree,
                 mode,
@@ -73,6 +54,9 @@ function FeeAtlasContent() {
                 sort: sortBy,
                 limit: '30',
             });
+            if (scope && scope.fee_basis === (mode === 'annual' ? 'annual' : 'full_program')) {
+                for (const [key, value] of Object.entries(scope)) params.set(key, String(value));
+            }
             if (stateFilter) params.set('state', stateFilter);
             if (ownership) params.set('ownership_type', ownership);
             if (accreditation) params.set('accreditation', accreditation);
@@ -96,64 +80,9 @@ function FeeAtlasContent() {
         };
         load();
         return () => { cancelled = true; };
-    }, [degree, mode, maxBudget, stateFilter, ownership, accreditation, sortBy, apiUnavailable]);
+    }, [degree, mode, maxBudget, stateFilter, ownership, accreditation, sortBy, retry, scope]);
 
-    // Compute fallback view seamlessly if backend has no data / offline
-    const computed = React.useMemo(() => {
-        if (atlasData) return atlasData;
-
-        const durOverride = ['MBA', 'MCA', 'M.Tech'].includes(degree) ? 2 : ['BBA', 'BCA'].includes(degree) ? 3 : degree === 'MBBS' ? 5 : degree === 'B.Arch' ? 5 : 4;
-        const mapped = FALLBACK_ATLAS_ITEMS.map((item) => {
-            const totalFee = item.annual_fee * durOverride;
-            return {
-                ...item,
-                course_name: DEGREE_COURSE_LABELS[degree] || item.course_name,
-                duration_years: durOverride,
-                total_fee: totalFee,
-                effective_fee: mode === 'total' ? totalFee : item.annual_fee,
-            };
-        });
-
-        const stateMap = {};
-        for (const item of mapped) {
-            if (!stateMap[item.state]) stateMap[item.state] = [];
-            stateMap[item.state].push(item.effective_fee);
-        }
-        const state_stats = Object.entries(stateMap).map(([st, vals]) => {
-            const sorted = [...vals].sort((a, b) => a - b);
-            const mid = Math.floor(sorted.length / 2);
-            return {
-                state: st,
-                count: vals.length,
-                median_fee: sorted[mid],
-                min_fee: sorted[0],
-                max_fee: sorted[sorted.length - 1],
-            };
-        });
-
-        const filtered = mapped.filter((item) => {
-            if (stateFilter && item.state !== stateFilter) return false;
-            if (ownership && item.ownership_type !== ownership) return false;
-            if (item.effective_fee > maxBudget) return false;
-            return true;
-        });
-
-        if (sortBy === 'fee_asc') filtered.sort((a, b) => a.effective_fee - b.effective_fee);
-        else if (sortBy === 'rating_desc') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-        else if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-        else filtered.sort((a, b) => Math.abs(maxBudget - a.effective_fee) - Math.abs(maxBudget - b.effective_fee));
-
-        return {
-            degree,
-            mode,
-            total_count: mapped.length,
-            matching_count: filtered.length,
-            matching_percent: Math.round((filtered.length / mapped.length) * 100),
-            state_stats,
-            results: filtered,
-            _sample: true,
-        };
-    }, [atlasData, degree, mode, maxBudget, stateFilter, ownership, sortBy]);
+    const computed = atlasData || { results: [], total_count: 0, matching_count: 0, matching_percent: 0 };
 
     const sliderMax = mode === 'total' ? 2500000 : 800000;
     const sliderStep = mode === 'total' ? 50000 : 20000;
@@ -241,13 +170,11 @@ function FeeAtlasContent() {
                             <span>
                                 <strong>{computed.matching_count}</strong> of {computed.total_count} {degree} colleges fit this budget ({computed.matching_percent}%)
                             </span>
-                            {computed._sample && (
-                                <span className="atlas-sample-note">Showing sample Indian benchmarks (connect backend API for full catalog)</span>
-                            )}
                         </div>
                     </div>
 
                     {/* Filters Row */}
+                    {CORE_V2_PREVIEW && <FeeScopeSelect basis={mode === 'annual' ? 'annual' : 'full_program'} onSelect={setScope} />}
                     <div className="atlas-filters-bar">
                         <div className="atlas-filter-group">
                             <Filter size={16} />
@@ -317,8 +244,10 @@ function FeeAtlasContent() {
                         </div>
                     ) : computed.results.length === 0 ? (
                         <div className="atlas-empty">
-                            <h3>No colleges match under ₹{maxBudget.toLocaleString('en-IN')}</h3>
-                            <p>Try increasing your budget slider or clearing state/ownership filters.</p>
+                            <h3>{apiUnavailable ? 'Fee Atlas is temporarily unavailable' :
+                                computed.coverage === 'scope_required' ? 'Choose a verified fee scope' :
+                                    computed.total_count ? 'No verified fees match these filters' : 'Verified fee information is unavailable'}</h3>
+                            {apiUnavailable && <button type="button" className="btn-secondary" onClick={() => setRetry((value) => value + 1)}>Try again</button>}
                             <button type="button" className="btn-primary" onClick={() => { setStateFilter(''); setOwnership(''); setMaxBudget(sliderMax); }}>
                                 Reset Filters
                             </button>
@@ -328,7 +257,7 @@ function FeeAtlasContent() {
                             {computed.results.map((item) => {
                                 const comparing = isSelected(item.id ?? item.slug);
                                 return (
-                                    <div key={item.id || item.slug} className="atlas-college-card">
+                                    <div key={item.schedule_version ?? item.id ?? item.slug} className="atlas-college-card">
                                         <div className="atlas-card-top">
                                             <span className="atlas-own-tag"><Building2 size={13} /> {item.ownership_type}</span>
                                             {item.rating && <span className="atlas-rating"><Star size={13} fill="currentColor" /> {item.rating}</span>}
@@ -339,12 +268,12 @@ function FeeAtlasContent() {
 
                                         <div className="atlas-fee-box">
                                             <div>
-                                                <span>{mode === 'total' ? 'Est. Total Fee' : 'Annual Fee'}</span>
-                                                <strong>₹{Math.round(item.effective_fee).toLocaleString('en-IN')}</strong>
+                                                <span>{mode === 'total' ? 'Verified Full-Program Fees' : 'Annual Academic Charges'}</span>
+                                                <strong>{formatFee(item.effective_fee, item.currency)}</strong>
                                             </div>
                                             <div>
-                                                <span>Annual Tuition</span>
-                                                <small>₹{Math.round(item.annual_fee).toLocaleString('en-IN')}/yr</small>
+                                                <span>Academic Year</span>
+                                                <small>{item.academic_year || 'Unavailable'}</small>
                                             </div>
                                         </div>
 

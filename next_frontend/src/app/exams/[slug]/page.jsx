@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft, Calendar, FileText, Users, Award, Clock, BookOpen, AlertCircle, CheckCircle } from 'lucide-react';
 import { examsData } from '../../../data/examsData';
 import PageTransition from '../../../components/PageTransition';
+import { fetchAPI } from '../../../lib/api';
+import { CORE_V2_PREVIEW } from '../../../lib/catalogMode';
 import './ExamDetails.css';
 
 export const revalidate = 3600;
@@ -39,6 +41,22 @@ export async function generateMetadata({ params }) {
 
 const ExamDetails = async ({ params }) => {
     const { slug } = await params;
+    if (CORE_V2_PREVIEW) {
+        const verified = await fetchAPI(`/v2/catalog/exams/${encodeURIComponent(slug)}/`);
+        const editorial = examsData.find(row => row.id.toString() === slug);
+        if (!verified && !editorial) notFound();
+        return <PageTransition><section className="container py-12">
+            <Link href="/exams">Back to entrance exams</Link>
+            <h1>{verified?.name || editorial?.name || 'Entrance exam'}</h1>
+            {verified?.authority && <p>{verified.authority}</p>}
+            {!verified && <p>Verified dates and requirements are unavailable.</p>}
+            {verified?._error && <p role="status">Verified exam information is temporarily unavailable.</p>}
+            <ul>{(verified?.cycles || []).map(cycle => <li key={`${cycle.cycle_year}-${cycle.cycle_code}`}>
+                {cycle.cycle_year} · {cycle.cycle_code}{cycle.exam_on ? ` · Exam on ${cycle.exam_on}` : ''}
+            </li>)}</ul>
+            {verified?.official_url && <a href={verified.official_url}>Official exam information</a>}
+        </section></PageTransition>;
+    }
     const exam = examsData.find(e => e.id.toString() === slug);
 
     if (!exam) {

@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -154,7 +155,7 @@ export async function refreshCmsTokens(refreshToken) {
   if (!refreshToken) return null;
   const base = getBackendApiBase();
   try {
-    const res = await fetch(`${base}/cms/auth/refresh/`, {
+    const res = await pilotFetch(`${base}/cms/auth/refresh/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh: refreshToken }),
@@ -206,15 +207,18 @@ export async function forwardStudioRequest(request, subPath) {
     return NextResponse.json({ code: "bad_path", message: "Invalid proxy path." }, { status: 400 });
   }
 
-  if (!ALLOWED_PROXY_ROOTS.has(cleanSegments[0])) {
+  const catalogPreview = cleanSegments[0] === "catalog-v2" && process.env.NEXT_PUBLIC_PATHUP_CORE_V2 === "1";
+  if (!ALLOWED_PROXY_ROOTS.has(cleanSegments[0]) && !catalogPreview) {
     return NextResponse.json({ code: "not_found", message: "Unknown Studio API route." }, { status: 404 });
   }
 
   const base = getBackendApiBase();
+  if (catalogPreview && base.replace(/\/$/, "") !== "http://127.0.0.1:18100/api") {
+    return NextResponse.json({ code: "preview_unavailable", message: "The isolated catalog backend is unavailable." }, { status: 503 });
+  }
   const urlObj = new URL(request.url);
   const query = urlObj.search || "";
   const joinedPath = cleanSegments.join("/");
-  const targetUrl = `${base}/cms/studio/${joinedPath}/${query}`.replace(/\/+\?/, "/?").replace(/([^:]\/)\/+/g, "$1");
 
   let { access, refresh, csrf } = await getActiveAccessToken();
   const csrfCheck = verifySameOriginAndCsrf(request, csrf);
@@ -256,8 +260,31 @@ export async function forwardStudioRequest(request, subPath) {
     }
   }
 
+  let targetBase = base;
+  if (catalogPreview && process.env.PATHUP_V2_GOVERNANCE_SPLIT === "1") {
+    if (cleanSegments.length > 2 || (cleanSegments[1] && !/^[1-9][0-9]*$/.test(cleanSegments[1]))) {
+      return NextResponse.json({ code: "bad_path", message: "Unknown catalog operation path." }, { status: 404 });
+    }
+    const rolePorts = new Map([
+      ["create", 18102], ["edit", 18102], ["submit", 18102], ["reconcile", 18102],
+      ["review", 18103], ["review_source", 18103], ["publish", 18104], ["activate", 18104], ["register_source", 18104],
+      ["prepare", 18105], ["deliver", 18106],
+    ]);
+    let port = method === "GET" ? 18102 : undefined;
+    if (method === "POST" && typeof bodyPayload === "string") {
+      try {
+        port = rolePorts.get(JSON.parse(bodyPayload)?.operation);
+      } catch {
+        return NextResponse.json({ code: "bad_payload", message: "Send a catalog operation as JSON." }, { status: 400 });
+      }
+    }
+    if (!port) return NextResponse.json({ code: "bad_operation", message: "Choose a supported catalog operation." }, { status: 400 });
+    targetBase = `http://127.0.0.1:${port}/api`;
+  }
+  const targetUrl = `${targetBase}/cms/studio/${joinedPath}/${query}`.replace(/\/+\?/, "/?").replace(/([^:]\/)\/+/g, "$1");
+
   const performFetch = (bearerToken) =>
-    fetch(targetUrl, {
+    pilotFetch(targetUrl, {
       method,
       headers: {
         ...extraHeaders,
@@ -265,6 +292,7 @@ export async function forwardStudioRequest(request, subPath) {
       },
       body: bodyPayload,
       cache: "no-store",
+      redirect: catalogPreview ? "manual" : "follow",
     });
 
   let backendRes;
@@ -312,6 +340,10 @@ export async function forwardStudioRequest(request, subPath) {
   }));
 
   const nextRes = NextResponse.json(data, { status: backendRes.status });
+  const verifiedRole = backendRes.headers.get("X-PathUp-Process-Role");
+  if (catalogPreview && /^(editor|reviewer|publisher|prepare|projector)$/.test(verifiedRole || "")) {
+    nextRes.headers.set("X-PathUp-Process-Role", verifiedRole);
+  }
   if (rotatedTokens) {
     applyAuthCookies(nextRes, rotatedTokens, request);
   } else if (backendRes.status === 401) {

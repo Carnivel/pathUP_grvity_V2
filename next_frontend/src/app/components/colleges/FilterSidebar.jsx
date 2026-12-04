@@ -4,9 +4,11 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Search, MapPin, Building2, Filter, GraduationCap, ChevronDown, Square, X, SlidersHorizontal } from 'lucide-react';
 import { collegeCategories, coursePrograms, states, feeRanges } from '../../../data/collegesData';
+import FeeScopeSelect from '../../../components/FeeScopeSelect';
+import { CORE_V2_PREVIEW } from '../../../lib/catalogMode';
 
 export default function FilterSidebar({ 
-    name, state, city, stream, course, type, fee, accreditation, sort 
+    name, state, city, stream, course, type, fee, accreditation, sort, feeScope = {}
 }) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -42,6 +44,7 @@ export default function FilterSidebar({
             <aside className={`filter-sidebar ${isOpen ? 'show' : ''}`}>
                 <form action="/colleges" method="GET">
                     {sort && <input type="hidden" name="sort" value={sort} />}
+                    {CORE_V2_PREVIEW && <FeeScopeSelect basis="annual" form initial={feeScope} />}
                     <div className="sidebar-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid var(--color-border)' }}>
                         <h3 style={{ margin: 0 }}>
                             Filters {activeCount > 0 && <span style={{ fontSize: '0.78rem', background: 'var(--color-primary)', color: '#fff', padding: '2px 8px', borderRadius: '999px', marginLeft: '6px' }}>{activeCount}</span>}

@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const page = await fetchPublicSeoLandingPageBySlug(slug);
-  if (!page) {
+  if (!page || page._unavailable) {
     return { title: "Explore Colleges | PathUp", robots: { index: false, follow: false } };
   }
   return {
@@ -25,6 +25,7 @@ export default async function ExploreLandingPage({ params }) {
   if (!page) {
     notFound();
   }
+  if (page._unavailable) return <p role="status">The verified directory is temporarily unavailable.</p>;
 
   return (
     <main className="min-h-screen bg-[#f6f1e5] text-[#14291c] py-12 px-4">

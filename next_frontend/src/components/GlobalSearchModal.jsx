@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import { useGlobalSearch } from '../context/SearchContext';
 import { useCompare } from '../context/CompareContext';
-import { searchColleges } from '../lib/api';
+import { fetchAPI, searchColleges } from '../lib/api';
+import { CORE_V2_PREVIEW } from '../lib/catalogMode';
 import { filterLocalSearchItems } from '../lib/searchCatalog';
 import './GlobalSearchModal.css';
 
@@ -63,6 +64,7 @@ export default function GlobalSearchModal() {
     const [query, setQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState('Everything');
     const [collegeResults, setCollegeResults] = useState([]);
+    const [verifiedResults, setVerifiedResults] = useState([]);
     const [isSearchingColleges, setIsSearchingColleges] = useState(false);
     const [activeIndex, setActiveIndex] = useState(0);
 
@@ -84,11 +86,13 @@ export default function GlobalSearchModal() {
         const trimmed = query.trim();
         if (!trimmed) {
             setCollegeResults([]);
+            setVerifiedResults([]);
             setIsSearchingColleges(false);
             return;
         }
 
         let cancelled = false;
+        setVerifiedResults([]);
         setIsSearchingColleges(true);
         const timer = setTimeout(async () => {
             try {
@@ -96,6 +100,14 @@ export default function GlobalSearchModal() {
                 if (cancelled) return;
                 const list = Array.isArray(res?.results) ? res.results : [];
                 setCollegeResults(list.map(mapCollegeToSearchItem));
+                if (CORE_V2_PREVIEW && res?.release) {
+                    const params = new URLSearchParams({ q: trimmed, release: res.release, limit: '10' });
+                    const courses = await fetchAPI(`/seo/courses/?${params}`);
+                    if (!cancelled) setVerifiedResults((courses?.results || []).map(course => ({
+                        id: `verified-course-${course.id}`, title: course.name, subtitle: course.degree,
+                        category: 'Courses', href: course.canonical_path, meta: 'Verified course',
+                    })));
+                }
             } catch {
                 if (!cancelled) setCollegeResults([]);
             } finally {
@@ -112,8 +124,10 @@ export default function GlobalSearchModal() {
     const localResults = useMemo(() => filterLocalSearchItems(query), [query]);
 
     const allItems = useMemo(() => {
-        return [...collegeResults, ...localResults];
-    }, [collegeResults, localResults]);
+        const editorial = CORE_V2_PREVIEW ? localResults.filter(item => !verifiedResults.some(row => row.href === item.href))
+            .map(item => item.category === 'Courses' ? { ...item, meta: 'Editorial guide' } : item) : localResults;
+        return [...collegeResults, ...verifiedResults, ...editorial];
+    }, [collegeResults, verifiedResults, localResults]);
 
     const categoryCounts = useMemo(() => {
         const counts = { Everything: allItems.length };

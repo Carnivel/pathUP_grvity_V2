@@ -4,12 +4,15 @@ import Link from 'next/link';
 import PageTransition from '../../components/PageTransition';
 import { Search, Calendar, Clock, Award, Users, FileText, ChevronRight, Filter, BookOpen } from 'lucide-react';
 import './Exams.css';
+import VerifiedReferenceList from '../../components/VerifiedReferenceList';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 
 import { examCategories, examsData as exams } from '../../data/examsData';
 
 const Exams = () => {
     const [activeCategory, setActiveCategory] = useState('all');
     const [searchTerm, setSearchTerm] = useState('');
+    if (CORE_V2_PREVIEW) return <VerifiedReferenceList kind="exams" title="Verified Entrance Exams" />;
 
     // Normalize text: lowercase + strip punctuation for fuzzy matching
     const normalize = (text) => text.toLowerCase().replace(/[.\-()\/,]+/g, '').replace(/\s+/g, ' ').trim();

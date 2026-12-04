@@ -1,7 +1,9 @@
 "use client";
 import React from 'react';
+import Link from 'next/link';
 import { Award } from 'lucide-react';
 import CollegeVideoSection from './CollegeVideoSection';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 
 export default function OverviewTab({ college }) {
     const accreditations = Array.isArray(college.accreditations) ? college.accreditations : [];
@@ -15,12 +17,12 @@ export default function OverviewTab({ college }) {
             </h2>
 
             <p style={{ color: '#475569', lineHeight: '1.7', fontSize: '1rem', marginBottom: '2rem' }}>
-                {college.description || (
+                {college.description || (CORE_V2_PREVIEW ? 'Verified overview unavailable.' : (
                     `${college.name} is a ${college.ownership_type?.toLowerCase() || 'higher education'} institution` +
                     `${locationStr ? ` located in ${locationStr}` : ''}` +
                     `${college.established_year ? `, established in ${college.established_year}` : ''}` +
                     `${college.university?.name ? ` and affiliated to ${college.university.name}` : ''}.`
-                )}
+                ))}
             </p>
 
             <h3 style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '1rem', color: '#14291c', marginTop: '2rem' }}>
@@ -38,7 +40,10 @@ export default function OverviewTab({ college }) {
                 </div>
                 <div>
                     <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>Affiliating University</p>
-                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.05rem', margin: 0 }}>{college.university?.name || 'Independent / Not listed'}</p>
+                    <p style={{ fontWeight: '800', color: '#14291c', fontSize: '1.05rem', margin: 0 }}>
+                        {college.university?.path ? <Link href={college.university.path}>{college.university.name}</Link>
+                            : college.university?.name || (CORE_V2_PREVIEW ? 'Unverified or unavailable' : 'Independent / Not listed')}
+                    </p>
                 </div>
                 <div>
                     <p style={{ fontSize: '0.75rem', color: '#64748B', marginBottom: '4px', fontWeight: '700', textTransform: 'uppercase' }}>AICTE ID</p>

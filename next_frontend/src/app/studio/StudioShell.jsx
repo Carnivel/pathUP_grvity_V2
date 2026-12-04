@@ -301,6 +301,8 @@ function StudioShellInner({ children }) {
     { href: "/studio/articles", label: "Articles", icon: BookOpen },
     { href: "/studio/seo", label: "SEO Pages", icon: Search },
     { href: "/studio/verification", label: "Verification", icon: ShieldCheck },
+    ...(process.env.NEXT_PUBLIC_PATHUP_CORE_V2 === "1"
+      ? [{ href: "/studio/catalog-v2", label: "Educational Data", icon: ShieldCheck }] : []),
     { href: "/studio/media", label: "Media", icon: ImageIcon },
     { href: "/studio/taxonomy", label: "Taxonomy", icon: FolderTree },
     ...(isAdmin ? [{ href: "/studio/users", label: "Users", icon: Users }] : []),

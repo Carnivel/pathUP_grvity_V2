@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.PATHUP_V2_PRIVATE_PILOT === 'serving' ? { distDir: '.next/private-pilot' } : {}),
   trailingSlash: true, // Matches Django's default APPEND_SLASH=True behavior
   images: {
     remotePatterns: [

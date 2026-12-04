@@ -20,15 +20,6 @@ const EXAMS = [
 
 const CATEGORIES = ['OPEN', 'EWS', 'OBC-NCL', 'SC', 'ST', 'OPEN-PwD', 'EWS-PwD', 'OBC-NCL-PwD'];
 
-const SAMPLE_CUTOFFS = [
-    { college_id: 201, college_name: 'NIT Trichy', college_slug: 'nit-trichy', city: 'Tiruchirappalli', state: 'Tamil Nadu', ownership_type: 'Government', rating: 4.8, course_name: 'B.Tech Mechanical Engineering', tuition_fee: 125000, seat_intake: 120, exam: 'JEE Main', quota: 'AI', best_closing_rank: 9800, worst_closing_rank: 13200, latest_year: 2025, latest_closing_rank: 11400 },
-    { college_id: 202, college_name: 'NIT Calicut', college_slug: 'nit-calicut', city: 'Kozhikode', state: 'Kerala', ownership_type: 'Government', rating: 4.7, course_name: 'B.Tech Electronics & Communication', tuition_fee: 125000, seat_intake: 140, exam: 'JEE Main', quota: 'HS', best_closing_rank: 11200, worst_closing_rank: 15100, latest_year: 2025, latest_closing_rank: 13800 },
-    { college_id: 203, college_name: 'IIIT Kottayam', college_slug: 'iiit-kottayam', city: 'Kottayam', state: 'Kerala', ownership_type: 'Government', rating: 4.4, course_name: 'B.Tech Computer Science', tuition_fee: 215000, seat_intake: 120, exam: 'JEE Main', quota: 'AI', best_closing_rank: 26000, worst_closing_rank: 34500, latest_year: 2025, latest_closing_rank: 31200 },
-    { college_id: 204, college_name: 'NIT Surathkal', college_slug: 'nit-surathkal', city: 'Mangalore', state: 'Karnataka', ownership_type: 'Government', rating: 4.8, course_name: 'B.Tech Civil Engineering', tuition_fee: 125000, seat_intake: 95, exam: 'JEE Main', quota: 'AI', best_closing_rank: 18400, worst_closing_rank: 24000, latest_year: 2025, latest_closing_rank: 21500 },
-    { college_id: 205, college_name: 'College of Engineering Trivandrum (CET)', college_slug: 'cet-trivandrum', city: 'Thiruvananthapuram', state: 'Kerala', ownership_type: 'Government', rating: 4.6, course_name: 'B.Tech Computer Science', tuition_fee: 38000, seat_intake: 120, exam: 'KEAM', quota: 'HS', best_closing_rank: 850, worst_closing_rank: 1250, latest_year: 2025, latest_closing_rank: 1050 },
-    { college_id: 206, college_name: 'RV College of Engineering', college_slug: 'rvce-bangalore', city: 'Bangalore', state: 'Karnataka', ownership_type: 'Private', rating: 4.5, course_name: 'B.Tech Computer Science', tuition_fee: 260000, seat_intake: 180, exam: 'KCET', quota: 'HS', best_closing_rank: 450, worst_closing_rank: 780, latest_year: 2025, latest_closing_rank: 620 },
-];
-
 export default function PredictorPage() {
     const { isSelected, toggleCollege } = useCompare();
 
@@ -62,8 +53,8 @@ export default function PredictorPage() {
 
         try {
             const res = await getCutoffPrediction(params.toString());
-            if (res && !res._offline && !res._error && Array.isArray(res.results) && res.results.length > 0) {
-                setData({ ...res, _sample: false });
+            if (res && !res._offline && !res._error && Array.isArray(res.results)) {
+                setData(res);
             } else {
                 setData(null);
             }
@@ -74,42 +65,7 @@ export default function PredictorPage() {
         }
     };
 
-    const computed = useMemo(() => {
-        if (data) return data;
-        if (!submitted) return null;
-
-        const r = Math.max(1, parseInt(rank, 10) || 12000);
-        const selectedExamLabel = EXAMS.find((x) => x.slug === exam)?.label.split(' ')[0] || 'JEE';
-        const pool = SAMPLE_CUTOFFS.filter((c) => {
-            if (ownership && c.ownership_type !== ownership) return false;
-            if (c.quota === 'HS' && homeState && homeState !== 'All States' && c.state !== homeState) return false;
-            return c.exam.toLowerCase().includes(selectedExamLabel.toLowerCase()) || exam === 'jee-main';
-        });
-
-        const results = [];
-        const counts = { safe: 0, moderate: 0, ambitious: 0 };
-        for (const item of pool) {
-            let band = null;
-            if (r <= item.best_closing_rank) {
-                band = 'Safe';
-                counts.safe += 1;
-            } else if (r <= item.worst_closing_rank) {
-                band = 'Moderate';
-                counts.moderate += 1;
-            } else if (r <= Math.round(item.worst_closing_rank * 1.15)) {
-                band = 'Ambitious';
-                counts.ambitious += 1;
-            }
-            if (band) results.push({ ...item, band });
-        }
-
-        return {
-            rank: r,
-            counts: { ...counts, total: results.length },
-            results,
-            _sample: true,
-        };
-    }, [data, submitted, rank, exam, ownership, homeState]);
+    const computed = data;
 
     const visibleResults = useMemo(() => {
         if (!computed?.results) return [];
@@ -227,7 +183,14 @@ export default function PredictorPage() {
                             <Loader2 size={32} className="animate-spin" color="var(--color-primary)" />
                             <span>Analyzing historical cutoffs...</span>
                         </div>
-                    ) : computed && (
+                    ) : !computed ? (
+                        <div className="pred-empty" role="status">The predictor is temporarily unavailable. Please try again.</div>
+                    ) : computed.coverage === 'insufficient_data' ? (
+                        <div className="pred-empty" role="status">
+                            <h3>Insufficient verified cutoff data</h3>
+                            <p>Comparable results will be available after verified historical coverage is approved.</p>
+                        </div>
+                    ) : (
                         <>
                             <div className="pred-summary-bar">
                                 <div className="pred-band-tabs">
@@ -247,9 +210,6 @@ export default function PredictorPage() {
                                         </button>
                                     ))}
                                 </div>
-                                {computed._sample && (
-                                    <span className="pred-sample-tag">Sample reference cutoffs (add ExamCutoff records in Django Admin for live data)</span>
-                                )}
                             </div>
 
                             {visibleResults.length === 0 ? (

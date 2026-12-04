@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { NextResponse } from "next/server";
 import { getBackendApiBase } from "@/lib/cmsApi";
 import { getActiveAccessToken, verifySameOriginAndCsrf } from "@/lib/studioServer";
@@ -15,7 +16,7 @@ export async function POST(request) {
   const body = await request.json().catch(() => ({}));
   const base = getBackendApiBase();
   try {
-    const backendRes = await fetch(`${base}/cms/auth/mfa/enroll/`, {
+    const backendRes = await pilotFetch(`${base}/cms/auth/mfa/enroll/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

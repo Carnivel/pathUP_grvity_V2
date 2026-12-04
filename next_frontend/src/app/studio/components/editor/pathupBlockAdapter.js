@@ -561,8 +561,8 @@ export function tiptapDocToPathupBlocks(doc, { trimEmptyTrailingParagraphs = tru
       blocks.push(out);
     } else if (node.type === "paragraph") {
       const { runs, text } = tiptapContentToRuns(node.content || []);
-      // Skip completely empty single placeholder document cleanly
-      if (nodes.length === 1 && !text && !hasAnyRichMark(runs)) {
+      // The insertion menu creates empty working paragraphs around structured cards.
+      if (!text.trim() && !hasAnyRichMark(runs) && !extra) {
         continue;
       }
       const out = {

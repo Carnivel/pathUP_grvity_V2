@@ -46,6 +46,7 @@ next_frontend/build_*.txt
 next_frontend/build_*.log
 
 # Root / Misc
+.pathup-v2-local/
 public.zip
 PathUP_Website_Evaluation.txt
 original_colleges_page.jsx

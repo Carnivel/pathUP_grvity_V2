@@ -1,9 +1,9 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import PageTransition from '../../../components/PageTransition';
 import { ArrowLeft, BookOpen, Clock, DollarSign, GraduationCap, MapPin, Briefcase, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { courses } from '../../../data/coursesData';
-import { getStatesByCourse, getRelatedCourses } from '../../../lib/courseApi';
+import { getStatesByCourse, getRelatedCourses, getCoursePage } from '../../../lib/courseApi';
 import './CourseDetails.css';
 
 // ISR Validation - Revalidate every 1 hour
@@ -24,9 +24,9 @@ export async function generateMetadata({ params }) {
 
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'));
 
-    const course = courses.find((c) => c.id.toString() === slug);
+    const course = await getCoursePage(slug);
 
-    if (!course) {
+    if (!course || course._redirect || course._error) {
         return { title: 'Course Not Found' };
     }
 
@@ -34,12 +34,12 @@ export async function generateMetadata({ params }) {
         title: `${course.name} - Degree & Curriculum`,
         description: course.about?.substring(0, 160) || 'Discover top courses, durations, and career prospects.',
         alternates: {
-            canonical: `${baseUrl}/courses/${slug}`,
+            canonical: `${baseUrl}${course.canonicalPath || `/courses/${slug}`}`,
         },
         openGraph: {
             title: course.name,
             description: course.about?.substring(0, 160),
-            url: `${baseUrl}/courses/${slug}`,
+            url: `${baseUrl}${course.canonicalPath || `/courses/${slug}`}`,
             type: 'article',
         }
     };
@@ -47,7 +47,9 @@ export async function generateMetadata({ params }) {
 
 const CourseDetails = async ({ params }) => {
     const { slug } = await params;
-    const course = courses.find((c) => c.id.toString() === slug);
+    const course = await getCoursePage(slug);
+    if (course?._redirect) permanentRedirect(course._redirect);
+    if (course?._error) return <p role="status">Verified course data is temporarily unavailable.</p>;
 
     // Strict 404 handling utilizing next/navigation
     if (!course) {
@@ -66,15 +68,15 @@ const CourseDetails = async ({ params }) => {
             name: 'PathUp',
             sameAs: siteUrl,
         },
-        url: `${siteUrl}/courses/${slug}`,
+        url: `${siteUrl}${course.canonicalPath || `/courses/${slug}`}`,
         timeRequired: course.duration,
-        hasCourseInstance: {
+        ...(course.states === undefined && { hasCourseInstance: {
             '@type': 'CourseInstance',
             courseMode: 'full-time',
-        }
+        } }),
     };
 
-    const availableStates = await getStatesByCourse(slug);
+    const availableStates = course.states ?? await getStatesByCourse(slug);
     // Use the course stream or a default if missing
     const relatedCourses = await getRelatedCourses(course.stream || 'engineering');
 
@@ -109,7 +111,7 @@ const CourseDetails = async ({ params }) => {
                                             <DollarSign size={16} /> {course.avgFees}
                                         </div>
                                         <div className="meta-item">
-                                            <MapPin size={16} /> {course.topColleges}+ Top Colleges
+                                            <MapPin size={16} /> {course.states === undefined ? `${course.topColleges}+ Top Colleges` : `${course.topColleges} colleges with verified offerings`}
                                         </div>
                                     </div>
                                 </div>
@@ -125,6 +127,15 @@ const CourseDetails = async ({ params }) => {
                                 <h2>About the Course</h2>
                                 <p className="about-text">{course.about}</p>
                             </section>
+
+                            {course.careerLinks?.some(link => link.slug) && (
+                                <section className="detail-section">
+                                    <h2>Verified Career Relationships</h2>
+                                    <ul>{course.careerLinks.filter(link => link.slug).map(link => (
+                                        <li key={`${link.id}-${link.kind}`}><Link href={`/careers/${link.slug}`}>{link.name}</Link></li>
+                                    ))}</ul>
+                                </section>
+                            )}
 
                             {/* Eligibility Section */}
                             <section className="detail-section">
@@ -163,7 +174,7 @@ const CourseDetails = async ({ params }) => {
                                     <p>Explore top colleges offering {course.name} in these states:</p>
                                     <div className="states-grid">
                                         {availableStates.map(state => (
-                                            <Link key={state.slug} href={`/courses/${slug}/${state.slug}`} className="state-card" style={{ '--course-color': course.color }}>
+                                            <Link key={state.slug} href={{ pathname: `/courses/${slug}/${state.slug}`, query: course.release ? { release: course.release } : undefined }} className="state-card" style={{ '--course-color': course.color }}>
                                                 <MapPin size={20} color={course.color} />
                                                 <span>{state.name}</span>
                                                 <ChevronRight size={16} />

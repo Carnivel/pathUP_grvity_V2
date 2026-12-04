@@ -9,6 +9,8 @@ import {
 import { useCompare } from '../../context/CompareContext';
 import { getCollegesComparison, searchColleges } from '../../lib/api';
 import PageTransition from '../../components/PageTransition';
+import FeeScopeSelect, { formatFee } from '../../components/FeeScopeSelect';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 import './ComparePage.css';
 
 const TABS = [
@@ -27,6 +29,8 @@ function CompareContent() {
     const [comparisonData, setComparisonData] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [feeScope, setFeeScope] = useState(null);
+    const [comparisonUnavailable, setComparisonUnavailable] = useState(false);
 
     // Quick add search
     const [addQuery, setAddQuery] = useState('');
@@ -48,16 +52,22 @@ function CompareContent() {
         let cancelled = false;
         const load = async () => {
             setIsLoading(true);
+            setComparisonUnavailable(false);
             try {
                 const res = slugsFromUrl.length > 0
-                    ? await getCollegesComparison({ slugs: slugsFromUrl })
+                    ? await getCollegesComparison({ slugs: slugsFromUrl, feeScope })
                     : idsFromBasket.length > 0
-                        ? await getCollegesComparison({ ids: idsFromBasket })
-                        : await getCollegesComparison({ slugs: slugsFromBasket });
+                        ? await getCollegesComparison({ ids: idsFromBasket, feeScope })
+                        : await getCollegesComparison({ slugs: slugsFromBasket, feeScope });
 
                 if (!cancelled && res && Array.isArray(res.colleges) && res.colleges.length > 0) {
                     setComparisonData(res);
                 } else if (!cancelled) {
+                    if (CORE_V2_PREVIEW) {
+                        setComparisonData(null);
+                        setComparisonUnavailable(true);
+                        return;
+                    }
                     setComparisonData({
                         count: comparedColleges.length,
                         colleges: comparedColleges,
@@ -66,6 +76,11 @@ function CompareContent() {
                 }
             } catch {
                 if (!cancelled) {
+                    if (CORE_V2_PREVIEW) {
+                        setComparisonData(null);
+                        setComparisonUnavailable(true);
+                        return;
+                    }
                     setComparisonData({
                         count: comparedColleges.length,
                         colleges: comparedColleges,
@@ -79,7 +94,7 @@ function CompareContent() {
 
         load();
         return () => { cancelled = true; };
-    }, [urlSlugsParam, comparedColleges]);
+    }, [urlSlugsParam, comparedColleges, feeScope]);
 
     useEffect(() => {
         const q = addQuery.trim();
@@ -102,7 +117,7 @@ function CompareContent() {
         return () => { cancelled = true; clearTimeout(t); };
     }, [addQuery]);
 
-    const colleges = comparisonData?.colleges || comparedColleges || [];
+    const colleges = comparisonData?.colleges || (CORE_V2_PREVIEW ? [] : comparedColleges) || [];
     const facilitiesMatrix = comparisonData?.facilities_matrix || { all_facilities: [], common_facilities: [] };
 
     const handleShare = () => {
@@ -142,6 +157,8 @@ function CompareContent() {
                             <div>
                                 <span className="compare-badge"><Scale size={15} /> Side-by-Side Comparison</span>
                                 <h1 className="text-gradient">Compare Indian Colleges ({colleges.length}/{maxColleges})</h1>
+                                {CORE_V2_PREVIEW && <FeeScopeSelect onSelect={setFeeScope} />}
+                                {comparisonUnavailable && <p role="status">Verified comparison data is unavailable for these colleges.</p>}
                                 <p>Evaluate fees, placements, courses, accreditations, and campus facilities side by side.</p>
                             </div>
                             <div className="compare-hero-actions">
@@ -291,7 +308,8 @@ function CompareContent() {
                                                     <td><IndianRupee size={15} /> Annual Tuition Range</td>
                                                     {colleges.map((c) => (
                                                         <td key={c.id || c.slug}>
-                                                            {c.min_fee ? `₹${parseInt(c.min_fee, 10).toLocaleString('en-IN')}/yr` : 'Fee on Enquiry'}
+                                                            {CORE_V2_PREVIEW ? formatFee(c.min_fee, comparisonData?.fee_scope?.currency)
+                                                                : c.min_fee ? `₹${parseInt(c.min_fee, 10).toLocaleString('en-IN')}/yr` : 'Fee on Enquiry'}
                                                             {c.max_fee && c.max_fee > c.min_fee ? ` – ₹${parseInt(c.max_fee, 10).toLocaleString('en-IN')}/yr` : ''}
                                                         </td>
                                                     ))}

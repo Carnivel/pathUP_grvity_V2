@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import PageTransition from '../../components/PageTransition';
 import { Award, Calendar, DollarSign, Users, Filter, ChevronRight, ExternalLink, Sparkles } from 'lucide-react';
 import './Scholarships.css';
+import VerifiedReferenceList from '../../components/VerifiedReferenceList';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
 
 const categories = [
     { id: 'all', label: 'All Scholarships' },
@@ -65,6 +67,7 @@ const scholarships = [
 
 const Scholarships = () => {
     const [activeCategory, setActiveCategory] = useState('all');
+    if (CORE_V2_PREVIEW) return <VerifiedReferenceList kind="scholarships" title="Verified Scholarships" />;
 
     const filtered = activeCategory === 'all'
         ? scholarships

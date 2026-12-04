@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { NextResponse } from "next/server";
 import { getBackendApiBase } from "@/lib/cmsApi";
 import { applyAuthCookies, generateCsrfToken } from "@/lib/studioServer";
@@ -8,7 +9,7 @@ export async function POST(request) {
 
   let backendRes;
   try {
-    backendRes = await fetch(`${base}/cms/auth/login/`, {
+    backendRes = await pilotFetch(`${base}/cms/auth/login/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

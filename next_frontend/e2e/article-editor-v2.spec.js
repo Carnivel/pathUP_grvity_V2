@@ -4,15 +4,7 @@ import { expect, test } from "@playwright/test";
 
 const PASSWORD = process.env.E2E_STAFF_PASSWORD || "PathUpE2E#2026";
 const TOTP_SECRET = "JBSWY3DPEHPK3PXP";
-const SCREENSHOT_DIR = path.join(
-  "C:",
-  "Users",
-  "anandhu",
-  ".gemini",
-  "antigravity",
-  "brain",
-  "e196ec5f-3fed-4960-a83e-9e729c970cf4"
-);
+const SCREENSHOT_DIR = process.env.E2E_SCREENSHOT_DIR || path.join("test-results", "screenshots");
 
 function generateTotp(secretB32 = TOTP_SECRET, nowSeconds = Math.floor(Date.now() / 1000)) {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -180,8 +172,12 @@ test.describe.serial("PathUp CMS Article Editor V2 End-to-End", () => {
     );
     expect(recoveryKeysBeforeLogout.length).toBeGreaterThan(0);
 
+    // Close the unsynced tab before reconnect so its online autosave cannot race recovery.
+    const recoveryUrl = page.url();
+    await page.close();
     await context.setOffline(false);
-    await page.reload();
+    page = await context.newPage();
+    await page.goto(recoveryUrl);
     await expect(page.getByRole("button", { name: "Restore Unsynced Draft" })).toBeVisible();
     await page.getByRole("button", { name: "Restore Unsynced Draft" }).click();
     await expect(page.locator(".ProseMirror")).toContainText("Offline buffered edit.");

@@ -1,9 +1,8 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import PageTransition from '../../../../components/PageTransition';
 import { ArrowLeft, MapPin, Building } from 'lucide-react';
-import { getCollegesByCourseAndState, getRelatedCourses, getStatesByCourse } from '../../../../lib/courseApi';
-import { courses } from '../../../../data/coursesData';
+import { getCollegesByCourseAndState, getRelatedCourses, getStatesByCourse, getCoursePage } from '../../../../lib/courseApi';
 import './CourseState.css';
 
 export const dynamic = 'force-dynamic';
@@ -11,13 +10,14 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }) {
     const { slug, state } = await params;
 
-    const course = courses.find((c) => c.id.toString() === slug);
-    if (!course) return { title: 'Not Found' };
+    const course = await getCoursePage(slug);
+    if (!course || course._redirect || course._error) return { title: 'Course unavailable' };
 
     const formattedState = state.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     
-    const title = `Top Colleges for ${course.name} in ${formattedState} | Rankings & Fees`;
-    const description = `Discover the best colleges offering ${course.name} in ${formattedState}. Compare fees, placement records, and the admission process.`;
+    const verified = course.states !== undefined;
+    const title = verified ? `Verified Colleges for ${course.name} in ${formattedState}` : `Top Colleges for ${course.name} in ${formattedState} | Rankings & Fees`;
+    const description = verified ? `Browse verified ${course.name} offerings in ${formattedState}.` : `Discover the best colleges offering ${course.name} in ${formattedState}. Compare fees, placement records, and the admission process.`;
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
@@ -38,9 +38,12 @@ export async function generateMetadata({ params }) {
 
 export default async function CourseStatePage({ params, searchParams }) {
     const { slug, state } = await params;
-    const { page } = await searchParams || {};
+    const { page, release } = await searchParams || {};
 
-    const course = courses.find((c) => c.id.toString() === slug);
+    const course = await getCoursePage(slug, release);
+    if (course?._redirect && /^[a-z0-9-]+$/i.test(state)) permanentRedirect(`${course._redirect.replace(/\/$/, '')}/${state}`);
+    if (course?.status === 409) return <p role="status">This catalog release has changed. <Link href={`/courses/${slug}/${state}`}>Load the current release</Link>.</p>;
+    if (course?._error) return <p role="status">Verified course data is temporarily unavailable.</p>;
     if (!course) {
         notFound();
     }
@@ -49,20 +52,25 @@ export default async function CourseStatePage({ params, searchParams }) {
 
     const queryParams = new URLSearchParams();
     if (page) queryParams.set('page', page);
+    if (course.release) queryParams.set('release', course.release);
 
     const collegesData = await getCollegesByCourseAndState(slug, state, queryParams.toString());
     const collegesList = collegesData.results || [];
+    const pageNumber = Math.max(1, Number.parseInt(page, 10) || 1);
+    const pageCount = Math.ceil(collegesData.count / 30);
+    const pageHref = (number) => ({ pathname: `/courses/${slug}/${state}`, query: { page: number, release: collegesData.release } });
+    const heading = `${course.states === undefined ? 'Top' : 'Verified'} Colleges for ${course.name} in ${formattedState}`;
 
     // Internal linking fetches
     const relatedCourses = await getRelatedCourses(course.stream || 'engineering');
-    const availableStates = await getStatesByCourse(slug);
+    const availableStates = course.states ?? await getStatesByCourse(slug);
 
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: `Top Colleges for ${course.name} in ${formattedState}`,
+        name: heading,
         itemListElement: collegesList.map((college, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
@@ -86,7 +94,7 @@ export default async function CourseStatePage({ params, searchParams }) {
                             </Link>
 
                             <div className="header-content">
-                                <h1>Top Colleges for {course.name} in {formattedState}</h1>
+                                <h1>{heading}</h1>
                                 <p>Explore <strong>{collegesData.count || collegesList.length}</strong> colleges in {formattedState} offering {course.stream || 'degree'} programs.</p>
                             </div>
                         </div>
@@ -176,6 +184,12 @@ export default async function CourseStatePage({ params, searchParams }) {
                                     })
                                 )}
                             </div>
+                            {collegesData.release && pageCount > 1 && (
+                                <nav className="cs-card-actions" aria-label="College results pages">
+                                    {pageNumber > 1 && <Link className="cs-btn cs-btn-view" href={pageHref(pageNumber - 1)}>Previous</Link>}
+                                    {pageNumber < pageCount && <Link className="cs-btn cs-btn-view" href={pageHref(pageNumber + 1)}>Next</Link>}
+                                </nav>
+                            )}
                         </div>
 
                         <div className="cs-sidebar">
@@ -183,7 +197,7 @@ export default async function CourseStatePage({ params, searchParams }) {
                                 <h3>Other States for {course.name}</h3>
                                 <div className="cs-links-list">
                                     {availableStates.filter(s => s.slug !== state).slice(0, 5).map(s => (
-                                        <Link key={s.slug} href={`/courses/${slug}/${s.slug}`}>
+                                        <Link key={s.slug} href={{ pathname: `/courses/${slug}/${s.slug}`, query: course.release ? { release: course.release } : undefined }}>
                                             📍 Top Colleges in {s.name}
                                         </Link>
                                     ))}

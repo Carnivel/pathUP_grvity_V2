@@ -61,6 +61,13 @@ function proxyUrl(subPath) {
 }
 
 export const studioApi = {
+  catalogV2: (suffix = "", payload = null) => studioFetch(proxyUrl(`catalog-v2${suffix}`), payload ? {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  } : {}),
+  campusOverview: (params = "") => studioFetch(`/api/campus/overview/?${params}`),
+  markCampus: (payload) => studioFetch("/api/campus/attendance/mark/", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  }),
   // Authentication & MFA
   login: (username, password, totpCode = "") =>
     studioFetch("/api/studio/auth/login/", {
@@ -423,11 +430,15 @@ export const studioApi = {
       body: JSON.stringify(payload),
     }),
 
-  searchCoreColleges: (q = "") =>
-    studioFetch(proxyUrl(`core-references/colleges?q=${encodeURIComponent(q)}`)),
+  searchCoreColleges: async (q = "", { versionBound = false } = {}) => {
+    const response = await studioFetch(proxyUrl(`core-references/colleges?q=${encodeURIComponent(q)}`));
+    return versionBound ? response : { ...response, results: (response.results || []).filter(row => Number.isInteger(row.id)) };
+  },
 
-  searchCoreCourses: (q = "") =>
-    studioFetch(proxyUrl(`core-references/courses?q=${encodeURIComponent(q)}`)),
+  searchCoreCourses: async (q = "", { versionBound = false } = {}) => {
+    const response = await studioFetch(proxyUrl(`core-references/courses?q=${encodeURIComponent(q)}`));
+    return versionBound ? response : { ...response, results: (response.results || []).filter(row => Number.isInteger(row.id)) };
+  },
 
   // Phase 2: Core College Catalog, Proposals, Verification & Durable Outbox
   listStudioColleges: (params = "") =>

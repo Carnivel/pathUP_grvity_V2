@@ -16,10 +16,13 @@ import FAQTab from '../../../components/college/FAQTab';
 import GalleryTab from '../../../components/college/GalleryTab';
 import CollegeSidebar from '../../../components/college/CollegeSidebar';
 import RelatedColleges from '../../../components/college/RelatedColleges';
+import VerifiedCollegeFacts from '../../../components/college/VerifiedCollegeFacts';
+import { CORE_V2_PREVIEW } from '../../../lib/catalogMode';
 
 export default function CollegeDetailClient({ college }) {
     const router = useRouter();
     const [activeTab, setActiveTab] = useState('overview');
+    const verifiedTabs = ['courses', 'admissions', 'cutoffs', 'placements', 'scholarships', 'sources'];
 
     const tabs = [
         { id: 'overview', label: 'Overview', icon: <Building size={16} /> },
@@ -31,7 +34,8 @@ export default function CollegeDetailClient({ college }) {
         { id: 'scholarships', label: 'Scholarships', icon: <Award size={16} /> },
         { id: 'campus', label: 'Campus Life', icon: <Users size={16} /> },
         { id: 'reviews', label: 'Reviews', icon: <Star size={16} /> },
-        { id: 'faq', label: 'FAQ', icon: <HelpCircle size={16} /> }
+        { id: 'faq', label: 'FAQ', icon: <HelpCircle size={16} /> },
+        ...(CORE_V2_PREVIEW ? [{ id: 'sources', label: 'Sources', icon: <FileText size={16} /> }] : []),
     ];
 
     return (
@@ -88,11 +92,12 @@ export default function CollegeDetailClient({ college }) {
                         {/* TAB CONTENT RENDERER */}
                         <div style={{ padding: '2rem 1.5rem', minHeight: '500px' }}>
                             {activeTab === 'overview' && <OverviewTab college={college} />}
-                            {activeTab === 'courses' && <CoursesAndFeesTab courses={college.courses} websiteUrl={college.website_url} />}
-                            {activeTab === 'admissions' && <AdmissionsTab college={college} />}
-                            {activeTab === 'cutoffs' && <CutoffsTab college={college} />}
-                            {activeTab === 'placements' && <PlacementsTab college={college} />}
-                            {activeTab === 'scholarships' && <ScholarshipsTab college={college} />}
+                            {CORE_V2_PREVIEW && verifiedTabs.includes(activeTab) && <VerifiedCollegeFacts college={college} tab={activeTab} />}
+                            {!CORE_V2_PREVIEW && activeTab === 'courses' && <CoursesAndFeesTab courses={college.courses} websiteUrl={college.website_url} />}
+                            {!CORE_V2_PREVIEW && activeTab === 'admissions' && <AdmissionsTab college={college} />}
+                            {!CORE_V2_PREVIEW && activeTab === 'cutoffs' && <CutoffsTab college={college} />}
+                            {!CORE_V2_PREVIEW && activeTab === 'placements' && <PlacementsTab college={college} />}
+                            {!CORE_V2_PREVIEW && activeTab === 'scholarships' && <ScholarshipsTab college={college} />}
                             {activeTab === 'campus' && <CampusLifeTab college={college} />}
                             {activeTab === 'gallery' && <GalleryTab college={college} />}
                             {activeTab === 'reviews' && <ReviewsTab college={college} />}

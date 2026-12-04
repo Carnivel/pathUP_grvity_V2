@@ -672,7 +672,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
             onPatchForm={patchForm}
             onEditorReady={setEditorInstance}
             onPickMedia={(cb) => setMediaPicker({ open: true, callback: () => cb })}
-            onPickEntity={(kind, cb) => setEntityPicker({ open: true, kind, callback: () => cb })}
+            onPickEntity={(kind, cb) => setEntityPicker({ open: true, kind, callback: cb })}
             onOpenBlockComments={(blockId) => {
               setCommentBlockFilter(blockId || "");
               setInspectorOpen(true);

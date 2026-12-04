@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { NextResponse } from "next/server";
 import { getBackendApiBase } from "@/lib/cmsApi";
 import {
@@ -26,7 +27,7 @@ export async function GET(request) {
   }
 
   try {
-    let backendRes = await fetch(`${base}/cms/auth/me/`, {
+    let backendRes = await pilotFetch(`${base}/cms/auth/me/`, {
       headers: { Authorization: `Bearer ${access}` },
       cache: "no-store",
     });
@@ -35,7 +36,7 @@ export async function GET(request) {
       const refreshed = await refreshCmsTokens(refresh);
       if (refreshed?.access) {
         rotated = refreshed;
-        backendRes = await fetch(`${base}/cms/auth/me/`, {
+        backendRes = await pilotFetch(`${base}/cms/auth/me/`, {
           headers: { Authorization: `Bearer ${refreshed.access}` },
           cache: "no-store",
         });

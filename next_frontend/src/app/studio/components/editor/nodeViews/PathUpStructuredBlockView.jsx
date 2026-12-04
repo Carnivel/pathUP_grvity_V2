@@ -393,7 +393,7 @@ export default function PathUpStructuredBlockView({ node, updateAttributes, dele
                 <Building2 className="w-5 h-5 text-[#5b7349] flex-shrink-0" />
                 <div className="min-w-0">
                   <div className="font-bold text-[var(--cms-text-primary)] truncate">
-                    {col ? col.name : payload.college_id ? `College #${payload.college_id}` : "No college linked"}
+                    {payload.catalog_label || (col ? col.name : payload.college_id ? `College #${payload.college_id}` : "No college linked")}
                   </div>
                   <div className="text-[11px] text-[var(--cms-text-muted)]">
                     {col
@@ -409,7 +409,9 @@ export default function PathUpStructuredBlockView({ node, updateAttributes, dele
                     onPickEntity("college", (chosen) =>
                       patchPayload({
                         college_id: chosen.id,
-                        snapshot_meta: {
+                        catalog_reference: chosen.catalog_reference || null,
+                        catalog_label: chosen.catalog_reference ? chosen.name : null,
+                        snapshot_meta: chosen.catalog_reference ? null : {
                           entity_type: "college",
                           entity_id: chosen.id,
                           verification_status: chosen.status || "verified",
@@ -419,7 +421,7 @@ export default function PathUpStructuredBlockView({ node, updateAttributes, dele
                   }
                   className="cms-btn-secondary px-3 py-1.5 cursor-pointer"
                 >
-                  {payload.college_id ? "Change College" : "Select College"}
+                  {payload.college_id || payload.catalog_reference ? "Change College" : "Select College"}
                 </button>
               )}
             </div>
@@ -444,7 +446,7 @@ export default function PathUpStructuredBlockView({ node, updateAttributes, dele
                 <GraduationCap className="w-5 h-5 text-[#5b7349] flex-shrink-0" />
                 <div className="min-w-0">
                   <div className="font-bold text-[var(--cms-text-primary)] truncate">
-                    {crs ? crs.name : payload.course_id ? `Course #${payload.course_id}` : "No course linked"}
+                    {payload.catalog_label || (crs ? crs.name : payload.course_id ? `Course #${payload.course_id}` : "No course linked")}
                   </div>
                   <div className="text-[11px] text-[var(--cms-text-muted)]">
                     {crs
@@ -460,13 +462,15 @@ export default function PathUpStructuredBlockView({ node, updateAttributes, dele
                     onPickEntity("course", (chosen) =>
                       patchPayload({
                         course_id: chosen.id,
-                        snapshot_meta: { entity_type: "course", entity_id: chosen.id },
+                        catalog_reference: chosen.catalog_reference || null,
+                        catalog_label: chosen.catalog_reference ? chosen.name : null,
+                        snapshot_meta: chosen.catalog_reference ? null : { entity_type: "course", entity_id: chosen.id },
                       })
                     )
                   }
                   className="cms-btn-secondary px-3 py-1.5 cursor-pointer"
                 >
-                  {payload.course_id ? "Change Course" : "Select Course"}
+                  {payload.course_id || payload.catalog_reference ? "Change Course" : "Select Course"}
                 </button>
               )}
             </div>

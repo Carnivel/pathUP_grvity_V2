@@ -1,3 +1,4 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { NextResponse } from "next/server";
 
 function getBackendBase() {
@@ -23,7 +24,7 @@ export async function proxy(request) {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 900);
-      const res = await fetch(
+      const res = await pilotFetch(
         `${getBackendBase()}/cms/public/resolve-route/?path=${encodeURIComponent(pathname)}`,
         { signal: controller.signal, cache: "no-store" }
       );

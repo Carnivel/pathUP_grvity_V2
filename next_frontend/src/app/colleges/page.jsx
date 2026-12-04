@@ -7,6 +7,7 @@ import { collegeCategories, coursePrograms, states, feeRanges } from '../../data
 import FinderHeroAndQuickStrips from '../components/colleges/FinderHeroAndQuickStrips';
 import LoadMoreColleges from '../components/colleges/LoadMoreColleges';
 import FilterSidebar from '../components/colleges/FilterSidebar';
+import { CORE_V2_PREVIEW, FEE_SCOPE_FIELDS } from '../../lib/catalogMode';
 import './CollegeFinder.css'; // Re-use the existing CSS 
 
 export const metadata = {
@@ -30,6 +31,12 @@ export default async function CollegesPage({ searchParams }) {
     if (course && course !== 'all') queryParams.set('course__degree', course);
     if (type && type !== 'All') queryParams.set('ownership_type', type);
     if (accreditation) queryParams.set('accreditation', accreditation);
+    if (CORE_V2_PREVIEW) {
+        for (const key of [...FEE_SCOPE_FIELDS, 'district', 'institution_type', 'university', 'discipline',
+            'public_course_id', 'study_mode', 'entrance_exam']) {
+            if (typeof params?.[key] === 'string' && params[key]) queryParams.set(key, params[key]);
+        }
+    }
 
     if (fee === 'under_2l') {
         queryParams.set('max_tuition_fee', '200000');
@@ -44,7 +51,7 @@ export default async function CollegesPage({ searchParams }) {
     queryParams.set('limit', '30');
     queryParams.set('offset', '0');
 
-    const activeSort = sort || 'rating';
+    const activeSort = sort || (CORE_V2_PREVIEW ? 'name' : 'rating');
     if (activeSort === 'rating') queryParams.set('ordering', '-rating');
     if (activeSort === 'name') queryParams.set('ordering', 'name');
     if (activeSort === 'oldest') queryParams.set('ordering', 'established_year');
@@ -88,6 +95,7 @@ export default async function CollegesPage({ searchParams }) {
                             fee={fee}
                             accreditation={accreditation}
                             sort={activeSort}
+                            feeScope={params || {}}
                         />
 
                         {/* RIGHT MAIN CONTENT: Results */}
@@ -105,11 +113,13 @@ export default async function CollegesPage({ searchParams }) {
                                         {type && <input type="hidden" name="type" value={type} />}
                                         {fee && <input type="hidden" name="fee" value={fee} />}
                                         {accreditation && <input type="hidden" name="accreditation" value={accreditation} />}
+                                        {CORE_V2_PREVIEW && FEE_SCOPE_FIELDS.map(key => params?.[key] &&
+                                            <input key={key} type="hidden" name={key} value={params[key]} />)}
                                         
                                         <label>Sort by:</label>
                                         <select name="sort" className="sort-select" defaultValue={activeSort}>
-                                            <option value="rating">Highest Rating</option>
-                                            <option value="feeLowHigh">Fees (Low → High)</option>
+                                            {!CORE_V2_PREVIEW && <option value="rating">Highest Rating</option>}
+                                            {!CORE_V2_PREVIEW && <option value="feeLowHigh">Fees (Low → High)</option>}
                                             <option value="name">Name A–Z</option>
                                             <option value="oldest">Oldest First</option>
                                         </select>
@@ -128,7 +138,7 @@ export default async function CollegesPage({ searchParams }) {
                             ) : collegesList.length === 0 ? (
                                 <div className="no-results">
                                     <Building2 size={48} className="no-res-icon" />
-                                    <h3>No Colleges Found</h3>
+                                    <h3>{apiData.coverage === 'fee_scope_required' ? 'Choose a verified fee scope' : 'No Colleges Found'}</h3>
                                     <p>Try adjusting your filters or search term to discover more institutions.</p>
                                     <Link href="/colleges" className="btn-secondary" style={{ textDecoration: 'none', display: 'inline-block', marginTop: '15px' }}>Clear All Filters</Link>
                                 </div>
@@ -137,6 +147,7 @@ export default async function CollegesPage({ searchParams }) {
                                     initialColleges={collegesList} 
                                     searchParamsString={queryParams.toString()} 
                                     totalCount={totalCount}
+                                    release={apiData.release}
                                 />
                             )}
                         </main>

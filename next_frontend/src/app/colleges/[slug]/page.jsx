@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getCollegeBySlug } from '../../../lib/api';
 import CollegeDetailClient from './CollegeDetailClient';
 import PageTransition from '../../../components/PageTransition';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
     return {
         title: `${college.name} - Admission, Fees & Courses`,
         description: description.substring(0, 160),
-        alternates: { canonical: `${baseUrl}/colleges/${slug}` },
+        alternates: { canonical: `${baseUrl}${college.canonical_path || `/colleges/${slug}`}` },
         openGraph: {
             title: college.name,
             description: description.substring(0, 160),
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }) {
 const CollegeDetails = async ({ params }) => {
     const { slug } = await params;
     const college = await getCollegeBySlug(slug);
+    if (college?._redirect) permanentRedirect(college._redirect);
 
     if (!college) {
         notFound();

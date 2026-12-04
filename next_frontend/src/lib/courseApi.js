@@ -1,5 +1,6 @@
 import { fetchAPI, getColleges, getStatesSummary } from './api';
 import { courses } from '../data/coursesData';
+import { CORE_V2_PREVIEW } from './catalogMode';
 
 function slugifyState(name = '') {
     return String(name)
@@ -25,20 +26,50 @@ function buildCourseFilterParams(course) {
     const params = new URLSearchParams();
     if (!course) return params;
     if (course.id) {
-        params.set('public_course_id', String(course.id));
+        params.set(CORE_V2_PREVIEW ? 'course_slug' : 'public_course_id', String(course.slug || course.id));
     } else if (course.stream) {
         params.set('stream', course.stream);
     }
     return params;
 }
 
-export async function getCourseSeoDetail(courseSlug) {
+export async function getCourseSeoDetail(courseSlug, release) {
     if (!courseSlug) return null;
-    const data = await fetchAPI(`/seo/courses/${encodeURIComponent(String(courseSlug))}/`, {
+    const query = CORE_V2_PREVIEW && release ? `?${new URLSearchParams({ release })}` : '';
+    const data = await fetchAPI(`/seo/courses/${encodeURIComponent(String(courseSlug))}/${query}`, {
         next: { revalidate: 3600 },
     });
+    if (CORE_V2_PREVIEW && data?._error && data.status !== 404) return data;
     if (!data || data._offline || data._error) return null;
     return data;
+}
+
+export async function getCoursePage(courseSlug, release) {
+    const editorial = findStaticCourse(courseSlug);
+    if (!CORE_V2_PREVIEW) return editorial;
+    const verified = await getCourseSeoDetail(courseSlug, release);
+    if (verified?._redirect || verified?._error) return verified;
+    if (!verified && !editorial) return null;
+    return {
+        ...editorial,
+        id: verified?.public_course_id ?? editorial?.id ?? verified.slug,
+        slug: verified?.slug ?? courseSlug,
+        canonicalPath: verified?.canonical_path ?? `/courses/${courseSlug}`,
+        release: verified?.release,
+        states: (verified?.state_breakdown ?? []).map(row => ({ ...row, slug: row.slug || slugifyState(row.name) })),
+        name: verified?.name ?? editorial.name,
+        degree: verified?.degree ?? editorial?.degree,
+        duration: verified?.duration_years == null ? 'Duration unavailable' : `${verified.duration_years} years`,
+        avgFees: 'Verified fees unavailable',
+        topColleges: verified?.total_colleges ?? 0,
+        about: verified?.overview_summary || editorial?.about || 'Verified course overview unavailable.',
+        eligibility: [],
+        roadmap: editorial?.roadmap ?? [],
+        careers: editorial?.careers ?? [],
+        careerLinks: verified?.career_links ?? [],
+        stream: verified?.stream || editorial?.stream,
+        color: editorial?.color || '#1f3d2b',
+    };
 }
 
 /**
@@ -46,6 +77,11 @@ export async function getCourseSeoDetail(courseSlug) {
  */
 export async function getStatesByCourse(courseSlug) {
     const seoDetail = await getCourseSeoDetail(courseSlug);
+    if (CORE_V2_PREVIEW) {
+        return (seoDetail?.state_breakdown || []).map(row => ({
+            slug: row.slug || slugifyState(row.name), name: row.name, count: row.count,
+        }));
+    }
     if (seoDetail && Array.isArray(seoDetail.state_breakdown) && seoDetail.state_breakdown.length > 0) {
         return seoDetail.state_breakdown.map((s) => ({
             slug: s.slug || slugifyState(s.name),
@@ -92,13 +128,17 @@ export async function getStatesByCourse(courseSlug) {
  * falling back only to clearly labeled related stream colleges when zero direct course matches exist.
  */
 export async function getCollegesByCourseAndState(courseSlug, stateSlug, queryParams = '') {
-    const course = findStaticCourse(courseSlug);
+    const incoming = new URLSearchParams(queryParams);
+    const course = CORE_V2_PREVIEW ? await getCoursePage(courseSlug, incoming.get('release')) : findStaticCourse(courseSlug);
+    if (CORE_V2_PREVIEW && !course?.release) {
+        return { results: [], count: 0, related_stream_results: [], _unavailable: Boolean(course?._error) };
+    }
     const stateName = unslugifyState(stateSlug);
     const params = buildCourseFilterParams(course);
     if (stateName) params.set('state', stateName);
     params.set('limit', '30');
 
-    const incoming = new URLSearchParams(queryParams);
+    if (CORE_V2_PREVIEW) params.set('release', course.release);
     const pageNum = parseInt(incoming.get('page') || '1', 10);
     if (Number.isFinite(pageNum) && pageNum > 1) {
         params.set('offset', String((pageNum - 1) * 30));
@@ -111,7 +151,7 @@ export async function getCollegesByCourseAndState(courseSlug, stateSlug, queryPa
 
     const exactResults = Array.isArray(res.results) ? res.results : [];
     let relatedStream = [];
-    if (exactResults.length === 0 && course?.stream) {
+    if (!CORE_V2_PREVIEW && exactResults.length === 0 && course?.stream) {
         const relParams = new URLSearchParams();
         relParams.set('stream', course.stream);
         if (stateName) relParams.set('state', stateName);
@@ -126,6 +166,7 @@ export async function getCollegesByCourseAndState(courseSlug, stateSlug, queryPa
         results: exactResults,
         count: res.count || 0,
         related_stream_results: relatedStream,
+        release: res.release,
     };
 }
 

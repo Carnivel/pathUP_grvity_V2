@@ -6,6 +6,8 @@ import {
     Save, ArrowLeft, Calendar, BookOpen
 } from 'lucide-react';
 import { getCampusOverview, markCampusAttendance } from '../../lib/api';
+import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
+import { studioApi } from '../../lib/studioApi';
 import PageTransition from '../../components/PageTransition';
 import { DEMO_BATCHES, DEMO_ROSTER, DEMO_SUBJECTS, PERIOD_LABELS } from '../../pathup_Acadamix';
 import './CampusPortal.css';
@@ -27,9 +29,9 @@ function enrichStats(list, threshold = 75) {
 }
 
 export default function CampusPortalPage() {
-    const [batches, setBatches] = useState(DEMO_BATCHES);
-    const [activeBatchId, setActiveBatchId] = useState(1);
-    const [rosterMap, setRosterMap] = useState(INITIAL_DEMO_ROSTER);
+    const [batches, setBatches] = useState(CORE_V2_PREVIEW ? [] : DEMO_BATCHES);
+    const [activeBatchId, setActiveBatchId] = useState(CORE_V2_PREVIEW ? null : 1);
+    const [rosterMap, setRosterMap] = useState(CORE_V2_PREVIEW ? {} : INITIAL_DEMO_ROSTER);
     const [isLiveBackend, setIsLiveBackend] = useState(false);
 
     const [sessionDate, setSessionDate] = useState(() => new Date().toISOString().slice(0, 10));
@@ -45,7 +47,8 @@ export default function CampusPortalPage() {
         let cancelled = false;
         const load = async () => {
             try {
-                const res = await getCampusOverview(`batch_id=${activeBatchId}`);
+                const query = activeBatchId ? `batch_id=${activeBatchId}` : '';
+                const res = await (CORE_V2_PREVIEW ? studioApi.campusOverview(query) : getCampusOverview(query));
                 if (!cancelled && res && !res._offline && !res._error && res.batches?.length > 0) {
                     setIsLiveBackend(true);
                     setBatches(res.batches);
@@ -54,8 +57,8 @@ export default function CampusPortalPage() {
                     setRosterMap((prev) => ({ ...prev, [bId]: res.summary?.roster || [] }));
                     setSessionsLog(res.recent_sessions || []);
                 }
-            } catch {
-                // Keep interactive sandbox mode cleanly
+            } catch (error) {
+                if (CORE_V2_PREVIEW && !cancelled) setSaveMessage(error.message);
             }
         };
         load();
@@ -95,7 +98,7 @@ export default function CampusPortalPage() {
 
         if (isLiveBackend) {
             try {
-                const res = await markCampusAttendance({
+                const res = await (CORE_V2_PREVIEW ? studioApi.markCampus : markCampusAttendance)({
                     batch_id: activeBatchId,
                     date: sessionDate,
                     subject_name: subjectName.trim(),
@@ -107,8 +110,11 @@ export default function CampusPortalPage() {
                 setSaveMessage('Attendance session saved to database.');
                 setTimeout(() => setSaveMessage(''), 3500);
                 return;
-            } catch {
-                // Fallback below
+            } catch (error) {
+                if (CORE_V2_PREVIEW) {
+                    setSaveMessage(error.message);
+                    return;
+                }
             }
         }
 
@@ -147,6 +153,10 @@ export default function CampusPortalPage() {
     };
 
     const handleExportCSV = () => {
+        if (CORE_V2_PREVIEW) {
+            if (isLiveBackend && activeBatchId) window.location.assign(`/api/campus/attendance/export/?batch_id=${activeBatchId}`);
+            return;
+        }
         const headers = ['Roll Number', 'Student Name', 'Present', 'Late', 'Absent', 'Total Sessions', 'Attendance %', 'Eligibility'];
         const rows = currentRoster.map((r) => [
             r.roll_number,

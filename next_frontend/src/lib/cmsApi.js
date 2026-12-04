@@ -1,4 +1,6 @@
+import { pilotFetch } from "@/lib/pilotFetch";
 import { getAllGuides, getGuideBySlug } from './data/guides';
+import { CORE_V2_PREVIEW } from './catalogMode';
 
 /**
  * Resolve Django backend root URL cleanly whether NEXT_PUBLIC_API_URL ends with /api or not.
@@ -73,7 +75,7 @@ function normalizeLegacyGuide(guide) {
 export async function fetchPublicGuides({ revalidate = 60 } = {}) {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/articles/?limit=50`, {
+        const res = await pilotFetch(`${base}/cms/public/articles/?limit=50`, {
             next: { revalidate },
         });
         if (!res.ok) {
@@ -93,7 +95,7 @@ export async function fetchPublicGuides({ revalidate = 60 } = {}) {
 export async function fetchPublicCategories({ revalidate = 300 } = {}) {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/categories/`, {
+        const res = await pilotFetch(`${base}/cms/public/categories/`, {
             next: { revalidate },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -107,7 +109,7 @@ export async function fetchPublicCategories({ revalidate = 300 } = {}) {
 export async function fetchPublicGuideBySlug(slug, { revalidate = 60 } = {}) {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/articles/${encodeURIComponent(slug)}/`, {
+        const res = await pilotFetch(`${base}/cms/public/articles/${encodeURIComponent(slug)}/`, CORE_V2_PREVIEW ? { cache: 'no-store' } : {
             next: { revalidate },
         });
         if (res.status === 404) {
@@ -137,7 +139,7 @@ export async function fetchPublicGuideBySlug(slug, { revalidate = 60 } = {}) {
 export async function fetchPreviewGuideByToken(token) {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/preview/${encodeURIComponent(token)}/`, {
+        const res = await pilotFetch(`${base}/cms/preview/${encodeURIComponent(token)}/`, {
             cache: 'no-store',
         });
         if (!res.ok) {
@@ -154,7 +156,7 @@ export async function fetchPreviewGuideByToken(token) {
 export async function fetchPublicGuideSitemap() {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/sitemap/`, { cache: 'no-store' });
+        const res = await pilotFetch(`${base}/cms/public/sitemap/`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         return data.results || [];
@@ -166,7 +168,7 @@ export async function fetchPublicGuideSitemap() {
 export async function fetchPublicSeoLandingPages() {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/seo-pages/`, {
+        const res = await pilotFetch(`${base}/cms/public/seo-pages/`, CORE_V2_PREVIEW ? { cache: 'no-store' } : {
             next: { revalidate: 3600, tags: ['seo-pages'] },
         });
         if (!res.ok) return [];
@@ -180,12 +182,12 @@ export async function fetchPublicSeoLandingPages() {
 export async function fetchPublicSeoLandingPageBySlug(slug) {
     const base = getBackendApiBase();
     try {
-        const res = await fetch(`${base}/cms/public/seo-pages/${encodeURIComponent(slug)}/`, {
+        const res = await pilotFetch(`${base}/cms/public/seo-pages/${encodeURIComponent(slug)}/`, CORE_V2_PREVIEW ? { cache: 'no-store' } : {
             next: { revalidate: 3600, tags: [`seo-page:${slug}`, 'seo-pages'] },
         });
-        if (!res.ok) return null;
+        if (!res.ok) return CORE_V2_PREVIEW && res.status !== 404 ? { _unavailable: true } : null;
         return await res.json();
     } catch {
-        return null;
+        return CORE_V2_PREVIEW ? { _unavailable: true } : null;
     }
 }
