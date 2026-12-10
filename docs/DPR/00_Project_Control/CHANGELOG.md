@@ -68,3 +68,8 @@ Completed educational source, licensing, PUI, infrastructure and operating asses
 ## 10 December 2026 | A6 strategic and financial feasibility
 
 A6 is READY WITH LIMITATIONS for founder review (DEC-0027 / DEC-0028). H3 awaits separate founder authorization. See [A6 founder summary](../08_Business_Feasibility/A6_Executive_Feasibility_Summary.md), [H3 handover](../09_Financial_Specification/H3_Workbook_Implementation_Handover.md) and [QA](../16_Quality_Assurance/A6_Research_and_Financial_Validation_Report.md). Preserved all 26 existing task IDs, 14 gate IDs, 13 major assignments and 23 deliverables. The earlier 27/15 audit included the CSV headers.
+
+
+## 10 December 2026 · DEC-0030
+
+H3 is founder-approved with documented limitations (DEC-0030). A8 is in progress. A8.1 manuscripts DEL-02 and DEL-03 are ready with limitations for founder review. A8.2 requires separate authorisation. H4, H5 and independent A7 remain pending. See [A8 authoring decisions and open issues](../10_Approved_Content/A8_Authoring_Decisions_and_Open_Issues.md).

@@ -1,0 +1,15 @@
+Report,Subject,Prohibited inference or open input,Financial scope,Workbook cells,Editorial test
+DEL-01,Master DPR,Founder actuals and release gates,All statements and peak gap,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-02,Industry and market,Eligible buying mandates,Reachable pool is hypothetical,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-03,Competitive intelligence,Preference against alternatives,No peer margin transfer,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-04,Business model,Collected renewal,Contract cohort and contribution,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-05,Marketing and GTM,Partner access and realized CAC,CAC and contact capacity,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-06,Technical architecture,Production load and recovery,Hosting and engineering,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-07,Intelligence and educational data,Blind accuracy and maintenance time,Catalogue cost per accepted output,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-08,Operations and HR,Actual offers and founder time,Role capacity and employer cost,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-09,Legal and regulatory,Effective settings and legal/CA opinion,Tax and working capital switches,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-10,Financial feasibility,Opening balances and actual tax,60-month statements and sensitivity,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-11,Funding and investment,Eligibility and founder limits,"Peak gap, debt and dilution alternatives",Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-12,Risk and mitigation,Residual risk evidence,Cash trough and downside,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-13,Implementation roadmap,Named owners and approvals,Staged budget releases,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.
+DEL-14,Executive summary,Founder approval,"Revenue, loss, peak funding",Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,Compare at batch checkpoint with DEL-01 and DEL-14.

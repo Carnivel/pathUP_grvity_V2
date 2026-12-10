@@ -1,0 +1,19 @@
+Exhibit ID,Chapter,Section,Manuscript line,Columns
+T-02-01,1,Exhibit 2.1 · National Education Statistics,56,Metric_Name | Value | Unit | Reference_Period | Source_ID
+T-02-02,2,Research findings,99,Segment and timing | Task and information needed | Existing route and possible friction | PathUp test
+T-02-03,2,Exhibit 2.2 · Student Audience Sizing,113,Geography | Metric_Name | Value | Reference_Period | Statistical_Definition
+T-02-04,2,Additional board evidence by cycle,145,State_or_Region | Board_Name | Cycle_Year | Cohort_Definition | Appeared | Passed | Primary_Source_Ref
+T-02-05,3,Exhibit 2.3 · State General Degree Sources Comparison 2024 26,182,Reference_Year | Institutional_Scope | Student_Metric_Definition | Verification_Status
+T-02-06,4,Exhibit 2.4 · Regional Market Indicators,222,Metric_Name | Value | Unit | Reference_Period | Source_ID
+T-02-07,5,Exhibit 2.5 · State General Degree Sources Comparison 2024 26,287,Reference_Year | College_Count | Institutional_Scope | Verification_Status
+T-02-08,6,Research findings,306,Measure | Kerala | Karnataka | Tamil Nadu
+T-02-09,6,Reading an admission cycle,323,Stage | Unit and admissible use
+T-02-10,6,Exhibit 2.6 · Regional Launch Strategy and Decision Matrix,335,"State | Route and data | Rights, language and costs to test | Recommendation and reversal"
+T-02-11,7,Research findings,353,Information needed | Evidence available to a family | What can go wrong in a comparison
+T-02-12,7,Exhibit 2.7 · Problem Hypothesis Validation Register,368,Hypothesis_ID | Exact_Hypothesis | Status | Remaining_Test
+T-02-13,8,Research findings,401,Record inspected | Primary check and disposition
+T-02-14,8,Exhibit 2.8 · Institutional Buyer Universe,416,Geography | Metric_Name | Value | Reference_Period | Source_ID
+T-02-15,9,Exhibit 2.9 · Commercial Market Sizing Assumptions,463,Assumption_ID | Driver | Status | Evidence_Needed
+T-02-16,9,Five-year financial boundary,476,Scenario | Earned revenue | Operating profit/(loss) | Economic profit/(loss) | Peak funding gap
+T-02-17,10,Exhibit 2.10 · Regional Launch Strategy and Decision Matrix,517,State | Partner and buyer access | Recommendation and reversal
+T-02-18,10,Research design by decision gate,527,"Test and hypothesis | Participants, recruitment and readiness | Proposed window and direct costs | Observable result and decision"

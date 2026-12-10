@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="defaultLanguage" content="en">
+    <meta name="availableLanguages"
+          content="de, en, es, eo, fr, pt_BR, el, ru, uk, he, zh_Hans, zh_Hant, ja, ko">
+    <title>camelot-py · PyPI</title>
+    <meta name="description"
+          content="PDF Table Extraction for Humans.">
+    <link rel="stylesheet"
+          href="/static/css/warehouse-ltr.35c548ea.css">
+    <link rel="stylesheet"
+          href="/static/css/fontawesome.94176253.css">
+    <link rel="stylesheet"
+          href="/static/css/fonts.f84c7795.css">
+    <noscript>
+      <link rel="stylesheet"
+            href="/static/css/noscript.0673c9ea.css">
+    </noscript>
+    <link rel="icon"
+          href="/static/images/favicon.35549fe8.ico"
+          type="image/x-icon">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 latest updates"
+          href="/rss/updates.xml">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 newest packages"
+          href="/rss/packages.xml">
+<link rel="alternate"
+        type="application/rss+xml"
+        title="RSS: latest releases for camelot-py"
+        href="/rss/project/camelot-py/releases.xml">      <link rel="canonical" href="https://pypi.org/project/camelot-py/">
+    <meta property="og:url"
+          content="https://pypi.org/project/camelot-py/">
+    <meta property="og:site_name" content="PyPI">
+    <meta property="og:type" content="website">
+<meta property="og:image" content="https://pypi.org/static/images/og-card.00947198.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:card" content="summary_large_image">    <meta property="og:title"
+          content="camelot-py">
+    <meta property="og:description" content="PDF Table Extraction for Humans.">
+<meta name="source-commit" content="4d99e054e39045420a6d35fb9b1da19bc706fa9b">    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="PyPI"
+          href="/opensearch.xml">
+    <script defer src="/static/js/warehouse.c61ca478.js">
+    </script>
+  <script src="/static/js/utils/mathjax-config.cbd43ab9.js"></script>
+  <script async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+          integrity="sha256-1CldwzdEg2k1wTmf7s5RWVd7NMXI/7nxxjJM2C4DqII="
+          crossorigin="anonymous"></script>
+      <script src="/static/js/utils/plausible-init.912dafff.js"></script>
+      <script async
+              src="https://analytics.python.org/js/pa-Z-QYGvOKHwfKWak0xljXn.js"></script>
+    <script async
+            src="https://media.ethicalads.io/media/client/v1.4.0/ethicalads.min.js"
+            integrity="sha256-U3hKDidudIaxBDEzwGJApJgPEf2mWk6cfMWghrAa6i0= sha384-UcmsCqcNRSLW/dV3Lo1oCi2/VaurXbib6p4HyUEOeIa/4OpsrnucrugAefzVZJfI sha512-q4t1L4xEjGV2R4hzqCa41P8jrgFUS8xTb8rdNv4FGvw7FpydVj/kkxBJHOiaoxHa8olCcx1Slk9K+3sNbsM4ug=="
+            crossorigin="anonymous"></script>
+  </head>
+  <body data-controller="viewport-toggle">
+      <!-- Accessibility: this link should always be the first piece of content inside the body-->
+      <a href="#content" class="skip-to-content">Skip to main content</a>
+      <button type="button"
+              class="button button--primary button--switch-to-mobile hidden"
+              data-viewport-toggle-target="switchToMobile"
+              data-action="viewport-toggle#switchToMobile">Switch to mobile version</button>
+      <div id="sticky-notifications" class="stick-to-top js-stick-to-top">
+        <!-- Add browser warning. Will show for ie9 and below -->
+        <!--[if IE]>
+      <div class="notification-bar notification-bar--warning" role="status">
+        <div class="notification-bar__container">
+          <span class="notification-bar__icon">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            <span class="sr-only">Warning</span>
+          </span>
+          <span class="notification-bar__message">You are using an unsupported browser, upgrade to a newer version.</span>
+        </div>
+      </div>
+      <![endif]-->
+        <noscript>
+          <div class="notification-bar notification-bar--warning" role="status">
+            <div class="notification-bar__container">
+              <span class="notification-bar__icon">
+                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                <span class="sr-only">Warning</span>
+              </span>
+              <span class="notification-bar__message">Some features may not work without JavaScript. Please try enabling it if you encounter problems.</span>
+            </div>
+          </div>
+        </noscript>
+<div data-html-include="/_includes/unauthed/notification-banners/"></div>    </div>
+<div data-html-include="/_includes/unauthed/flash-messages/"></div><div data-html-include="/_includes/authed/session-notifications/"></div><header class="site-header ">
+  <div class="site-container">
+    <div class="split-layout">
+        <div class="split-layout">
+          <div>
+            <a class="site-header__logo" href="/">
+              <img alt="PyPI"
+                   src="/static/images/logo-small.0e0855d0.svg">
+            </a>
+          </div>
+          <form class="search-form search-form--primary"
+                action="/search/"
+                role="search">
+            <label for="search" class="sr-only">Search PyPI</label>
+            <input id="search"
+                   class="search-form__search"
+                   type="text"
+                   name="q"
+                   placeholder="Type '/' to search projects"
+                   value=""
+                   autocomplete="off"
+                   autocapitalize="off"
+                   spellcheck="false"
+                   data-controller="search-focus"
+                   data-action="keydown@window->search-focus#focusSearchField"
+                   data-search-focus-target="searchField">
+            <button type="submit" class="search-form__button">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <span class="sr-only">Search</span>
+            </button>
+          </form>
+        </div>
+<div data-html-include="/_includes/authed/current-user-indicator/">        <div class="site-menu">
+    <nav class="site-menu site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <ul>
+        <li class="site-menu__item">
+          <a href="https://blog.pypi.org" class="site-menu__link">Blog</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="https://docs.pypi.org/" class="site-menu__link">Docs</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fcamelot-py%2F" class="site-menu__link">Log in</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/register/"
+             class="site-menu__link">Register</a>
+        </li>
+      </ul>
+    </nav>
+    <nav class="dropdown dropdown--on-menu site-menu--dropdown site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <button type="button"
+              class="site-menu__link dropdown__trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="View menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown__content"
+          aria-hidden="true"
+          aria-label="Main menu">
+        <li>
+          <a class="dropdown__link" href="https://blog.pypi.org">Blog</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="https://docs.pypi.org/">Docs</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fcamelot-py%2F">Log in</a>
+        </li>
+        <li>
+          <a class="dropdown__link"
+             href="/account/register/">Register</a>
+        </li>
+      </ul>
+    </nav>
+<nav class="dropdown dropdown--on-menu dropdown--with-icons site-menu--dropdown"
+     aria-label="Localization">
+  <button type="button"
+          class="site-menu__link site-menu__link--with-icon dropdown__trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Change language">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+  </button>
+  <form action="/locale/">
+    <ul class="dropdown__content dropdown__content--languages"
+        aria-hidden="true"
+        aria-label="Languages">
+        <li>
+          <button name="locale_id"
+                  value="de"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Deutsch
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="en"
+                  type="submit"
+                  class="dropdown__link"
+aria-current="true">
+<i class="fa fa-check" aria-hidden="true"></i>            English
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="es"
+                  type="submit"
+                  class="dropdown__link"
+>
+            español
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="eo"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Esperanto
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="fr"
+                  type="submit"
+                  class="dropdown__link"
+>
+            français
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="pt_BR"
+                  type="submit"
+                  class="dropdown__link"
+>
+            português (Brasil)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="el"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Ελληνικά
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ru"
+                  type="submit"
+                  class="dropdown__link"
+>
+            русский
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="uk"
+                  type="submit"
+                  class="dropdown__link"
+>
+            українська
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="he"
+                  type="submit"
+                  class="dropdown__link"
+>
+            עברית
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hans"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (简体)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hant"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (繁體)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ja"
+                  type="submit"
+                  class="dropdown__link"
+>
+            日本語
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ko"
+                  type="submit"
+                  class="dropdown__link"
+>
+            한국어
+          </button>
+        </li>
+    </ul>
+  </form>
+</nav>  </div>
+</div>  </div>
+</div>
+</header>
+  <div class="mobile-search">
+    <form class="search-form search-form--fullwidth"
+          action="/search/"
+          role="search">
+      <label for="mobile-search" class="sr-only">Search PyPI</label>
+      <input id="mobile-search"
+             class="search-form__search"
+             type="text"
+             name="q"
+             placeholder="Search projects"
+             value=""
+             autocomplete="off"
+             autocapitalize="off"
+             spellcheck="false">
+      
+      <button type="submit" class="search-form__button">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <span class="sr-only">Search</span>
+      </button>
+    </form>
+  </div>
+<main id="content">
+<div class="banner  banner--project">
+  <div class="project-header">
+    <h1 class="project-header__name">camelot-py 2.2.0</h1>
+      <p class="project-header__summary">PDF Table Extraction for Humans.</p>
+      <div data-controller="clipboard"
+           data-clipboard-plausible-event-value="Copy Project Install Command">
+        <p class="project-header__pip-instructions">
+          <span id="pip-command" data-clipboard-target="source">pip install camelot-py</span>
+          <button type="button"
+                  class="copy-tooltip copy-tooltip-n"
+                  data-action="clipboard#copy"
+                  data-clipboard-target="tooltip"
+                  data-clipboard-tooltip-value="Copy to clipboard">
+            <i class="fa fa-copy" aria-hidden="true"></i>
+            <span class="sr-only">Copy PIP instructions</span>
+          </button>
+        </p>
+      </div>
+  </div>
+</div><div data-html-include="/_includes/authed/administer-project-include/camelot-py"></div>  <div data-controller="project-tabs" class="project-tabs">
+<div class="horizontal-section horizontal-section--grey horizontal-section--no-padding">
+  <div class="site-container">
+    <nav class="project-tabs__tabs"
+         aria-label="Navigation for camelot-py">
+      <ul class="project-tabs__list" role="tablist">
+        <li role="presentation">
+          <a id="description-tab"
+             href="#description"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--is-active"
+             aria-selected="true"
+             aria-controls="description"
+             tabindex="0"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Project description. Focus will be moved to the description.">
+            <span>
+              <i class="fa-regular fa-rectangle-list" aria-hidden="true"></i>
+Description            </span>
+          </a>
+        </li>
+        <li role="presentation">
+          <a id="metadata-tab"
+             href="#metadata"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--mobile-only"
+             aria-selected="false"
+             aria-controls="metadata"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Metadata. Focus will be moved to the metadata panel.">
+            <span>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+Metadata            </span>
+          </a>
+        </li>
+          <li role="presentation">
+            <a id="files-tab"
+               href="#files"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="files"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release files. Focus will be moved to the release files panel.">
+              <span>
+                <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+Release files              </span>
+            </a>
+          </li>
+          <li role="presentation">
+            <a id="security-tab"
+               href="#security"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="security"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release security. Focus will be moved to the security panel.">
+              <span>
+                <i class="fa fa-shield-halved" aria-hidden="true"></i>
+Security              </span>
+            </a>
+          </li>
+        <li role="presentation">
+          <a id="history-tab"
+             href="#history"
+             role="tab"
+             class="project-tabs__tab"
+             aria-selected="false"
+             aria-controls="history"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Release history. Focus will be moved to the release history panel.">
+            <span>
+              <i class="fa fa-history" aria-hidden="true"></i>
+Release history            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>    <div class="site-container">
+      <div class="project-tabs__panel">
+<div id="description"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="description-tab"
+     tabindex="-1">
+  <div class="project-description">
+    <div class="project-description__main">
+        <div class="project-description__content"><p align="center">
+  <img src="https://pypi-camo.freetls.fastly.net/366a1bedfa19d0cd9e2ad0a92933bc5e4b50ec2e/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f63616d656c6f742d6465762f63616d656c6f742f6d61737465722f646f63732f5f7374617469632f63616d656c6f742e706e67" width="200">
+</p>
+<h1 id="user-content-camelot-pdf-table-extraction-for-humans">Camelot: PDF Table Extraction for Humans<a href="#user-content-camelot-pdf-table-extraction-for-humans" rel="nofollow"></a></h1>
+<p><a href="https://github.com/camelot-dev/camelot/actions/workflows/tests.yml" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/344d74545a99895cdf341afbb498e5d32d3474f2/68747470733a2f2f6769746875622e636f6d2f63616d656c6f742d6465762f63616d656c6f742f616374696f6e732f776f726b666c6f77732f74657374732e796d6c2f62616467652e737667" alt="tests"></a> <a href="https://camelot-py.readthedocs.io/en/latest/" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/d5db22902e0d9bbc9cd087c59023beedd646928a/68747470733a2f2f72656164746865646f63732e6f72672f70726f6a656374732f63616d656c6f742d70792f62616467652f3f76657273696f6e3d6c6174657374" alt="Documentation Status"></a>
+<a href="https://codecov.io/github/camelot-dev/camelot?branch=master" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/2376e00b58c634734ab73dbdf2d18aec61279b86/68747470733a2f2f636f6465636f762e696f2f6769746875622f63616d656c6f742d6465762f63616d656c6f742f62616467652e7376673f6272616e63683d6d617374657226736572766963653d676974687562" alt="codecov.io"></a>
+<a href="https://pypi.org/project/camelot-py/" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/81c51362522ae5b30a0a3cebffa43519993b4b81/68747470733a2f2f696d672e736869656c64732e696f2f707970692f762f63616d656c6f742d70792e737667" alt="image"></a> <a href="https://pypi.org/project/camelot-py/" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/cf6cfbdda922c71ce2ec02158e38fcd92abd0757/68747470733a2f2f696d672e736869656c64732e696f2f707970692f6c2f63616d656c6f742d70792e737667" alt="image"></a> <a href="https://pypi.org/project/camelot-py/" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/32321f26884a0cf3e26050c9904fbd6c2636a9e3/68747470733a2f2f696d672e736869656c64732e696f2f707970692f707976657273696f6e732f63616d656c6f742d70792e737667" alt="image"></a>
+<a href="https://github.com/astral-sh/ruff" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/7514d28188ac22939b8c251d96f44c9e33c327cc/68747470733a2f2f696d672e736869656c64732e696f2f656e64706f696e743f75726c3d68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f61737472616c2d73682f727566662f6d61696e2f6173736574732f62616467652f76322e6a736f6e" alt="Ruff"></a> <a href="https://github.com/pre-commit/pre-commit" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/d8a24dc59e16e0091a38e85c569a04a567e4e20f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f7072652d2d636f6d6d69742d656e61626c65642d627269676874677265656e3f6c6f676f3d7072652d636f6d6d6974" alt="pre-commit"></a></p>
+<p><strong>Camelot</strong> is a Python library that can help you extract tables from PDFs.</p>
+<h2 id="user-content-features">Features<a href="#user-content-features" rel="nofollow"></a></h2>
+<ul>
+<li>📊 <strong>Five parsers</strong> — <code>lattice</code> (ruled tables), <code>stream</code> (whitespace), the text-alignment <code>network</code> / <code>hybrid</code>, and the optional neural <code>ml</code> (Table Transformer) for hard borderless tables — plus <code>flavor="auto"</code> to pick one for you.</li>
+<li>🤖 <strong>Borderless &amp; scanned</strong> — the optional <code>ml</code> backend (<code>pip install "camelot-py[ml]"</code>) recovers structure that the heuristic parsers can't on borderless tables; add <code>[ocr]</code> to read <strong>scanned / image-only PDFs</strong> with no text layer.</li>
+<li>🧠 <strong>Vector + raster line detection</strong> — <code>engine="combined"</code> unions the PDF's native vector ruled lines with OpenCV detection, so faintly-ruled tables are still found.</li>
+<li>🐼 <strong>pandas output</strong> — every table is a <code>DataFrame</code>, ready for analysis.</li>
+<li>📤 <strong>Many export formats</strong> — CSV, JSON, Excel, HTML, Markdown, and SQLite.</li>
+<li>📐 <strong>Quality metrics</strong> — accuracy, whitespace, and a confidence score per table; drop noise with <code>TableList.filter(...)</code>.</li>
+<li>🧩 <strong>Multi-page tables</strong> — stitch continuations across pages with <code>stack_contiguous()</code>.</li>
+<li>🎛️ <strong>Highly configurable</strong> — table areas/regions, column separators, text processing, and more.</li>
+<li>🔌 <strong>Flexible input</strong> — a file path, URL, raw <code>bytes</code>, or any binary file-like object.</li>
+<li>🖥️ <strong>CLI included</strong> — <code>camelot lattice file.pdf</code>, etc.</li>
+<li>📦 <strong>Light install</strong> — the default pdfium backend is bundled, with no system dependencies.</li>
+</ul>
+<hr>
+<p><strong>Extract tables from PDFs in just a few lines of code:</strong></p>
+<p>Try it yourself in our interactive quickstart notebook. <a href="https://colab.research.google.com/github/camelot-dev/camelot/blob/master/examples/camelot-quickstart-notebook.ipynb" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/74d996556a82b2f1dd5252d2fd8bead60f9e9d21/68747470733a2f2f636f6c61622e72657365617263682e676f6f676c652e636f6d2f6173736574732f636f6c61622d62616467652e737667" alt="image"></a></p>
+<p>Or check out a simple example using <a href="https://github.com/camelot-dev/camelot/blob/master/docs/_static/pdf/foo.pdf" rel="nofollow">this pdf</a>.</p>
+<pre>&gt;&gt;&gt; import camelot
+&gt;&gt;&gt; tables = camelot.read_pdf('foo.pdf')
+&gt;&gt;&gt; tables
+&lt;TableList n=1&gt;
+&gt;&gt;&gt; tables.export('foo.csv', f='csv', compress=True) # json, excel, html, markdown, sqlite
+&gt;&gt;&gt; tables[0]
+&lt;Table shape=(7, 7)&gt;
+&gt;&gt;&gt; tables[0].parsing_report
+{
+    'accuracy': 99.02,
+    'whitespace': 12.24,
+    'order': 1,
+    'page': 1
+}
+&gt;&gt;&gt; tables[0].to_csv('foo.csv') # to_json, to_excel, to_html, to_markdown, to_sqlite
+&gt;&gt;&gt; tables[0].df # get a pandas DataFrame!
+</pre>
+<table>
+<thead>
+<tr>
+<th>Cycle Name</th>
+<th>KI (1/km)</th>
+<th>Distance (mi)</th>
+<th>Percent Fuel Savings</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Improved Speed</td>
+<td>Decreased Accel</td>
+<td>Eliminate Stops</td>
+<td>Decreased Idle</td>
+</tr>
+<tr>
+<td>2012_2</td>
+<td>3.30</td>
+<td>1.3</td>
+<td>5.9%</td>
+<td>9.5%</td>
+<td>29.2%</td>
+<td>17.4%</td>
+</tr>
+<tr>
+<td>2145_1</td>
+<td>0.68</td>
+<td>11.2</td>
+<td>2.4%</td>
+<td>0.1%</td>
+<td>9.5%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>4234_1</td>
+<td>0.59</td>
+<td>58.7</td>
+<td>8.5%</td>
+<td>1.3%</td>
+<td>8.5%</td>
+<td>3.3%</td>
+</tr>
+<tr>
+<td>2032_2</td>
+<td>0.17</td>
+<td>57.8</td>
+<td>21.7%</td>
+<td>0.3%</td>
+<td>2.7%</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>4171_1</td>
+<td>0.07</td>
+<td>173.9</td>
+<td>58.1%</td>
+<td>1.6%</td>
+<td>2.1%</td>
+<td>0.5%</td>
+</tr>
+</tbody>
+</table>
+<p>Camelot also comes packaged with a <a href="https://camelot-py.readthedocs.io/en/latest/user/cli.html" rel="nofollow">command-line interface</a>!</p>
+<p>Refer to the <a href="https://github.com/camelot-dev/camelot/blob/master/docs/user/quickstart.rst#quickstart" rel="nofollow">QuickStart Guide</a> to quickly get started with Camelot, extract tables from PDFs and explore some basic options.</p>
+<p><strong>Tip:</strong> Visit the <code>parser-comparison-notebook</code> to get an overview of all the packed parsers and their features. <a href="https://colab.research.google.com/github/camelot-dev/camelot/blob/master/examples/parser-comparison-notebook.ipynb" rel="nofollow"><img src="https://pypi-camo.freetls.fastly.net/74d996556a82b2f1dd5252d2fd8bead60f9e9d21/68747470733a2f2f636f6c61622e72657365617263682e676f6f676c652e636f6d2f6173736574732f636f6c61622d62616467652e737667" alt="image"></a></p>
+<p><strong>Note:</strong> The built-in parsers need a text-based PDF (as Tabula <a href="https://github.com/tabulapdf/tabula#why-tabula" rel="nofollow">explains</a>, "If you can click and drag to select text in your table in a PDF viewer, then your PDF is text-based"). For <strong>scanned / image-only</strong> PDFs, install the neural backend with OCR — <code>pip install "camelot-py[ml,ocr]"</code> — and use <code>camelot.read_pdf(..., flavor="ml")</code>: the model reads the structure from the page image and OCR supplies the text.</p>
+<p>You can check out some frequently asked questions <a href="https://camelot-py.readthedocs.io/en/latest/user/faq.html" rel="nofollow">here</a>.</p>
+<h2 id="user-content-which-parser-should-i-use">Which parser should I use?<a href="#user-content-which-parser-should-i-use" rel="nofollow"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Your PDF</th>
+<th>Use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ruled tables</strong> (lines between cells)</td>
+<td><code>flavor="lattice"</code> (default)</td>
+<td>Deterministic; detects the grid from the ruled lines. <code>engine="combined"</code> also catches faint vector rules.</td>
+</tr>
+<tr>
+<td><strong>Borderless tables</strong> (whitespace-separated)</td>
+<td><code>flavor="network"</code> or <code>"stream"</code></td>
+<td>Text-alignment / whitespace heuristics — fast, no extra dependencies.</td>
+</tr>
+<tr>
+<td><strong>Borderless tables, best quality</strong></td>
+<td><code>flavor="ml"</code> (<code>pip install "camelot-py[ml]"</code>)</td>
+<td>A Table Transformer model recovers structure heuristics can't — on FinTabNet it roughly doubles borderless TEDS vs <code>network</code>/<code>hybrid</code>. Heavier (PyTorch); opt-in.</td>
+</tr>
+<tr>
+<td><strong>Scanned / image-only PDFs</strong> (no text layer)</td>
+<td><code>flavor="ml"</code> + <code>pip install "camelot-py[ml,ocr]"</code></td>
+<td>Structure from the model, text from OCR.</td>
+</tr>
+<tr>
+<td><strong>Mixed / not sure</strong></td>
+<td><code>flavor="auto"</code></td>
+<td>Picks <code>lattice</code> or <code>network</code> per page.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>ml</code> backend keeps Camelot honest: the model only supplies the table
+<strong>structure</strong>, while cell <strong>text</strong> comes from the PDF's own text layer (or OCR
+for scans) — so it never invents or alters a value.</p>
+<h2 id="user-content-why-camelot">Why Camelot?<a href="#user-content-why-camelot" rel="nofollow"></a></h2>
+<ul>
+<li><strong>Configurability</strong>: Camelot gives you control over the table extraction process with <a href="https://camelot-py.readthedocs.io/en/latest/user/advanced.html" rel="nofollow">tweakable settings</a>.</li>
+<li><strong>Metrics</strong>: You can discard bad tables based on metrics like accuracy and whitespace, without having to manually look at each table.</li>
+<li><strong>Output</strong>: Each table is extracted into a <strong>pandas DataFrame</strong>, which seamlessly integrates into <a href="https://gist.github.com/vinayak-mehta/e5949f7c2410a0e12f25d3682dc9e873" rel="nofollow">ETL and data analysis workflows</a>. You can also export tables to multiple formats, which include CSV, JSON, Excel, HTML, Markdown, and Sqlite.</li>
+</ul>
+<p>See <a href="https://camelot-py.readthedocs.io/en/latest/user/comparison.html" rel="nofollow">comparison with similar libraries and tools</a>.</p>
+<h2 id="user-content-installation">Installation<a href="#user-content-installation" rel="nofollow"></a></h2>
+<p>Camelot's default image-conversion backend is <a href="https://pypi.org/project/pypdfium2/" rel="nofollow">pdfium</a>, which ships as a wheel — so a plain install needs <strong>no system dependencies</strong>. The optional <a href="https://www.ghostscript.com/" rel="nofollow">ghostscript</a> and poppler backends require <a href="https://camelot-py.readthedocs.io/en/latest/user/install-deps.html" rel="nofollow">additional dependencies</a>.</p>
+<h3 id="user-content-using-uv">Using uv<a href="#user-content-using-uv" rel="nofollow"></a></h3>
+<p><a href="https://docs.astral.sh/uv/" rel="nofollow">uv</a> is a fast Python package and project manager. To add Camelot to a project:</p>
+<pre lang="bash">uv<span class="w"> </span>add<span class="w"> </span>camelot-py
+</pre>
+<p>Or to install it into the current environment:</p>
+<pre lang="bash">uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>camelot-py
+</pre>
+<h3 id="user-content-using-pip">Using pip<a href="#user-content-using-pip" rel="nofollow"></a></h3>
+<pre lang="bash">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"camelot-py"</span>
+</pre>
+<h3 id="user-content-using-conda">Using conda<a href="#user-content-using-conda" rel="nofollow"></a></h3>
+<p><a href="https://conda.io/docs/" rel="nofollow">conda</a> is the package manager for the <a href="http://docs.continuum.io/anaconda/" rel="nofollow">Anaconda</a> distribution:</p>
+<pre lang="bash">conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>camelot-py
+</pre>
+<h3 id="user-content-from-the-source-code">From the source code<a href="#user-content-from-the-source-code" rel="nofollow"></a></h3>
+<pre lang="bash">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/camelot-dev/camelot.git
+<span class="nb">cd</span><span class="w"> </span>camelot
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"."</span><span class="w">  </span><span class="c1"># or: pip install "."</span>
+</pre>
+<h3 id="user-content-optional-extras">Optional extras<a href="#user-content-optional-extras" rel="nofollow"></a></h3>
+<pre lang="bash">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"camelot-py[ml]"</span><span class="w">      </span><span class="c1"># neural flavor='ml' (Table Transformer; pulls PyTorch)</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"camelot-py[ocr]"</span><span class="w">     </span><span class="c1"># OCR text source for scanned PDFs (use with [ml])</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"camelot-py[ml,ocr]"</span><span class="w">  </span><span class="c1"># both — borderless + scanned</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"camelot-py[plot]"</span><span class="w">    </span><span class="c1"># matplotlib debug plots</span>
+</pre>
+<p>The core install stays light: <code>[ml]</code>/<code>[ocr]</code> are imported lazily, so a plain
+<code>import camelot</code> never loads PyTorch or OCR.</p>
+<blockquote>
+<p><strong>Note</strong> — <code>[ocr]</code> pulls <code>rapidocr-onnxruntime</code>, which hard-requires the full
+<code>opencv-python</code> even though Camelot itself uses <code>opencv-python-headless</code>. See
+<a href="https://camelot-py.readthedocs.io/en/latest/user/install.html#the-ocr-extra-and-opencv-python" rel="nofollow">the install docs</a>
+for how to keep the headless build only.</p>
+</blockquote>
+<h2 id="user-content-documentation">Documentation<a href="#user-content-documentation" rel="nofollow"></a></h2>
+<p>The documentation is available at <a href="http://camelot-py.readthedocs.io/" rel="nofollow">http://camelot-py.readthedocs.io/</a>.</p>
+<h2 id="user-content-contributing">Contributing<a href="#user-content-contributing" rel="nofollow"></a></h2>
+<p>The <a href="https://camelot-py.readthedocs.io/en/latest/dev/contributing.html" rel="nofollow">Contributor's Guide</a> has detailed information about contributing issues, documentation, code, and tests.</p>
+<h2 id="user-content-versioning">Versioning<a href="#user-content-versioning" rel="nofollow"></a></h2>
+<p>Camelot uses <a href="https://semver.org/" rel="nofollow">Semantic Versioning</a>. For the available versions, see the tags on this repository. For the changelog, you can check out the <a href="https://github.com/camelot-dev/camelot/releases" rel="nofollow">releases</a> page.</p>
+<h2 id="user-content-license">License<a href="#user-content-license" rel="nofollow"></a></h2>
+<p>This project is licensed under the MIT License, see the <a href="https://github.com/camelot-dev/camelot/blob/master/LICENSE" rel="nofollow">LICENSE</a> file for details.</p>
+<p>The documentation theme is licensed under a separate BSD-like License, see the <a href="https://github.com/camelot-dev/camelot/blob/master/docs/_themes/LICENSE" rel="nofollow">LICENSE</a> file for details.</p>
+</div>
+    </div>
+    <div class="project-description__sidebar">
+<div data-html-include="/_includes/authed/edit-project-button/camelot-py"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__content sidebar-section__content--verified">
+      <details class="sidebar-section__data-source">
+        <summary class="sidebar-section__data-source-label"
+                 title="2026-11-21 19:25:44 (+00:00)">
+Data verified by PyPI on Nov 21, 2026        </summary>
+        <div class="sidebar-section__data-source-description">
+Data provided by the project maintainers, verified at the time the release was uploaded to PyPI.        </div>
+      </details>
+      <div class="sidebar-section__data-block">
+        <ul class="sidebar-links">
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot/releases" rel="nofollow">  <i class="fas fa-scroll" aria-hidden="true"></i>Changelog</a>
+              </li>
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+              </li>
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot" rel="nofollow">  <i class="fab fa-github" aria-hidden="true"></i>Repository</a>
+              </li>
+        </ul>
+      </div>
+    </div>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://camelot-py.readthedocs.io/" rel="nofollow">  <i class="fas fa-book" aria-hidden="true"></i>Documentation</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+3 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/bosd/"
+     aria-label="bosd">
+    <img src="https://pypi-camo.freetls.fastly.net/01c0dad4bded9b224f4b5d6f62c2e3ab71195047/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/86c642d1cc0d5d25c81e48cdf29d40263b510e51/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/87dadb1961a7a4f0387d0002fd16981513c7b3b3/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for bosd from gravatar.com"
+         title="Avatar for bosd from gravatar.com">
+    <span>bosd</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/Martin.Thoma/"
+     aria-label="Martin.Thoma">
+    <img src="https://pypi-camo.freetls.fastly.net/58a04effa1309cbc0437a48a6935031b117ff1c4/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/af2cae9b07587b226b5eec66f9129548bf08044c/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1cf04579a0504298f9ea10828813d1328affce53/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for Martin.Thoma from gravatar.com"
+         title="Avatar for Martin.Thoma from gravatar.com">
+    <span>Martin.Thoma</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/vinayakmehta/"
+     aria-label="vinayakmehta">
+    <img src="https://pypi-camo.freetls.fastly.net/8cf85b09496beb36ce9fca81859d13cffbb22f4b/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/d8b693c1aef1f22ae2fee9b9e1a855e0e63f6319/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1fbefe18b0184e807826e3aefd5d961076751e3d/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for vinayakmehta from gravatar.com"
+         title="Avatar for vinayakmehta from gravatar.com">
+    <span>vinayakmehta</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:vmehta94@gmail.com">Vinayak Mehta</a>
+          </p>
+      </div>
+</div><div class="hidden"
+     data-controller="github-repo-stats"
+     data-github-repo-stats-github-repo-info-outlet=".github-repo-info"
+     data-github-repo-stats-url-value="https://api.github.com/repos/camelot-dev/camelot"
+     data-github-repo-stats-issue-url-value="https://api.github.com/search/issues?q=repo:camelot-dev/camelot+type:issue+state:open&amp;per_page=1"></div>
+<div class="sidebar-section">
+  <h2 class="sidebar-section__title">GitHub Statistics</h2>
+  <div class="sidebar-section__content sidebar-section__content--verified">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="2026-11-21 19:25:44 (+00:00)">Data verified by PyPI on&nbsp;Nov 21, 2026</summary>
+      <div class="sidebar-section__data-source-description">The GitHub source repository was provided by the project maintainers and verified by PyPI at the time of upload. Stars, forks, and open issues/PRs are derived from that repository and have not been independently verified.</div>
+    </details>
+    <div class="sidebar-section__data-block hidden github-repo-info"
+         data-controller="github-repo-info">
+      <ul class="sidebar-links">
+        <li>
+          <a class="sidebar-links__link"
+             rel="noopener"
+             href="https://github.com/camelot-dev/camelot">
+            <i class="fab fa-github" aria-hidden="true"></i>
+Repository          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="stargazersUrl"
+             rel="noopener">
+            <i class="fa fa-star" aria-hidden="true"></i>
+Stars:
+            <strong data-github-repo-info-target="stargazersCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="forksUrl"
+             rel="noopener">
+            <i class="fa fa-code-branch" aria-hidden="true"></i>
+Forks:
+            <strong data-github-repo-info-target="forksCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="openIssuesUrl"
+             rel="noopener">
+            <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+Open issues:
+            <strong data-github-repo-info-target="openIssuesCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="openPRsUrl"
+             rel="noopener">
+            <i class="fa fa-code-pull-request" aria-hidden="true"></i>
+Open PRs:
+            <strong data-github-repo-info-target="openPRsCount"></strong>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>    <div class="sidebar-section">
+      <h2 class="sidebar-section__title">
+Provenance        <a href="https://docs.pypi.org/using-pypi/package-security/provenance/"
+           target="_blank"
+           aria-label="About provenance">
+          <i class="fa fa-info-circle" aria-hidden="true"></i>
+        </a>
+      </h2>
+        <div class="sidebar-section__content sidebar-section__content--verified">
+          <details class="sidebar-section__data-source">
+            <summary class="sidebar-section__data-source-label"
+                     title="2026-11-21 19:25:44 (+00:00)">Data verified by PyPI on&nbsp;Nov 21, 2026</summary>
+            <div class="sidebar-section__data-source-description">Data provided by the project maintainers and verified by PyPI at the time of upload.</div>
+          </details>
+          <div class="sidebar-section__data-block">
+            <p>
+              <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>
+              <strong>Full provenance</strong>
+            </p>
+            <p>
+Both files in this release have provenance metadata.            </p>
+            <p>
+              <a href="#security"
+                 data-project-tabs-target="tab"
+                 data-action="project-tabs#tabClick">View provenance details</a>
+            </p>
+          </div>
+        </div>
+    </div>
+<div class="sidebar-section">
+    <h2 class="sidebar-section__title">License</h2>
+    <div class="sidebar-section__data-block">
+      <p>MIT</p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.11</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>plot</code>
+        <code>ml</code>
+        <code>ocr</code>
+        <code>ghostscript</code>
+        <code>dev</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+5+-+Production%2FStable">
+                  5 - Production/Stable
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.14">
+                  Python :: 3.14
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div>    </div>
+  </div>
+</div><div id="metadata"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="metadata-tab"
+     tabindex="-1">
+  <h2 class="page-title">Metadata</h2>
+<div data-html-include="/_includes/authed/edit-project-button/camelot-py"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__content sidebar-section__content--verified">
+      <details class="sidebar-section__data-source">
+        <summary class="sidebar-section__data-source-label"
+                 title="2026-11-21 19:25:44 (+00:00)">
+Data verified by PyPI on Nov 21, 2026        </summary>
+        <div class="sidebar-section__data-source-description">
+Data provided by the project maintainers, verified at the time the release was uploaded to PyPI.        </div>
+      </details>
+      <div class="sidebar-section__data-block">
+        <ul class="sidebar-links">
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot/releases" rel="nofollow">  <i class="fas fa-scroll" aria-hidden="true"></i>Changelog</a>
+              </li>
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+              </li>
+              <li>
+                <a class="sidebar-links__link" href="https://github.com/camelot-dev/camelot" rel="nofollow">  <i class="fab fa-github" aria-hidden="true"></i>Repository</a>
+              </li>
+        </ul>
+      </div>
+    </div>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://camelot-py.readthedocs.io/" rel="nofollow">  <i class="fas fa-book" aria-hidden="true"></i>Documentation</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+3 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/bosd/"
+     aria-label="bosd">
+    <img src="https://pypi-camo.freetls.fastly.net/01c0dad4bded9b224f4b5d6f62c2e3ab71195047/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/86c642d1cc0d5d25c81e48cdf29d40263b510e51/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/87dadb1961a7a4f0387d0002fd16981513c7b3b3/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f34623238393539303664396166323262316161373563633735353361336638643f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for bosd from gravatar.com"
+         title="Avatar for bosd from gravatar.com">
+    <span>bosd</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/Martin.Thoma/"
+     aria-label="Martin.Thoma">
+    <img src="https://pypi-camo.freetls.fastly.net/58a04effa1309cbc0437a48a6935031b117ff1c4/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/af2cae9b07587b226b5eec66f9129548bf08044c/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1cf04579a0504298f9ea10828813d1328affce53/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f64643565313463646365653132396161323430313461393635363361643432333f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for Martin.Thoma from gravatar.com"
+         title="Avatar for Martin.Thoma from gravatar.com">
+    <span>Martin.Thoma</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/vinayakmehta/"
+     aria-label="vinayakmehta">
+    <img src="https://pypi-camo.freetls.fastly.net/8cf85b09496beb36ce9fca81859d13cffbb22f4b/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/d8b693c1aef1f22ae2fee9b9e1a855e0e63f6319/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/1fbefe18b0184e807826e3aefd5d961076751e3d/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f35633966366234376463623934343534343965656662303762633731393438333f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for vinayakmehta from gravatar.com"
+         title="Avatar for vinayakmehta from gravatar.com">
+    <span>vinayakmehta</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:vmehta94@gmail.com">Vinayak Mehta</a>
+          </p>
+      </div>
+</div><div class="hidden"
+     data-controller="github-repo-stats"
+     data-github-repo-stats-github-repo-info-outlet=".github-repo-info"
+     data-github-repo-stats-url-value="https://api.github.com/repos/camelot-dev/camelot"
+     data-github-repo-stats-issue-url-value="https://api.github.com/search/issues?q=repo:camelot-dev/camelot+type:issue+state:open&amp;per_page=1"></div>
+<div class="sidebar-section">
+  <h2 class="sidebar-section__title">GitHub Statistics</h2>
+  <div class="sidebar-section__content sidebar-section__content--verified">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="2026-11-21 19:25:44 (+00:00)">Data verified by PyPI on&nbsp;Nov 21, 2026</summary>
+      <div class="sidebar-section__data-source-description">The GitHub source repository was provided by the project maintainers and verified by PyPI at the time of upload. Stars, forks, and open issues/PRs are derived from that repository and have not been independently verified.</div>
+    </details>
+    <div class="sidebar-section__data-block hidden github-repo-info"
+         data-controller="github-repo-info">
+      <ul class="sidebar-links">
+        <li>
+          <a class="sidebar-links__link"
+             rel="noopener"
+             href="https://github.com/camelot-dev/camelot">
+            <i class="fab fa-github" aria-hidden="true"></i>
+Repository          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="stargazersUrl"
+             rel="noopener">
+            <i class="fa fa-star" aria-hidden="true"></i>
+Stars:
+            <strong data-github-repo-info-target="stargazersCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="forksUrl"
+             rel="noopener">
+            <i class="fa fa-code-branch" aria-hidden="true"></i>
+Forks:
+            <strong data-github-repo-info-target="forksCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="openIssuesUrl"
+             rel="noopener">
+            <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+Open issues:
+            <strong data-github-repo-info-target="openIssuesCount"></strong>
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-links__link"
+             data-github-repo-info-target="openPRsUrl"
+             rel="noopener">
+            <i class="fa fa-code-pull-request" aria-hidden="true"></i>
+Open PRs:
+            <strong data-github-repo-info-target="openPRsCount"></strong>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>    <div class="sidebar-section">
+      <h2 class="sidebar-section__title">
+Provenance        <a href="https://docs.pypi.org/using-pypi/package-security/provenance/"
+           target="_blank"
+           aria-label="About provenance">
+          <i class="fa fa-info-circle" aria-hidden="true"></i>
+        </a>
+      </h2>
+        <div class="sidebar-section__content sidebar-section__content--verified">
+          <details class="sidebar-section__data-source">
+            <summary class="sidebar-section__data-source-label"
+                     title="2026-11-21 19:25:44 (+00:00)">Data verified by PyPI on&nbsp;Nov 21, 2026</summary>
+            <div class="sidebar-section__data-source-description">Data provided by the project maintainers and verified by PyPI at the time of upload.</div>
+          </details>
+          <div class="sidebar-section__data-block">
+            <p>
+              <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>
+              <strong>Full provenance</strong>
+            </p>
+            <p>
+Both files in this release have provenance metadata.            </p>
+            <p>
+              <a href="#security"
+                 data-project-tabs-target="tab"
+                 data-action="project-tabs#tabClick">View provenance details</a>
+            </p>
+          </div>
+        </div>
+    </div>
+<div class="sidebar-section">
+    <h2 class="sidebar-section__title">License</h2>
+    <div class="sidebar-section__data-block">
+      <p>MIT</p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.11</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>plot</code>
+        <code>ml</code>
+        <code>ocr</code>
+        <code>ghostscript</code>
+        <code>dev</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+5+-+Production%2FStable">
+                  5 - Production/Stable
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.14">
+                  Python :: 3.14
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div></div>  <div id="files"
+       data-project-tabs-target="content"
+       role="tabpanel"
+       aria-labelledby="files-tab"
+       tabindex="-1"
+       data-controller="filter-list">
+    <h2 class="page-title">Release files for camelot-py 2.2.0</h2>
+    <p>
+For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the <a href="https://packaging.python.org/en/latest/discussions/package-formats/#package-formats" title="External link" target="_blank" rel="noopener">package formats documentation</a>.    </p>
+      <h3>
+        <i class="fa-regular fa-file-code" aria-hidden="true"></i>
+Source distribution (sdist)    </h3>
+    <table class="table table--files">
+      <caption class="sr-only">Source distribution for camelot-py 2.2.0</caption>
+      <thead>
+        <tr>
+          <th scope="col">File</th>
+          <th scope="col">Size</th>
+          <th scope="col">Uploaded</th>
+          <th scope="col">Provenance</th>
+          <th scope="col">
+            <span class="sr-only">Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td>
+              <span class="file-info__name">
+                <a href="https://files.pythonhosted.org/packages/eb/90/ad3baeb15344a1d8fe1d14d84b6766fb9516c13c1f6da7dd39c5325d1ca7/camelot_py-2.2.0.tar.gz"><i class="fa-regular fa-circle-down" aria-hidden="true"></i> <span>camelot_py-2.2.0.tar.gz</span></a>
+              </span>
+            </td>
+            <td>145.2 kB</td>
+            <td>
+                <time datetime="2026-11-21T19:25:46+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+            </td>
+            <td>  <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i> With provenance</td>
+            <td>
+              <a href="#camelot_py-2.2.0.tar.gz"
+                 id="camelot_py-2.2.0.tar.gz-tab"
+                 class="button button--small button--outline file-info__details-button"
+                 data-project-tabs-target="tab"
+                 data-action="project-tabs#tabClick">Details <span class="sr-only">for camelot_py-2.2.0.tar.gz</span></a>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+<hr>    <h3>
+      <i class="fa-solid fa-cube" aria-hidden="true"></i>
+Built distribution (wheel)  </h3>
+  <table class="table table--files">
+    <caption class="sr-only">Table of built distributions (wheels) for camelot-py 2.2.0</caption>
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col" class="table__filter-col">
+Interpreter        </th>
+        <th scope="col" class="table__filter-col">
+ABI        </th>
+        <th scope="col" class="table__filter-col">
+Platform        </th>
+        <th scope="col">
+          <span class="sr-only">Actions</span>
+          <a href="https://pypi.org/project/camelot-py/#files"
+             data-action="filter-list#filterClear"
+             data-filter-list-target="clear"
+             class="hidden button button--link">Reset</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr class="file-row"
+ data-filter-list-target="item" data-filtered-target-filename='["camelot_py-2.2.0-py3-none-any.whl", "Python 3"]'  data-filtered-target-interpreter='["py3"]'  data-filtered-target-abi='["none"]'  data-filtered-target-platform='["any"]'  data-filtered-target-other='[]' >
+          <td>
+            <span class="file-info__name">
+              <a href="https://files.pythonhosted.org/packages/6b/f2/88dda12727f9299fa6de3b0e90feb2fd1d6cdb6b0d52bcf5ce97ce227d7a/camelot_py-2.2.0-py3-none-any.whl"><i class="fa-regular fa-circle-down" aria-hidden="true"></i> <span>camelot_py-2.2.0-py3-none-any.whl</span></a>
+            </span>
+            <span class="file-info__metadata">
+              <span class="file-info__meta">115.1 kB</span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+                <span class="file-info__meta">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+                </span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+              <span class="file-info__meta">  <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i> With provenance</span>
+            </span>
+          </td>
+            <td class="table__filter-col">
+              Python 3
+            </td>
+            <td class="table__filter-col">
+              none
+            </td>
+            <td class="table__filter-col">
+              any
+            </td>
+          <td>
+            <a href="#camelot_py-2.2.0-py3-none-any.whl"
+               id="camelot_py-2.2.0-py3-none-any.whl-tab"
+               class="button button--small button--outline file-info__details-button"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick">Details <span class="sr-only">for camelot_py-2.2.0-py3-none-any.whl</span></a>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+    <hr />
+    <div>
+      <p>
+        <strong>Total release size:</strong> 260.3 kB
+      </p>
+    </div>
+</div>
+<div id="camelot_py-2.2.0.tar.gz"
+     data-project-tabs-target="content"
+     tabindex="-1">
+  <h2 class="page-title">
+    <a href="#files"
+       data-project-tabs-target="tab"
+       data-action="project-tabs#tabClick">Release files</a>
+    / camelot_py-2.2.0.tar.gz
+  </h2>
+  <table class="table table--information">
+    <tbody>
+      <tr>
+        <th scope="row">Download URL</th>
+        <td class="file-download">
+          <a href="https://files.pythonhosted.org/packages/eb/90/ad3baeb15344a1d8fe1d14d84b6766fb9516c13c1f6da7dd39c5325d1ca7/camelot_py-2.2.0.tar.gz">
+            <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+            <span>camelot_py-2.2.0.tar.gz</span>
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Size</th>
+        <td>145.2 kB</td>
+      </tr>
+        <tr>
+          <th scope="row">Tags</th>
+          <td class="file-tags">
+                <span class="badge badge--neutral badge--no-uppercase">Source</span>
+          </td>
+        </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+SHA-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">840cfe44ab2b5dc6b4360d28de55a2fbd6802ab18d12515cfbfc7596cf5547ff</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy SHA-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+BLAKE2b-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">eb90ad3baeb15344a1d8fe1d14d84b6766fb9516c13c1f6da7dd39c5325d1ca7</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy BLAKE2b-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Upload date</th>
+        <td><time datetime="2026-11-21T19:25:46+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time></td>
+      </tr>
+      <tr>
+        <th scope="row">
+Uploaded using Trusted Publishing?          <br>
+          <a href="https://docs.pypi.org/trusted-publishers/">What is trusted publishing?</a>
+        </th>
+        <td>
+Yes        </td>
+      </tr>
+        <tr>
+          <th scope="row">Uploaded via</th>
+          <td>
+            <code class="code-block code-block--tight">twine/7.0.0 CPython/3.13.16</code>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+    <h3>Provenance</h3>
+    <p>
+<strong>Provenance</strong> describes where a file came from. On PyPI, provenance is shared via <strong>attestations</strong>, which provide a verifiable record of the build or publishing details. <a href="https://docs.pypi.org/using-pypi/package-security/provenance/">View details, limitations and caveats.</a>    </p>
+<div class="attestation attestation--pypi">
+  <div class="attestation__header">
+    <div class="attestation__publisher">
+      <div class="attestation__publisher-icons">
+          <img src="https://pypi.org/static/images/github.683a0246.svg"
+               alt=""
+               aria-hidden="true">
+          <img src="https://pypi.org/static/images/pypi-attestation-cube.1cfdb012.svg"
+               alt=""
+               aria-hidden="true">
+      </div>
+    </div>
+    <div class="attestation__header-content">
+      <h4>
+          <a href="https://docs.pypi.org/attestations/publish/v1" target="_blank" rel="noopener">
+PyPI Publish          </a>
+Attestation      </h4>
+      <p>
+PyPI verified that this artifact, at this checksum, originated from the publisher listed below.      </p>
+      <p>
+        <strong>
+Signed by GitHub Actions, verified by PyPI on Nov 21, 2026.        </strong>
+      </p>
+        <a href="https://search.sigstore.dev/?logIndex=4033905505"
+           target="_blank"
+           rel="noopener"
+           title="Sigstore transparency entry">Transparency log</a>
+    </div>
+  </div>
+  <div class="attestation__details">
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Identity</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+        <dt>
+Publishing platform        </dt>
+        <dd>
+          GitHub Actions
+        </dd>
+          <dt>
+Publishing repository          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot" target="_blank" rel="noopener">github.com/camelot-dev/camelot</a>
+          </dd>
+          <dt>
+Publishing commit          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24"
+               target="_blank"
+               rel="noopener">github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">
+Workflow        </h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>
+Publishing configuration          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml" target="_blank" rel="noopener">github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml</a>
+          </dd>
+          <dt>
+Publishing logs          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1" target="_blank" rel="noopener">github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-regular fa-file" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Artifact</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>Subject</dt>
+          <dd>
+            <code>camelot_py-2.2.0.tar.gz</code>
+          </dd>
+          <dt>SHA-256 checksum</dt>
+          <dd>
+            <code class="code-block code-block--with-copy attestation__checksum"
+data-controller="clipboard">
+              <span data-clipboard-target="source">840cfe44ab2b5dc6b4360d28de55a2fbd6802ab18d12515cfbfc7596cf5547ff</span>
+              <button type="button"
+                      class="button button--small copy-tooltip copy-tooltip-w"
+                      data-action="clipboard#copy"
+                      data-clipboard-target="tooltip"
+                      data-clipboard-tooltip-value="Copy to clipboard">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="sr-only">Copy SHA-256 checksum</span>
+              </button>
+            </code>
+            <a href="https://docs.pypi.org/attestations/consuming-attestations/"
+               target="_blank"
+               rel="noopener">Verifying attestations</a>
+          </dd>
+      </dl>
+    </div>
+  </div>
+</div></div><div id="camelot_py-2.2.0-py3-none-any.whl"
+     data-project-tabs-target="content"
+     tabindex="-1">
+  <h2 class="page-title">
+    <a href="#files"
+       data-project-tabs-target="tab"
+       data-action="project-tabs#tabClick">Release files</a>
+    / camelot_py-2.2.0-py3-none-any.whl
+  </h2>
+  <table class="table table--information">
+    <tbody>
+      <tr>
+        <th scope="row">Download URL</th>
+        <td class="file-download">
+          <a href="https://files.pythonhosted.org/packages/6b/f2/88dda12727f9299fa6de3b0e90feb2fd1d6cdb6b0d52bcf5ce97ce227d7a/camelot_py-2.2.0-py3-none-any.whl">
+            <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+            <span>camelot_py-2.2.0-py3-none-any.whl</span>
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Size</th>
+        <td>115.1 kB</td>
+      </tr>
+        <tr>
+          <th scope="row">Tags</th>
+          <td class="file-tags">
+                <span class="badge badge--neutral badge--no-uppercase">Python 3</span>
+          </td>
+        </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+SHA-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">dab3d50d99d502d9553c5c62d1014f4be3af10d0a7d81885e6dade8b305e0ad9</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy SHA-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+BLAKE2b-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">6bf288dda12727f9299fa6de3b0e90feb2fd1d6cdb6b0d52bcf5ce97ce227d7a</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy BLAKE2b-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Upload date</th>
+        <td><time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time></td>
+      </tr>
+      <tr>
+        <th scope="row">
+Uploaded using Trusted Publishing?          <br>
+          <a href="https://docs.pypi.org/trusted-publishers/">What is trusted publishing?</a>
+        </th>
+        <td>
+Yes        </td>
+      </tr>
+        <tr>
+          <th scope="row">Uploaded via</th>
+          <td>
+            <code class="code-block code-block--tight">twine/7.0.0 CPython/3.13.16</code>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+    <h3>Provenance</h3>
+    <p>
+<strong>Provenance</strong> describes where a file came from. On PyPI, provenance is shared via <strong>attestations</strong>, which provide a verifiable record of the build or publishing details. <a href="https://docs.pypi.org/using-pypi/package-security/provenance/">View details, limitations and caveats.</a>    </p>
+<div class="attestation attestation--pypi">
+  <div class="attestation__header">
+    <div class="attestation__publisher">
+      <div class="attestation__publisher-icons">
+          <img src="https://pypi.org/static/images/github.683a0246.svg"
+               alt=""
+               aria-hidden="true">
+          <img src="https://pypi.org/static/images/pypi-attestation-cube.1cfdb012.svg"
+               alt=""
+               aria-hidden="true">
+      </div>
+    </div>
+    <div class="attestation__header-content">
+      <h4>
+          <a href="https://docs.pypi.org/attestations/publish/v1" target="_blank" rel="noopener">
+PyPI Publish          </a>
+Attestation      </h4>
+      <p>
+PyPI verified that this artifact, at this checksum, originated from the publisher listed below.      </p>
+      <p>
+        <strong>
+Signed by GitHub Actions, verified by PyPI on Nov 21, 2026.        </strong>
+      </p>
+        <a href="https://search.sigstore.dev/?logIndex=4033905510"
+           target="_blank"
+           rel="noopener"
+           title="Sigstore transparency entry">Transparency log</a>
+    </div>
+  </div>
+  <div class="attestation__details">
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Identity</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+        <dt>
+Publishing platform        </dt>
+        <dd>
+          GitHub Actions
+        </dd>
+          <dt>
+Publishing repository          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot" target="_blank" rel="noopener">github.com/camelot-dev/camelot</a>
+          </dd>
+          <dt>
+Publishing commit          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24"
+               target="_blank"
+               rel="noopener">github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">
+Workflow        </h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>
+Publishing configuration          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml" target="_blank" rel="noopener">github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml</a>
+          </dd>
+          <dt>
+Publishing logs          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1" target="_blank" rel="noopener">github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-regular fa-file" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Artifact</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>Subject</dt>
+          <dd>
+            <code>camelot_py-2.2.0-py3-none-any.whl</code>
+          </dd>
+          <dt>SHA-256 checksum</dt>
+          <dd>
+            <code class="code-block code-block--with-copy attestation__checksum"
+data-controller="clipboard">
+              <span data-clipboard-target="source">dab3d50d99d502d9553c5c62d1014f4be3af10d0a7d81885e6dade8b305e0ad9</span>
+              <button type="button"
+                      class="button button--small copy-tooltip copy-tooltip-w"
+                      data-action="clipboard#copy"
+                      data-clipboard-target="tooltip"
+                      data-clipboard-tooltip-value="Copy to clipboard">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="sr-only">Copy SHA-256 checksum</span>
+              </button>
+            </code>
+            <a href="https://docs.pypi.org/attestations/consuming-attestations/"
+               target="_blank"
+               rel="noopener">Verifying attestations</a>
+          </dd>
+      </dl>
+    </div>
+  </div>
+</div></div><div id="security"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="security-tab"
+     tabindex="-1">
+  <div class="split-layout">
+    <h2 class="page-title no-bottom-padding margin-bottom">Security for camelot-py 2.2.0</h2>
+    <div>
+      <a class="button button--outline"
+         href="https://pypi.org/project/camelot-py/submit-malware-report/"
+         rel="nofollow">Report project as malware</a>
+    </div>
+  </div>
+  <h3 class="no-top-margin">Provenance</h3>
+  <p>
+<strong>Provenance</strong> describes where a file came from. On PyPI, provenance is shared via <strong>attestations</strong>, which provide a verifiable record of the build or publishing details. <a href="https://docs.pypi.org/using-pypi/package-security/provenance/">View details, limitations and caveats.</a>  </p>
+  <div class="provenance-status">
+<div class="callout-block">
+  <h4 class="callout-block__heading">
+    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>
+Full provenance  </h4>
+  <p>
+Both files in this release have been uploaded with provenance metadata.  </p>
+</div>  </div>
+    <div class="attestations-viewer"
+         data-controller="attestations-viewer filter-list">
+      <div class="attestations-viewer__sidebar">
+        <div class="attestations-viewer__sidebar-header">
+            <div class="attestations-viewer__sidebar-title">
+Select from 2 files            </div>
+        </div>
+        <div class="attestations-viewer__sidebar-content">
+          <div class="attestations-viewer__sidebar-empty hidden"
+               data-attestations-viewer-target="empty">
+            <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>
+No files match the current filters.            <a href="https://pypi.org/project/camelot-py/#security"
+               data-action="filter-list#filterClear">Reset filters</a>
+          </div>
+          <ul class="attestations-viewer__file-list">
+              <li class="attestations-viewer__file-item attestations-viewer__file-item--is-selected"
+                  data-attestations-viewer-target="item"
+                  data-filter-list-target="item"
+                  data-filename="camelot_py-2.2.0.tar.gz"
+                  data-filtered-target-provenance='["with-provenance"]'
+                  data-filtered-target-file-type='["sdist"]'
+                  data-filtered-target-file-interpreter='[]'
+                  data-filtered-target-file-platform='[]'>
+                <button type="button"
+                        data-action="attestations-viewer#select"
+                        aria-controls="attestations-camelot_py-2.2.0.tar.gz"
+                        aria-pressed="true">
+                    <i class="fa-solid fa-circle-check attestations-viewer__file-icon primary"
+                       aria-hidden="true"></i>
+                    <span class="sr-only">With provenance</span>
+                  <span class="attestations-viewer__file-info">
+                    <span class="attestations-viewer__file-name">camelot_py-2.2.0.tar.gz</span>
+                    <span class="attestations-viewer__file-date">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                      <time datetime="2026-11-21T19:25:46+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li class="attestations-viewer__file-item"
+                  data-attestations-viewer-target="item"
+                  data-filter-list-target="item"
+                  data-filename="camelot_py-2.2.0-py3-none-any.whl"
+                  data-filtered-target-provenance='["with-provenance"]'
+                  data-filtered-target-file-type='["wheel"]'
+                  data-filtered-target-file-interpreter='["py3"]'
+                  data-filtered-target-file-platform='["any"]'>
+                <button type="button"
+                        data-action="attestations-viewer#select"
+                        aria-controls="attestations-camelot_py-2.2.0-py3-none-any.whl"
+                        aria-pressed="false">
+                    <i class="fa-solid fa-circle-check attestations-viewer__file-icon primary"
+                       aria-hidden="true"></i>
+                    <span class="sr-only">With provenance</span>
+                  <span class="attestations-viewer__file-info">
+                    <span class="attestations-viewer__file-name">camelot_py-2.2.0-py3-none-any.whl</span>
+                    <span class="attestations-viewer__file-date">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                      <time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time>
+                    </span>
+                  </span>
+                </button>
+              </li>
+          </ul>
+        </div>
+      </div>
+      <div class="attestations-viewer__content">
+          <div id="attestations-camelot_py-2.2.0.tar.gz"
+               class="attestations-viewer__content-panel"
+               data-attestations-viewer-target="content"
+               data-filename="camelot_py-2.2.0.tar.gz">
+            <h3 class="no-top-margin">
+Attestation for <a href="#camelot_py-2.2.0.tar.gz" data-project-tabs-target="tab" data-action="project-tabs#tabClick">camelot_py-2.2.0.tar.gz</a>            </h3>
+<div class="attestation attestation--pypi">
+  <div class="attestation__header">
+    <div class="attestation__publisher">
+      <div class="attestation__publisher-icons">
+          <img src="https://pypi.org/static/images/github.683a0246.svg"
+               alt=""
+               aria-hidden="true">
+          <img src="https://pypi.org/static/images/pypi-attestation-cube.1cfdb012.svg"
+               alt=""
+               aria-hidden="true">
+      </div>
+    </div>
+    <div class="attestation__header-content">
+      <h4>
+          <a href="https://docs.pypi.org/attestations/publish/v1" target="_blank" rel="noopener">
+PyPI Publish          </a>
+Attestation      </h4>
+      <p>
+PyPI verified that this artifact, at this checksum, originated from the publisher listed below.      </p>
+      <p>
+        <strong>
+Signed by GitHub Actions, verified by PyPI on Nov 21, 2026.        </strong>
+      </p>
+        <a href="https://search.sigstore.dev/?logIndex=4033905505"
+           target="_blank"
+           rel="noopener"
+           title="Sigstore transparency entry">Transparency log</a>
+    </div>
+  </div>
+  <div class="attestation__details">
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Identity</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+        <dt>
+Publishing platform        </dt>
+        <dd>
+          GitHub Actions
+        </dd>
+          <dt>
+Publishing repository          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot" target="_blank" rel="noopener">github.com/camelot-dev/camelot</a>
+          </dd>
+          <dt>
+Publishing commit          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24"
+               target="_blank"
+               rel="noopener">github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">
+Workflow        </h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>
+Publishing configuration          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml" target="_blank" rel="noopener">github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml</a>
+          </dd>
+          <dt>
+Publishing logs          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1" target="_blank" rel="noopener">github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-regular fa-file" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Artifact</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>Subject</dt>
+          <dd>
+            <code>camelot_py-2.2.0.tar.gz</code>
+          </dd>
+          <dt>SHA-256 checksum</dt>
+          <dd>
+            <code class="code-block code-block--with-copy attestation__checksum"
+data-controller="clipboard">
+              <span data-clipboard-target="source">840cfe44ab2b5dc6b4360d28de55a2fbd6802ab18d12515cfbfc7596cf5547ff</span>
+              <button type="button"
+                      class="button button--small copy-tooltip copy-tooltip-w"
+                      data-action="clipboard#copy"
+                      data-clipboard-target="tooltip"
+                      data-clipboard-tooltip-value="Copy to clipboard">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="sr-only">Copy SHA-256 checksum</span>
+              </button>
+            </code>
+            <a href="https://docs.pypi.org/attestations/consuming-attestations/"
+               target="_blank"
+               rel="noopener">Verifying attestations</a>
+          </dd>
+      </dl>
+    </div>
+  </div>
+</div>          </div>
+          <div id="attestations-camelot_py-2.2.0-py3-none-any.whl"
+               class="attestations-viewer__content-panel hidden"
+               data-attestations-viewer-target="content"
+               data-filename="camelot_py-2.2.0-py3-none-any.whl">
+            <h3 class="no-top-margin">
+Attestation for <a href="#camelot_py-2.2.0-py3-none-any.whl" data-project-tabs-target="tab" data-action="project-tabs#tabClick">camelot_py-2.2.0-py3-none-any.whl</a>            </h3>
+<div class="attestation attestation--pypi">
+  <div class="attestation__header">
+    <div class="attestation__publisher">
+      <div class="attestation__publisher-icons">
+          <img src="https://pypi.org/static/images/github.683a0246.svg"
+               alt=""
+               aria-hidden="true">
+          <img src="https://pypi.org/static/images/pypi-attestation-cube.1cfdb012.svg"
+               alt=""
+               aria-hidden="true">
+      </div>
+    </div>
+    <div class="attestation__header-content">
+      <h4>
+          <a href="https://docs.pypi.org/attestations/publish/v1" target="_blank" rel="noopener">
+PyPI Publish          </a>
+Attestation      </h4>
+      <p>
+PyPI verified that this artifact, at this checksum, originated from the publisher listed below.      </p>
+      <p>
+        <strong>
+Signed by GitHub Actions, verified by PyPI on Nov 21, 2026.        </strong>
+      </p>
+        <a href="https://search.sigstore.dev/?logIndex=4033905510"
+           target="_blank"
+           rel="noopener"
+           title="Sigstore transparency entry">Transparency log</a>
+    </div>
+  </div>
+  <div class="attestation__details">
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Identity</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+        <dt>
+Publishing platform        </dt>
+        <dd>
+          GitHub Actions
+        </dd>
+          <dt>
+Publishing repository          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot" target="_blank" rel="noopener">github.com/camelot-dev/camelot</a>
+          </dd>
+          <dt>
+Publishing commit          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24"
+               target="_blank"
+               rel="noopener">github.com/camelot-dev/camelot/tree/de07faedfecd55937ec88532d8aeb940fd025f24</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">
+Workflow        </h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>
+Publishing configuration          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml" target="_blank" rel="noopener">github.com/camelot-dev/camelot/blob/de07faedfecd55937ec88532d8aeb940fd025f24/.github/workflows/release.yml</a>
+          </dd>
+          <dt>
+Publishing logs          </dt>
+          <dd>
+            <a href="https://github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1" target="_blank" rel="noopener">github.com/camelot-dev/camelot/actions/runs/44940820758/attempts/1</a>
+          </dd>
+      </dl>
+    </div>
+    <div class="attestation__metadata">
+      <div class="attestation__metadata-header">
+        <span class="attestation__metadata-icon">
+          <i class="fa-regular fa-file" aria-hidden="true"></i>
+        </span>
+        <h5 class="attestation__metadata-title">Artifact</h5>
+      </div>
+      <dl class="attestation__metadata-content">
+          <dt>Subject</dt>
+          <dd>
+            <code>camelot_py-2.2.0-py3-none-any.whl</code>
+          </dd>
+          <dt>SHA-256 checksum</dt>
+          <dd>
+            <code class="code-block code-block--with-copy attestation__checksum"
+>
+              <span data-clipboard-target="source">dab3d50d99d502d9553c5c62d1014f4be3af10d0a7d81885e6dade8b305e0ad9</span>
+              <button type="button"
+                      class="button button--small copy-tooltip copy-tooltip-w"
+                      data-action="clipboard#copy"
+                      data-clipboard-target="tooltip"
+                      data-clipboard-tooltip-value="Copy to clipboard">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="sr-only">Copy SHA-256 checksum</span>
+              </button>
+            </code>
+            <a href="https://docs.pypi.org/attestations/consuming-attestations/"
+               target="_blank"
+               rel="noopener">Verifying attestations</a>
+          </dd>
+      </dl>
+    </div>
+  </div>
+</div>          </div>
+      </div>
+    </div>
+  <h3>A note on package security</h3>
+  <p>
+PyPI is a repository for distributing packages, not a service for auditing them. While third-party security researchers and our staff do their best to detect and remove malicious packages, PyPI cannot guarantee the quality, security or suitability of any given package.  </p>
+  <p>
+To learn more about protecting yourself from malicious actors, visit our <a href="https://docs.pypi.org/using-pypi/package-security/introduction/">package security documentation</a>.  </p>
+</div><div id="history"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="history-tab"
+     tabindex="-1">
+  <h2 class="page-title split-layout">
+    <span>Release history</span>
+    <span class="reset-text margin-top">
+      <a href="https://docs.pypi.org/api/feeds/#project-releases-feed">Release notifications</a> |
+      <a href="/rss/project/camelot-py/releases.xml">RSS feed <i class="fa fa-rss" aria-hidden="true"></i></a>
+    </span>
+  </h2>
+  <div class="release-timeline">
+      <div class="release release--current">
+        <div class="release__current-badge">
+            <span class="badge">This release</span>
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/blue-cube.572a5bfb.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/2.2.0/">2.2.0</a>
+                <span class="badge">This release</span>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-11-21T19:25:44+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.2.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.2.0/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/2.1.0/">2.1.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-11-21T13:17:31+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 21, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.1.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.1.0/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/2.0.0/">2.0.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-06-04T16:31:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 4, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.0.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.0.0/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/2.0.0rc1/">2.0.0rc1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2026-05-25T13:16:36+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 25, 2026
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.0.0rc1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/2.0.0rc1/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/1.0.9/">1.0.9</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-08-10T18:15:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Aug 10, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/1.0.9/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/1.0.9/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/1.0.0/">1.0.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-12-30T01:16:05+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 30, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/1.0.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/1.0.0/#security">
+                    <i class="fa-solid fa-circle-check primary" aria-hidden="true"></i>Full provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.11.0/">0.11.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-02-26T06:13:22+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Feb 26, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.11.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.11.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.10.1/">0.10.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-07-11T18:08:05+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 11, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.10.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.10.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.10.0/">0.10.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-07-11T17:54:54+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 11, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.10.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.10.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.9.0/">0.9.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2021-06-14T22:31:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 14, 2021
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.9.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.9.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.8.2/">0.8.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-07-27T12:28:15+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 27, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--yanked">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#yanked-release"
+title="Release yanked on Jul 27, 2020"><i class="fa fa-ban" aria-hidden="true"></i> <span>Yanked</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.8.1/">0.8.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-07-21T16:19:41+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 21, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+            <div class="release__card-footer">
+              <p><strong>Yanked reason:</strong> Will cause an import error due to a breaking change in pdfminer.six</p>
+            </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.8.0/">0.8.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2020-05-24T13:38:34+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 24, 2020
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.8.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.7.3/">0.7.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-07-07T10:39:52+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 7, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.7.2/">0.7.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-02-10T10:53:01+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Feb 10, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.7.1/">0.7.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-01-06T07:31:56+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 6, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.7.0/">0.7.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2019-01-05T07:54:14+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 5, 2019
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.7.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.6.0/">0.6.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-12-24T11:13:04+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 24, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.6.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.6.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.5.0/">0.5.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-12-13T11:17:19+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 13, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.5.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.5.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.4.1/">0.4.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-12-05T15:33:37+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 5, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.4.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.4.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.4.0/">0.4.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-11-23T16:11:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 23, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.4.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.4.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.3.2/">0.3.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-11-03T20:08:14+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 3, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.3.1/">0.3.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-11-02T18:13:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Nov 2, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.3.0/">0.3.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-10-28T17:09:50+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 28, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.3.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.2.3/">0.2.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-10-07T23:57:30+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 7, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.2.2/">0.2.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-10-07T19:50:34+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 7, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.2.1/">0.2.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-10-05T14:57:26+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 5, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.2.0/">0.2.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-09-28T16:33:10+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 28, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.2.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.1.2/">0.1.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-09-25T07:04:27+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 25, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.1.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.1.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/camelot-py/0.1.1/">0.1.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2018-09-24T16:48:45+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 24, 2018
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.1.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>2 release files</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/camelot-py/0.1.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <a class="footer__logo" href="/">
+        <img src="/static/images/white-cube.2351a86c.svg"
+             alt=""
+             class="-js-white-cube">
+        <span>PyPI</span>
+      </a>
+      <p class="footer__tagline">Developed and maintained by the <a href="https://www.python.org/psf/" title="External link" target="_blank" rel="noopener">Python Software Foundation</a> and Python community, for the Python community.</p>
+        <p class="footer__status">
+          <span class="footer__status-dot" aria-hidden="true"></span>
+          <a href="https://status.python.org/"
+             title="External link"
+             target="_blank"
+             rel="noopener">Status: <span data-statuspage-domain="https://2p66nmmycsj3.statuspage.io">all systems operational</span></a>
+        </p>
+      <div class="footer__donate">
+        <a class="button button--small" href="https://donate.pypi.org">Donate today!</a>
+      </div>
+    </div>
+    <div class="footer__right">
+      <div class="footer__menu">
+        <h2>Help</h2>
+        <nav aria-label="Help navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/">PyPI documentation</a>
+            </li>
+            <li>
+              <a href="https://docs.pypi.org/about/getting-help/">Getting help</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/installing-packages/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Installing packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/packaging-projects/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Uploading packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Packaging user guide</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>About PyPI</h2>
+        <nav aria-label="About PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://blog.pypi.org">PyPI blog</a>
+            </li>
+            <li>
+              <a href="https://dtdg.co/pypi"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Infrastructure dashboard</a>
+            </li>
+            <li>
+              <a href="/stats/">Statistics</a>
+            </li>
+            <li>
+              <a href="/trademarks/">Logos & trademarks</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Our sponsors</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Contributing to PyPI</h2>
+        <nav aria-label="How to contribute navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/about/contributing/#reporting-bugs">Bugs and feedback</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Contribute on GitHub</a>
+            </li>
+            <li>
+              <a href="https://hosted.weblate.org/projects/pypa/warehouse/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Translate PyPI</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Sponsor PyPI</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse/graphs/contributors"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Development credits</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Using PyPI</h2>
+        <nav aria-label="Using PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Terms-of-Service/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Terms of Service</a>
+            </li>
+            <li>
+              <a href="/security/">Report security issue</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/python.org/code-of-conduct/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Code of conduct</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Privacy-Notice/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Privacy Notice</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Acceptable-Use-Policy/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Acceptable Use Policy</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer__switch-viewport hide-on-desktop">
+    <button type="button"
+            class="button button--small button--switch-to-desktop hidden"
+            data-viewport-toggle-target="switchToDesktop"
+            data-action="viewport-toggle#switchToDesktop">Switch to desktop version</button>
+  </div>
+</footer>
+<div class="sponsors">
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.anthropic.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/0e16ff2846ab7bc04f1e52d760b072c987232f52/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f416e7468726f7069635f6c6f676f5f2d5f536c6174652e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Anthropic, PBC</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.techatbloomberg.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/2056e7cc45e271b6b509980e9ff24b8b6346f2f4/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f626c6f6f6d626572672e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Bloomberg</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.hudsonrivertrading.com/careers/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/7e24ecafc35532bbd56c7c91521ea6701110c742/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6872742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Hudson River Trading</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://about.facebook.com/meta/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/6f7cbf25b7d9ee146661528e012e8fa51d6f3337/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f4d6574615f6c6f636b75705f706f7369746976655f7072696d6172795f5247425f636f70795f68546b493532472e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Meta</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://developer.nvidia.com">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/22baa32a7b36b109ce052634015d878f5d029280/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6e76696469612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">NVIDIA</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aka.ms/python">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/34ebcaca9a4316e862f2f7641b12534f0cb81bf1/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6d6963726f736f66742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Microsoft</span>
+        <span class="sponsors__description">Sustainability sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://depot.dev">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/237c8773674b9f8beff9f894a07424e3b579cd6a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6465706f742d636f6c6f722d6c6f676f2d35567a75416e7a6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Depot</span>
+        <span class="sponsors__description">Continuous Integration</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aws.amazon.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f0e9bd2edb2aa1c533d61b0d4fda0ee761bef88a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6177732d636f6c6f722d6c6f676f2d416c6f43525230612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">AWS</span>
+        <span class="sponsors__description">Cloud computing and Security Sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.datadoghq.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/530379bec76c3440bd94a24092f49e27323ad0d7/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f64617461646f672d636f6c6f722d6c6f676f2d71616563774a67722e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Datadog</span>
+        <span class="sponsors__description">Monitoring</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.fastly.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/9706778018adad6f5bf682f55d7bbc226abe551c/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f666173746c792d636f6c6f722d6c6f676f2d766c6d424c33654c2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Fastly</span>
+        <span class="sponsors__description">CDN</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://careers.google.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/522342e78db3080c18697369dde99a0ed7925e86/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f676f6f676c652d636f6c6f722d6c6f676f2d32755437496c54702e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Google</span>
+        <span class="sponsors__description">Download Analytics</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://sentry.io/for/python/?utm_source=pypi&amp;utm_medium=paid-community&amp;utm_campaign=python-na-evergreen&amp;utm_content=static-ad-pypi-sponsor-learnmore">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f2a422796f8e4d51d60d7030b7973aa1651bd096/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f73656e7472792d636f6c6f722d6c6f676f2d346e306a654878502e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Sentry</span>
+        <span class="sponsors__description">Error logging</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://statuspage.io">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/b0ba0741ac65afcb01ebb4bbf0634c54b8a15827/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f737461747573706167652d636f6c6f722d6c6f676f2d423232436b746e6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">StatusPage</span>
+        <span class="sponsors__description">Status page</span>
+      </a>
+</div><div class="legal-footer">
+  <ul>
+    <li>"PyPI", "Python Package Index", and the blocks logos are registered <a href="/trademarks/">trademarks</a> of the <a href="https://www.python.org/psf-landing" target="_blank" rel="noopener">Python Software Foundation</a>.</li>
+    <li>
+      © 2026 <a href="https://www.python.org/psf-landing/"
+    title="External link"
+    target="_blank"
+    rel="noopener">Python Software Foundation</a>
+    </li>
+    <li>
+      <a href="/sitemap/">Site map</a>
+    </li>
+      <li>
+Deployed from <a href="https://github.com/pypi/warehouse/commit/4d99e054e39045420a6d35fb9b1da19bc706fa9b" title="External link" target="_blank" rel="noopener"><code>4d99e05</code></a>      </li>
+  </ul>
+</div>
+</body>
+</html>

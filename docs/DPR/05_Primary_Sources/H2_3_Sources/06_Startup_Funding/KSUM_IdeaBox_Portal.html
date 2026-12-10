@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea Box — Kerala's Startup Launchpad</title>
+<link rel="icon" type="image/x-icon" href="/img/favicon.png" class="w-14 h-14  md:w-28 md:h-28" />
+
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A1628;
+  --blue: #1A56DB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --green: #059669;
+  --green-light: #10B981;
+  --green-pale: #ECFDF5;
+  --red: #DC2626;
+  --red-light: #EF4444;
+  --red-pale: #FEF2F2;
+  --white: #FFFFFF;
+  --off-white: #F8FAFF;
+  --ink: #0A1628;
+  --slate: #475569;
+  --muted: #94A3B8;
+  --border: #E2E8F0;
+  --r: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── CURSOR ─── */
+/* .cursor {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s, background 0.2s;
+  mix-blend-mode: multiply;
+} */
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(24px);
+  border-bottom: 1.5px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.5px;
+}
+.logo-badge {
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-apply {
+  background: #ff8904fa;
+  color: #fff !important;
+  padding: 10px 24px !important;
+  border-radius: 100px;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  transition: transform 0.2s, background 0.2s !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* .nav-apply:hover { background: #b91c1c !important; transform: scale(1.04) !important; color: #fff !important; } */
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding: 130px 48px 80px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #155dfc;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, rgba(5,150,105,0.15) 40%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220,38,38,0.15) 0%, transparent 70%);
+  bottom: -100px; left: 100px;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite reverse;
+}
+@keyframes  float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* background: rgba(255,255,255,0.3); */
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 6px 14px 6px 8px;
+  margin-bottom: 28px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+.badge-dot {
+  width: 8px; height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes  blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  color: #fff;
+  margin-bottom: 28px;
+}
+.hero h1 .word-blue { color: #60A5FA; }
+.hero h1 .word-green { color: #34D399; }
+.hero h1 .word-red { color: #F87171; }
+
+.hero-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.55);
+  max-width: 620px;
+  line-height: 1.75;
+  margin-bottom: 40px;
+  /* font-style: italic; */
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.btn-hero-main {
+  background: #ff8904fa;
+  color: #fff;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 16px 36px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+  box-shadow: 0 8px 32px rgba(220,38,38,0.4);
+  letter-spacing: -0.3px;
+}
+.btn-hero-main:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(220,38,38,0.5);
+}
+
+.btn-hero-sec {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-hero-sec:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.35); }
+
+.hero-proof {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.proof-item {}
+.proof-num {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 38px;
+  letter-spacing: -2px;
+  color: #fff;
+  display: block;
+  line-height: 1;
+}
+.proof-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+/* HERO CARD */
+.hero-card {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 36px 32px;
+  backdrop-filter: blur(5px);
+}
+.hc-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hc-steps { list-style: none; }
+.hc-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hc-steps li:last-child { border-bottom: none; }
+.step-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.s-blue { background: rgba(59,130,246,0.2); }
+.s-green { background: rgba(16,185,129,0.2); }
+.s-red { background: rgba(239,68,68,0.2); }
+.s-yellow { background: rgba(245,158,11,0.2); }
+.step-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 2px;
+}
+.step-text span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+.hc-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+}
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  overflow: hidden;
+  border-top: 2px solid #155dfc;
+  border-bottom: 2px solid #155dfc;
+  background: var(--blue);
+  padding: 14px 0;
+}
+.ticker-track {
+  display: flex;
+  animation: ticker 22s linear infinite;
+  width: max-content;
+}
+@keyframes  ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.85);
+  white-space: nowrap;
+}
+.ticker-item .star { color: #FCD34D; font-size: 10px; }
+
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  background: var(--off-white);
+  padding: 28px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.trust-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.trust-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trust-logos {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.trust-logo {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--slate);
+  opacity: 0.5;
+  letter-spacing: -0.5px;
+  transition: opacity 0.2s;
+}
+.trust-logo:hover { opacity: 1; }
+
+/* ─── SECTIONS ─── */
+.section { padding: 100px 48px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  display: block;
+}
+.label-blue { color: var(--blue); }
+.label-green { color: var(--green); }
+.label-red { color: #ff8904fa; }
+
+.section-h {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 4vw, 60px);
+  letter-spacing: -2.5px;
+  line-height: 1.02;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.section-p {
+  font-size: 17px;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 480px;
+  font-weight: 400;
+}
+
+/* ─── VIRAL CALLOUT ─── */
+.viral-strip {
+  background: #155dfc;
+  padding: 80px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.viral-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.viral-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.viral-strip .viral-h {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 5vw, 70px);
+  letter-spacing: -3px;
+  line-height: 1.0;
+  color: #fff;
+  margin-bottom: 24px;
+}
+.viral-strip .viral-h em { color: #34D399; font-style: normal; }
+.viral-strip .viral-h s { text-decoration-color: #F87171; color: rgba(255,255,255,0.3); }
+.viral-sub { font-size: 18px; color: rgba(255,255,255,0.5); font-style: italic; margin-bottom: 40px; }
+.viral-strip .btn-big {
+  background: #ff8904fa;
+  color: #fff;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 18px 44px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 40px rgba(220,38,38,0.4);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+}
+.viral-strip .btn-big:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(220,38,38,0.5);
+}
+.viral-strip .btn-big .arrow { font-size: 22px; transition: transform 0.2s; }
+.viral-strip .btn-big:hover .arrow { transform: translateX(4px); }
+
+/* ─── PHASES ─── */
+.phases-bg { background: var(--off-white); }
+.phases-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 60px;
+}
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.phase-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+.phase-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(10,22,40,0.1);
+}
+.phase-card.blue:hover { border-color: var(--blue-light); }
+.phase-card.green:hover { border-color: var(--green-light); }
+.phase-card.red:hover { border-color: var(--red-light); }
+.phase-top-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  width: 40%;
+}
+.phase-card.blue .phase-top-bar { background: var(--blue); }
+.phase-card.green .phase-top-bar { background: var(--green); }
+.phase-card.red .phase-top-bar { background: #ff8904fa; }
+.phase-n {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.phase-card.blue .phase-n { color: var(--blue); }
+.phase-card.green .phase-n { color: var(--green); }
+.phase-card.red .phase-n { color: #ff8904fa; }
+.phase-emoji { font-size: 28px; margin-bottom: 10px; }
+.phase-card h3 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.phase-card p { font-size: 13px; color: var(--slate); line-height: 1.55; }
+
+/* ─── WHY APPLY ─── */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.perks-list { list-style: none; margin-top: 36px; }
+.perks-list li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.perks-list li:last-child { border-bottom: none; }
+.perk-icon-box {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.pb-blue { background: var(--blue-pale); }
+.pb-green { background: var(--green-pale); }
+.pb-red { background: #ff8904fa; }
+.perk-text strong {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.perk-text span { font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+.why-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.stat-card {
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.sc-blue { background: var(--blue); color: #fff; }
+.sc-green { background: var(--green); color: #fff; }
+.sc-red { background: #ff8904fa; color: #fff; }
+.sc-navy { background: #155dfc; color: #fff; }
+.stat-card .s-num {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 52px;
+  letter-spacing: -3px;
+  line-height: 1;
+  display: block;
+}
+.stat-card .s-lbl {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.stat-card .s-emoji {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 48px;
+  opacity: 0.15;
+}
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ─── WHO ─── */
+.who-bg { background: #155dfc; }
+.who-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.who-card {
+  border-radius: 20px;
+  padding: 36px 28px;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  cursor: default;
+}
+.who-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
+  transform: translateY(-4px);
+}
+.who-card-emoji { font-size: 40px; margin-bottom: 20px; }
+.who-card h3 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.who-card p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+.who-card .who-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.wt-blue { background: rgba(59,130,246,0.15); color: #60A5FA; }
+.wt-green { background: rgba(16,185,129,0.15); color: #34D399; }
+.wt-red { background: rgba(239,68,68,0.15); color: #F87171; }
+
+/* ─── TESTIMONIAL / SOCIAL PROOF ─── */
+.proof-section { background: var(--off-white); }
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+.proof-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.proof-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(10,22,40,0.08);
+}
+.proof-stars { color: #FBBF24; font-size: 15px; margin-bottom: 16px; }
+.proof-quote {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.proof-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.proof-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.pa-blue { background: var(--blue-pale); }
+.pa-green { background: var(--green-pale); }
+.pa-red { background: var(--red-pale); }
+.proof-name { font-weight: 700; font-size: 14px; color: var(--ink); }
+.proof-role { font-size: 12px; color: var(--muted); }
+
+/* ─── BIG CTA ─── */
+.final-cta {
+  background: var(--white);
+  padding: 100px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,86,219,0.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.final-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+.final-cta .big-h {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 5.5vw, 76px);
+  letter-spacing: -3px;
+  line-height: 0.98;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.final-cta .big-h .accent-blue { color: var(--blue); }
+.final-cta .big-h .accent-green { color: var(--green); }
+.final-cta .big-h .accent-red { color: #ff8904fa; }
+.final-sub { font-size: 18px; color: var(--slate); margin-bottom: 44px; line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-pair { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-apply-big {
+  background: #ff8904fa;
+  color: #fff;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 18px 44px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 40px rgba(220,38,38,0.35);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+}
+.btn-apply-big:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(220,38,38,0.5);
+}
+.btn-learn {
+  background: var(--blue-pale);
+  color: var(--blue);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 18px 36px;
+  border-radius: 100px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.btn-learn:hover { background: #DBEAFE; }
+.reassure {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.reassure span { display: flex; align-items: center; gap: 5px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #155dfc;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 3px solid var(--blue);
+}
+.footer-left {}
+.footer-brand {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.footer-brand span { color: #60A5FA; }
+footer p { font-size: 13px; color: #ffffff; }
+.footer-flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ─── FADE ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.d1 { transition-delay: 0.1s !important; }
+.d2 { transition-delay: 0.2s !important; }
+.d3 { transition-delay: 0.3s !important; }
+.d4 { transition-delay: 0.4s !important; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .section { padding: 70px 20px; }
+  .hero { padding: 120px 20px 70px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: 52px; letter-spacing: -2px; }
+  .phases-header { grid-template-columns: 1fr; gap: 20px; }
+  .phases-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; gap: 40px; }
+  .who-grid { grid-template-columns: 1fr; }
+  .proof-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr; }
+  footer { padding: 32px 20px; flex-direction: column; text-align: center; }
+  .trust-bar { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Idea<span class="logo-badge">BOX</span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#why">Why apply</a>
+    <a href="#who">Who's it for</a>
+    <a href="#apply" class="nav-apply">Apply Now →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot text-white"></span>
+        Now accepting ideas across Kerala — Apply today
+      </div>
+      <h1>
+        Your idea<br>
+        could be the<br>
+        <span class="">next big</span><br>
+        <span class="">Kerala</span> <span class="">startup.</span>
+      </h1>
+      <p class="hero-sub">"Dream it Do It."</p>
+      <div class="hero-ctas">
+        <a href="/login" target="_blank" class="btn-hero-main">🚀 Submit My Idea Free</a>
+        <a href="/dashboard" target="_blank" class="btn-hero-sec">Track Your Idea →</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-item">
+          <span class="proof-num">14</span>
+          <div class="proof-label">Districts</div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-num">8</span>
+          <div class="proof-label">Growth Phases</div>
+        </div>
+        <!-- <div class="proof-item">
+          <span class="proof-num">₹0</span>
+          <div class="proof-label">To Apply</div>
+        </div> -->
+        <div class="proof-item">
+          <span class="proof-num">∞</span>
+          <div class="proof-label">Potential</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card reveal-right">
+      <div class="hc-title">⚡ What happens after you apply</div>
+      <ul class="hc-steps">
+        <li>
+          <div class="step-icon s-blue">📥</div>
+          <div class="step-text">
+            <strong>Submit your idea</strong>
+            <span>One form. 10 minutes. Done.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-icon s-green">🔍</div>
+          <div class="step-text">
+            <strong>District cluster reviews it</strong>
+            <span>Experts in your region evaluate it.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-icon s-yellow">🧭</div>
+          <div class="step-text">
+            <strong>Get mentored & validated</strong>
+            <span>Real feedback from real industry pros.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-icon s-red">🛠️</div>
+          <div class="step-text">
+            <strong>Build your MVP</strong>
+            <span>Go from idea to prototype with KSUM support.</span>
+          </div>
+        </li>
+      </ul>
+      <div class="hc-footer">🔒 Free. Open to all Keralites. No idea too small.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="star">★</span> Free to apply</span>
+    <span class="ticker-item"><span class="star">★</span> Expert mentors</span>
+    <span class="ticker-item"><span class="star">★</span> Investor access</span>
+    <span class="ticker-item"><span class="star">★</span> Prototype funding</span>
+    <span class="ticker-item"><span class="star">★</span> All 14 districts</span>
+    <span class="ticker-item"><span class="star">★</span> KSUM backed</span>
+    <span class="ticker-item"><span class="star">★</span> Fab Lab access</span>
+    <span class="ticker-item"><span class="star">★</span> Business planning</span>
+    <span class="ticker-item"><span class="star">★</span> Market validation</span>
+    <span class="ticker-item"><span class="star">★</span> No idea too small</span>
+    <!-- dupe -->
+    <span class="ticker-item"><span class="star">★</span> Free to apply</span>
+    <span class="ticker-item"><span class="star">★</span> Expert mentors</span>
+    <span class="ticker-item"><span class="star">★</span> Investor access</span>
+    <span class="ticker-item"><span class="star">★</span> Prototype funding</span>
+    <span class="ticker-item"><span class="star">★</span> All 14 districts</span>
+    <span class="ticker-item"><span class="star">★</span> KSUM backed</span>
+    <span class="ticker-item"><span class="star">★</span> Fab Lab access</span>
+    <span class="ticker-item"><span class="star">★</span> Business planning</span>
+    <span class="ticker-item"><span class="star">★</span> Market validation</span>
+    <span class="ticker-item"><span class="star">★</span> No idea too small</span>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+
+
+<!-- VIRAL CALLOUT -->
+<div class="viral-strip">
+  <div class="viral-inner reveal">
+    <div class="viral-h">
+      Stop letting your<br>
+      <s>best idea</s> collect dust<br>
+      in a <em>Notes app.</em>
+    </div>
+    <p class="viral-sub">Thousands of Kerala's best ideas never got a chance. Idea Box changes that.</p>
+    <a href="#apply" class="btn-big">Drop Your Idea Here <span class="arrow">→</span></a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section phases-bg" id="how">
+  <div class="section-inner">
+    <div class="phases-header">
+      <div class="reveal-left">
+        <span class="label label-blue">The Journey</span>
+        <h2 class="section-h">Idea to startup<br>in 8 phases.</h2>
+      </div>
+      <div class="reveal-right">
+        <p class="section-p">A structured roadmap used by Kerala's best innovators. Each phase builds on the last — from raw concept to market-ready prototype. No fluff. Pure progress.</p>
+      </div>
+    </div>
+    <div class="phases-grid">
+      <div class="phase-card blue reveal d1">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase 0</div>
+        <div class="phase-emoji">📥</div>
+        <h3>Screening & Selection</h3>
+        <p>Submit. Get evaluated on innovation, market potential and feasibility by experts.</p>
+      </div>
+      <div class="phase-card blue reveal d2">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase I</div>
+        <div class="phase-emoji">🎯</div>
+        <h3>Problem Canvas</h3>
+        <p>Define your problem sharply. Map your solution. No vague, hand-wavy pitches allowed.</p>
+      </div>
+      <div class="phase-card blue reveal d3">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase II</div>
+        <div class="phase-emoji">📈</div>
+        <h3>Market Analysis</h3>
+        <p>Know your market cold — size, trends, demand, opportunity. Real research, real answers.</p>
+      </div>
+      <div class="phase-card blue reveal d4">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase III</div>
+        <div class="phase-emoji">👤</div>
+        <h3>Customer Profiling</h3>
+        <p>Build deep profiles of exactly who you're solving for. Names, pain points, motivations.</p>
+      </div>
+      <div class="phase-card blue reveal d1">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase IV</div>
+        <div class="phase-emoji">⚔️</div>
+        <h3>Competitor Analysis</h3>
+        <p>Find your edge. Understand who you're up against. Build your differentiation strategy.</p>
+      </div>
+      <div class="phase-card blue reveal d2">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase V</div>
+        <div class="phase-emoji">📋</div>
+        <h3>Business Plan</h3>
+        <p>Revenue model, operations, financial projections — a real plan for a real business.</p>
+      </div>
+      <div class="phase-card blue reveal d3">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase VI</div>
+        <div class="phase-emoji">⚙️</div>
+        <h3>Prototype Plan</h3>
+        <p>Tech specs, timelines, resources. Blueprint your MVP with expert guidance.</p>
+      </div>
+      <div class="phase-card blue reveal d4">
+        <div class="phase-top-bar"></div>
+        <div class="phase-n">Phase VII</div>
+        <div class="phase-emoji">🤝</div>
+        <h3>Connect & Launch</h3>
+        <p>Investors, industry leaders, Fab Labs, grants — your entire ecosystem unlocks here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY APPLY -->
+<section class="section" id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="reveal-left">
+        <span class="label label-green">Why Idea Box</span>
+        <h2 class="section-h">Everything a great<br>startup needs.<br>Already built for you.</h2>
+        <ul class="perks-list">
+          <li>
+            <div class="perk-icon-box pb-blue">🧠</div>
+            <div class="perk-text">
+              <strong>Industry Mentors Who've Done It</strong>
+              <span>Get paired with real entrepreneurs and sector experts, not just advisors.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon-box pb-green">💰</div>
+            <div class="perk-text">
+              <strong>Funding — Grants, Angels, VCs</strong>
+              <span>Access KSUM innovation grants, angel networks, and venture capital connections.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon-box pb-red">🏭</div>
+            <div class="perk-text">
+              <strong>Fab Lab — Build Your Prototype</strong>
+              <span>World-class fabrication labs to bring your idea into physical reality.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon-box pb-blue">🏢</div>
+            <div class="perk-text">
+              <strong>Incubation & Workspace Access</strong>
+              <span>Top ideas graduate to co-working spaces and KSUM's full incubation ecosystem.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon-box pb-green">🌐</div>
+            <div class="perk-text">
+              <strong>State-wide Network of Innovators</strong>
+              <span>Connect with the best minds from all 14 Kerala clusters. Your people are here.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual reveal-right">
+        <div class="stat-card sc-blue">
+          <span class="s-num">14</span>
+          <div class="s-lbl">Cluster districts evaluating ideas</div>
+          <span class="s-emoji">🗺️</span>
+        </div>
+        <div class="stat-row">
+
+          <div class="stat-card sc-red">
+            <span class="s-num">8</span>
+            <div class="s-lbl">Guided phases</div>
+            <span class="s-emoji">🚀</span>
+          </div>
+          <div class="stat-card " style="background-color:#F4C430">
+            <span class="s-num">FFS</span>
+            <div class="s-lbl">Fail Fast or Succeed</div>
+            <span class="s-emoji">✅</span>
+          </div>
+        </div>
+        <div class="stat-card sc-green" >
+          <span class="s-num">MVP</span>
+          <div class="s-lbl">Your idea becomes a real, testable product</div>
+          <span class="s-emoji">💡</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="section who-bg" id="who">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <span class="label label-red" style="display:block; text-align:center;">Who Should Apply</span>
+      <h2 class="section-h" style="text-align:center; max-width: 600px; margin: 0 auto 16px; color:white; ">If you've ever thought<br><em style="font-style:normal;">"someone should build this"</em></h2>
+      <p class="section-p" style="text-align:center; max-width:520px; margin:0 auto; color:white;">That someone is you. Idea Box is for every Keralite — regardless of age, background, or experience.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal d1" style="background: var(--blue-pale); border-color: rgba(26,86,219,0.15);">
+        <div class="who-card-emoji">🎓</div>
+        <h3 style="color:#155dfc;">Students & Fresh Grads</h3>
+        <p style="color:var(--slate);">You spotted a problem no one else has. You have energy, curiosity, and zero fear. That's the perfect founder profile.</p>
+        <span class="who-tag wt-blue">For College Students</span>
+      </div>
+      <div class="who-card reveal d2" style="background: var(--green-pale); border-color: rgba(5,150,105,0.15);">
+        <div class="who-card-emoji">💼</div>
+        <h3 style="color:#155dfc;">Working Professionals</h3>
+        <p style="color:var(--slate);">You've seen the gaps in your industry up close. Now's the time to do something about it with the structure to back you up.</p>
+        <span class="who-tag wt-green">For Professionals</span>
+      </div>
+      <div class="who-card reveal d3" style="background: var(--red-pale); border-color: rgba(220,38,38,0.15);">
+        <div class="who-card-emoji">🔬</div>
+        <h3 style="color:#155dfc;">Researchers & Innovators</h3>
+        <p style="color:var(--slate);">Your research belongs in the market, not just in journals. Idea Box bridges the gap between breakthrough and business.</p>
+        <span class="who-tag wt-red">For Researchers</span>
+      </div>
+      <div class="who-card reveal d1"  style="background: var(--blue-pale); border-color: rgba(26,86,219,0.15);">
+        <div class="who-card-emoji">🌾</div>
+        <h3 style="color:#155dfc;">Rural Innovators</h3>
+        <p style="color:var(--slate);">Kerala's best ideas aren't only in cities. Every district has a cluster. Your idea gets the same platform, wherever you are.</p>
+        <span class="who-tag" style="background:rgba(10,22,40,0.07); color:var(--slate);">All 14 Districts</span>
+      </div>
+      <div class="who-card reveal d2" style="background: var(--blue-pale); border-color: rgba(26,86,219,0.15);">
+        <div class="who-card-emoji">👩‍💻</div>
+        <h3 style="color:#155dfc;">IEDC Network</h3>
+        <p style="color:var(--slate);">You've already validated that you can build under pressure. Now build something that lasts with full KSUM backing.</p>
+        <span class="who-tag wt-blue">IEDC Network</span>
+      </div>
+      <div class="who-card reveal d3" style="background: var(--green-pale); border-color: rgba(5,150,105,0.15);">
+        <div class="who-card-emoji">🏠</div>
+        <h3 style="color:#155dfc;">Anyone in Kerala</h3>
+        <p style="color:var(--slate);">Homemaker, retired professional, first-time entrepreneur — if you have an idea that solves a real problem, this is for you.</p>
+        <span class="who-tag wt-green">Open to All</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="apply">
+  <div class="final-inner reveal">
+    <h2 class="big-h">
+      Kerala's next<br>
+      <span class="accent-blue">unicorn</span> starts<br>
+      with one <span class="accent-red">idea.</span><br>
+      <span class="accent-green">Yours.</span>
+    </h2>
+    <p class="final-sub">Free to apply. Open to every Keralite. Backed by the India's most powerful startup ecosystem. What are you waiting for?</p>
+    <div class="cta-pair">
+      <a href="/login" target="_blank" class="btn-apply-big">🚀 Submit My Idea — It's Free</a>
+      <a href="/dashboard" target="_blank" class="btn-learn">Track Your Idea →</a>
+    </div>
+    <div class="reassure">
+      <span>✅ No application fee</span>
+      <span>🔒 Secure submission</span>
+      <span>⚡ Decision within weeks</span>
+      <span>🇮🇳 Open to all Keralites</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-brand">Kerala Startup Mission</div>
+    <p class="text-white">G3 B Thejaswini, Technopark, Thiruvananthapuram</p>
+  </div>
+  
+  <p>© 2026 Kerala Startup Mission. All rights reserved.</p>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 7 + 'px';
+  cursor.style.top = e.clientY - 7 + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(3)'; cursor.style.background = '#ff8904fa'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursor.style.background = '#ff8904fa'; });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

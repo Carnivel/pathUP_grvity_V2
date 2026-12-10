@@ -1,0 +1,644 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script nonce="x5cNcwg5WeybT3KpEeCS" async src="https://www.googletagmanager.com/gtag/js?id=G-JRH4QC3DGY"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-JRH4QC3DGY');
+    </script>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home Page - MoE, National Institutional Ranking Framework (NIRF)</title>
+    <link rel="icon" type="image/x-icon" href="/Images/favicon.ico">
+    <link href="/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+
+    <link href="/Content/Site.css" rel="stylesheet" />
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/js/modernizr.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/js/jquery-min.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/js/jquery-migrate-3.4.1.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" src="../../js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div id="header">
+    <div class="topbar">
+        <div class="container">
+            <div class="topLinks">
+                <div id="google_translate_element"
+                     style="position:absolute; left:-9999px; top:0;">
+                </div>
+                <ul class="portalLinks">
+
+                    <li>
+                        <a href="/"
+                           class="topHome"
+                           aria-label="Home">
+                            <i class="fa fa-home" aria-hidden="true"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <!-- Skip to Main Content -->
+                        <a href="#main-content" class="topHome">
+                            <i class="fa fa-arrow-down" aria-hidden="true"></i>
+                            Skip to Main Content
+                        </a>
+                    </li>
+                    <li>
+                        <!-- Skip to Navigation -->
+                        <a href="#main-navigation" class="topHome">
+                            <i class="fa fa-arrow-down" aria-hidden="true"></i>
+                            Skip to Navigation
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/Home/ScreenReader"
+                           class="topHome"
+                           aria-label="Screen Reader Access">
+                            <i class="fa fa-volume-up" aria-hidden="true"></i>
+                            Screen Reader
+                        </a>
+                    </li>
+                    <li class="text-size-menu">
+                        <span class="text-size-label">Text Size:</span>
+
+                        <button type="button"
+                                class="text-size-btn"
+                                data-text-size="decrease"
+                                aria-label="Decrease text size">
+                            A-
+                        </button>
+
+                        <button type="button"
+                                class="text-size-btn active"
+                                data-text-size="reset"
+                                aria-label="Reset text size to default"
+                                aria-pressed="true">
+                            A
+                        </button>
+
+                        <button type="button"
+                                class="text-size-btn"
+                                data-text-size="increase"
+                                aria-label="Increase text size"
+                                aria-pressed="false">
+                            A+
+                        </button>
+                    </li>
+                    <li class="language-menu">
+                        <select id="siteLanguage"
+                                class="site-language-select"
+                                aria-label="Select language">
+                            <option value="en" selected>English</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </li>
+                    <li>
+                        <button type="button"
+                                class="utility-btn"
+                                id="btnOpenSearch"
+                                aria-label="Open Search"
+                                aria-expanded="false"
+                                aria-controls="siteSearchBox">
+
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                            Search
+                        </button>
+
+
+                    </li>
+                    <li><a href="/Home/GalleryView"><span class="userProfile sprite"></span>Gallery</a></li>
+                    <li><a href="/Home/Sitemap"><span class="siteMaping sprite"></span>Sitemap</a></li>
+                    
+
+                    <li><a href="/Home/Contact"><span class="siteMaping sprite"></span>Contact</a></li>
+                    <li><a href="/Home/Archives"><span class="siteMaping sprite"></span>Archives</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+    <div class="site-search-bar" id="siteSearchBox" hidden>
+        <div class="container">
+            <form action="/Home/Search" method="get" role="search">
+                <label for="siteSearchInput" class="sr-only">Search this website</label>
+                <input type="search"
+                       id="siteSearchInput"
+                       name="q"
+                       maxlength="200"
+                       placeholder="Enter search keyword"
+                       required>
+                <button type="submit" class="ssb-submit">Search</button>
+                <button type="button" class="ssb-close" id="btnCloseSearch">Close</button>
+            </form>
+        </div>
+    </div>
+    <div class="logobar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-sm-2 col-3">
+                    <!-- Start Logo -->
+                    <div class="emblem">
+                        <img src="/Images/emblem.png" width="65" height="104" alt="Government of India" title="Government of India" />
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-7 col-6 text-center">
+                    <div class="logoText">
+                        National Institutional Ranking Framework<br />
+                        <span class="logoTextSubTitle">Ministry of Education</span><br />
+                        <span class="logoTextSmall">Government of India</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-3 col-3">
+                    <h1 id="logo" title="MoE, National Institutional Ranking Framework (NIRF), Government of India">
+                        <a href="/Home" title="MoE, National Institutional Ranking Framework (NIRF),  Government of India">
+                            <img src="/Images/main-logo.png" width="154" height="104" alt="MoE, National Institutional Ranking Framework (NIRF),  Government of India" title="MoE, National Institutional Ranking Framework (NIRF),  Government of India">
+                        </a>
+
+                    </h1>
+                </div>
+                <!-- End Logo -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <div class="container" id="main-navigation">
+                    <ul class="navbar-nav place-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/Home/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/About">About NIRF</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Parameter">Parameters</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Documents">Documents</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Ranking
+                            </a>
+                            <ul class="dropdown-menu">
+                                
+                                
+                                <li><a class="dropdown-item" href="/Rankings/2025/Ranking.html">2025</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2024/Ranking.html">2024</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2023/Ranking.html">2023</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2022/Ranking.html">2022</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2021/Ranking.html">2021</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2020/Ranking2020.html">2020</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2019/Ranking2019.html">2019</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2018/Ranking2018.html">2018</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2017/Ranking2017.html">2017</a></li>
+                                <li><a class="dropdown-item" href="/Rankings/2016/Ranking2016.html">2016</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Advertisement">Notification/Advt</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Faqs">FAQS</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/Contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+</div> 
+    <div class="">
+        
+
+<script nonce="x5cNcwg5WeybT3KpEeCS" src="/js/Homejs.js"></script>
+
+<script nonce="x5cNcwg5WeybT3KpEeCS">
+    $('#myModal').modal('show')
+</script>
+
+
+
+<div id="wrapper">
+    <!-- Start Header -->
+    <!-- End Header -->
+    <!-- Start Banner -->
+    <div id="banner">
+        <div class="indexBanner">
+            <div class="sliderBanner owlCarousel">
+
+
+                <div id="s7" class="item">
+                    <img src="/rankings/2025/ranking_text.png" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+
+                            <div class="owl-dot active"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div id="s1" class="item">
+                    <img src="/Images/banner-3.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+
+                            <div class="owl-dot active"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">
+                        National Institutional
+                        <br />
+                        Ranking Framework (NIRF)
+                    </div>
+                </div>
+                <div id="s2" class="item">
+                    <img src="/images/banner.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+                            <div class="owl-dot"><a href="#s1">1</a></div>
+                            <div class="owl-dot active"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">
+                        Teaching Learning
+                        <br />
+                        and Resources
+                    </div>
+                </div>
+                <div id="s3" class="item">
+                    <img src="/images/banner-1.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+                            <div class="owl-dot"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot active"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">
+                        Research
+                        <br />
+                        and Professional Practice
+                    </div>
+                </div>
+                <div id="s4" class="item">
+                    <img src="/images/banner-2.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+                            <div class="owl-dot"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot active"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">
+                        Graduation<br />
+                        Outcome
+                    </div>
+                </div>
+                <div id="s5" class="item">
+                    <img src="/images/banner-5.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+                            <div class="owl-dot"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot active"><a href="#s5">5</a></div>
+                            <div class="owl-dot"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">
+                        Outreach
+                        <br />
+                        and Inclusivity
+                    </div>
+                </div>
+                <div id="s6" class="item">
+                    <img src="/images/banner-4.jpg" alt="Banner" title="Banner">
+                    <div class="owl-controls noScript">
+                        <div class="owl-dots">
+                            <div class="owl-dot"><a href="#s1">1</a></div>
+                            <div class="owl-dot"><a href="#s2">2</a></div>
+                            <div class="owl-dot"><a href="#s3">3</a></div>
+                            <div class="owl-dot"><a href="#s4">4</a></div>
+                            <div class="owl-dot"><a href="#s5">5</a></div>
+                            <div class="owl-dot active"><a href="#s6">6</a></div>
+                        </div>
+                    </div>
+                    <div class="bannerCaption">Perception</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Banner -->
+    <!-- Start Content -->
+    <div class="middleContent">
+        <div class="content">
+
+            <div class="middleAboutSection" id="main-content">
+                <p align="center">
+
+                <p align="center">
+                    <!--<h2 style="padding-bottom:0px"> <a href="https://login.nirfindia.org/Grievance" id="arankinhresult"><font color="blue"><strong>India Rankings 2025: Feedback portal is now open.</strong></font></a>
+                    </h2>-->
+                    <!--<h2 style="padding-bottom:0px"><font color="red"><strong>India Rankings 2024 will be released on 12th August 2024 at 3 pm.</strong></font>
+                    </h2>
+                    <h2 style="padding-bottom:0px"><a href="https://webcast.gov.in/moe/" target="_blank"><font color="blue"><strong>Live Webcast: https://webcast.gov.in/moe/</strong></font></a>
+                    </h2>-->
+
+
+                </p>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="title">
+                            <h2>About NIRF</h2>
+                            <span class="childIcon sprite"></span>
+                        </div>
+                        <p>
+                            The National Institutional Ranking Framework (NIRF) has been accepted by the MoE and launched by Honourable Minister for Education on 29th September 2015.
+                            This framework outlines a methodology to rank institutions across the country. <span class="viewMore"><a href="../../Home/About">Read More</a></span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="middleParameterSection">
+                <div class="parameters">
+                    <div class="">
+                        <div class="title">
+                            <h2>Parameters</h2>
+                            <span class="childIcon sprite"></span>
+                        </div>
+                        <ul class="parametersBlock">
+                            <li class="box">
+                                <a href="javascript:void(0)" class="icon circle" title="Teaching Learning &amp; Resources"><span class="teachingLearningResources sprite"></span></a>
+                                <h3>
+                                    <a href="javascript:void(0)" title="Teaching Learning &amp; Resources">
+                                        Teaching Learning
+                                        <br />
+                                        &amp; Resources
+                                    </a>
+                                </h3>
+                                <p>These parameters are related to the core activities of any place of learning...</p>
+                            </li>
+                            <li class="box">
+                                <a href="javascript:void(0)" class="icon circle" title="Research Professional Practice"><span class="researchProfessionalPractice sprite"></span></a>
+                                <h3>
+                                    <a href="javascript:void(0)" title="Research Professional Practice">
+                                        Research and Professional
+                                        <br />
+                                        Practice
+                                    </a>
+                                </h3>
+                                <p>Excellence in teaching and learning is closely associated with the scholarship...</p>
+                            </li>
+                            <li class="box">
+                                <a href="javascript:void(0)" class="icon circle" title="Graduation Outcome"><span class="graduationOutcome sprite"></span></a>
+                                <h3>
+                                    <a href="javascript:void(0)" title="Graduation Outcome">
+                                        Graduation<br />
+                                        Outcome
+                                    </a>
+                                </h3>
+                                <p>This parameter forms the ultimate test of the effectiveness of the core teaching/learning...</p>
+                            </li>
+                            <li class="box">
+                                <a href="javascript:void(0)" class="icon circle" title="Outreach"><span class="outreach sprite"></span></a>
+                                <h3><a href="javascript:void(0)" title="Outreach">Outreach & Inclusivity</a></h3>
+                                <p>The Ranking framework lays special emphasis on representation of women...</p>
+                            </li>
+                            <li class="box last">
+                                <a href="javascript:void(0)" class="icon circle" title="Perception"><span class="perception sprite"></span></a>
+                                <h3><a href="javascript:void(0)" title="Perception">Perception</a></h3>
+                                <p>The ranking methodology gives a significant importance to the perception of the institution...</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+        <hr />
+        
+
+<footer>
+    <!-- Start Footer -->
+    <div id="footer">
+        <ul class="portalLinks">
+            <li><a href="/">Home</a></li>
+            <li><a href="/Home/About">About NIRF</a></li>
+            <li><a href="/Home/Parameter">Parameters</a></li>
+            <li><a href="/Home/Documents">Documents</a></li>
+
+            
+            <li><a href="/Home/Advertisement">Notification/Advt</a></li>
+            
+            <li><a href="/Home/Contact">Contact</a></li>
+
+        </ul>
+
+        
+        <div class="copyright">
+            <div class="copyright-content">
+                <span>
+                    Copyright © 2023&nbsp; Website Managed and Maintained by
+                    <img src="/images/inflibnet.png"
+                         alt="INFLIBNET"
+                         class="inflibnet-logo" />
+                    INFLIBNET CENTRE, INFOCITY, GANDHINAGAR-382 007, GUJARAT, INDIA.
+                </span>
+            </div>
+        </div>
+    </div>
+
+  
+
+    <!-- End Footer -->
+</footer>
+
+
+        <a href="#top" title="Back to Top" id="backtotop" style="display: none;">Back to Top</a>
+    </div>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/js/functions.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/js/general.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/dist/js/bootstrap.bundle.min.js"></script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS" type="text/javascript" src="/Scripts/accessibility.js"></script>
+
+    <script nonce="x5cNcwg5WeybT3KpEeCS">
+        // Hide Google's banner and page offset
+        (function () {
+            var style = document.createElement('style');
+            var nonce = document.currentScript && document.currentScript.nonce;
+            if (nonce) style.setAttribute('nonce', nonce);
+
+            style.textContent =
+                'iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,' +
+                'iframe.goog-te-banner-frame { display: none !important; }' +
+                'html, body { top: 0 !important; margin-top: 0 !important; }' +
+                '#goog-gt-tt, .goog-tooltip { display: none !important; }' +
+                '.goog-text-highlight { background: none !important; box-shadow: none !important; }';
+
+            document.head.appendChild(style);
+        })();
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        // Cookie format is /en/hi ; no cookie means English
+        function getCurrentLanguage() {
+            var value = getCookie('googtrans');
+            if (!value) return 'en';
+            return value.split('/')[2] || 'en';
+        }
+        function setLanguage(language) {
+            var expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            var parts = location.hostname.split('.');
+            var domains = [''];            // host-only cookie (no domain attribute)
+
+            // www.nirfindia.org -> www.nirfindia.org, .www.nirfindia.org, nirfindia.org, .nirfindia.org
+            for (var i = 0; i < parts.length - 1; i++) {
+                var d = parts.slice(i).join('.');
+                domains.push(d, '.' + d);
+            }
+
+            // Always remove every variant first
+            domains.forEach(function (d) {
+                var domainPart = d ? '; domain=' + d : '';
+                document.cookie = 'googtrans=; ' + expired + '; path=/' + domainPart;
+            });
+
+            // Then set the new one if not English
+            if (language !== 'en') {
+                document.cookie = 'googtrans=/en/' + language + '; path=/; SameSite=Lax';
+            }
+
+            location.reload();
+        }
+        //function setLanguage(language) {
+        //    var host = location.hostname;
+        //    var expired = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+
+        //    if (language === 'en') {
+        //        document.cookie = 'googtrans=; ' + expired + '; path=/';
+        //        document.cookie = 'googtrans=; ' + expired + '; path=/; domain=' + host;
+        //        document.cookie = 'googtrans=; ' + expired + '; path=/; domain=.' + host;
+        //    } else {
+        //        var value = '/en/' + language;
+        //        document.cookie = 'googtrans=' + value + '; path=/';
+        //        document.cookie = 'googtrans=' + value + '; path=/; domain=' + host;
+        //    }
+
+        //    location.reload();
+        //}
+
+        function initLanguageSelect() {
+            var select = document.getElementById('siteLanguage');
+            if (!select) return;
+
+            select.value = getCurrentLanguage();
+
+            select.addEventListener('change', function () {
+                setLanguage(this.value);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLanguageSelect);
+        } else {
+            initLanguageSelect();
+        }
+
+
+
+    </script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS">
+        (function () {
+            var openBtn = document.getElementById('btnOpenSearch');
+            var closeBtn = document.getElementById('btnCloseSearch');
+            var box = document.getElementById('siteSearchBox');
+            var input = document.getElementById('siteSearchInput');
+            if (!openBtn || !box) return;
+
+            function openSearch() {
+                box.hidden = false;
+                openBtn.setAttribute('aria-expanded', 'true');
+                if (input) input.focus();
+            }
+            function closeSearch() {
+                box.hidden = true;
+                openBtn.setAttribute('aria-expanded', 'false');
+                openBtn.focus();
+            }
+
+            openBtn.addEventListener('click', function () {
+                box.hidden ? openSearch() : closeSearch();
+            });
+            if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !box.hidden) closeSearch();
+            });
+        })();
+       
+
+    </script>
+    <script nonce="x5cNcwg5WeybT3KpEeCS"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <div id="google_translate_element" style="display:none;"></div>
+</body>
+</html>

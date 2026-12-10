@@ -1,0 +1,4 @@
+Metric,Classification,Source from DPR,Exact locator,Use
+"Earned revenue, operating profit, economic profit, peak gap",Derived calculation,11_Financial_Workbook/PathUp_Five_Year_Financial_Model.xlsx,"Scenario_Comparison!C5:F5, C8:F9, C14:F14",Approved four scenarios in worksheet column order; loss signs retained
+Capacity and recovery,Derived calculation,11_Financial_Workbook/PathUp_Five_Year_Financial_Model.xlsx,"Scenario_Comparison!D17:D18, E19:E21; Unit_Economics_BE!B24","Base slots versus break-even; upside monthly profit, OCF and recovery distinct"
+Underlying export,Derived calculation,11_Financial_Workbook/Financial_Model_Scenario_Outputs.csv,Four scenario rows,See A8_1_Financial_Reconciliation.csv for 16 comparisons

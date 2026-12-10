@@ -1,5 +1,7 @@
 # PathUp DPR Programme — Task Assignments & Ownership (13 Major Phases)
 
+H3 is founder-approved with documented limitations (DEC-0030). A8 is in progress. A8.1 manuscripts DEL-02 and DEL-03 are ready with limitations for founder review. A8.2 requires separate authorisation. H4, H5 and independent A7 remain pending.
+
 ## 1. Agent Phase Ownership
 
 ### Antigravity + Hydrogen (Execution, Financial Workbook, Production & QA)
@@ -16,12 +18,12 @@
 - **A3:** Competitor intelligence, customer research synthesis, business model evaluation, and GTM strategy *(Secondary research approved with documented limitations; primary customer validation pending)*.
 - **A4:** Educational data intelligence strategy, PathUp Intelligence assessment, technology and operations feasibility *(Approved with documented limitations; operational measurement gaps preserved)*.
 - **A5:** Regulatory compliance, financial benchmark, and funding research *(Approved with documented limitations; complete — do not repeat)*.
-- **A6:** Strategic feasibility, financial modelling methodology (`09_Financial_Specification/`), risk register, and implementation strategy, ensuring approved findings and model specifications provide sufficient inputs for all 14 reports *(Ready with limitations; founder review pending)*.
+- **A6:** Strategic feasibility, financial modelling methodology (`09_Financial_Specification/`), risk register, and implementation strategy, ensuring approved findings and model specifications provide sufficient inputs for all 14 reports *(Approved with documented limitations)*.
 - **A8:** Intellectual authoring of all 14 reports, handbook/presentation narratives, evidence references, and visual specifications (`13_DPR_Drafts/` / `10_Approved_Content/`, executing after H3 and before H4 in controlled document-by-document batches without independently inventing new financial assumptions or unsupported findings).
 - **A7:** Independent final substantive DPR audit of the entire 23-deliverable library and financial workbook prior to founder release approval (conducted by Astra in a separate chat from A8).
 
 ### Approved Remaining Execution Order
-1. **A6** — Strategic and financial feasibility — Astra *(Ready with limitations; founder review pending)*.
+1. **A6** — Strategic and financial feasibility — Astra *(Approved with documented limitations)*.
 2. **H3** — Five-year financial workbook — Hydrogen.
 3. **A8** — Intellectual authoring of all 14 reports & narratives (controlled batches) — Astra.
 4. **H4** — Design system, visual assets & document production (controlled batches) — Hydrogen.

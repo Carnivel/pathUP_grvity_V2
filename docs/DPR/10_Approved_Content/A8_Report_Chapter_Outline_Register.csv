@@ -1,0 +1,95 @@
+Report,Chapter,Title,Decision or content,Subject,Evidence gap
+DEL-01,1,Decision brief,Establish the decision between a private pilot and public release,Master DPR,Founder actuals and release gates
+DEL-01,2,Operating baseline,Separate local acceptance from public service evidence,Master DPR,Founder actuals and release gates
+DEL-01,3,Families and buying mandates,Integrate DEL-02 and DEL-03 without aggregating populations,Master DPR,Founder actuals and release gates
+DEL-01,4,Commercial design,"Connect payer, unit sold, delivery and collection",Master DPR,Founder actuals and release gates
+DEL-01,5,Service design,"Trace source rights, review and operational dependencies",Master DPR,Founder actuals and release gates
+DEL-01,6,Capital and capacity,"Compare four H3 cases, reserve and service constraints",Master DPR,Founder actuals and release gates
+DEL-01,7,Founder decision,"Assign gates, exceptions and evidence owners",Master DPR,Founder actuals and release gates
+DEL-02,1,The national baseline,A family chooses a programme at a campus under a particular admission route.,Industry and market,Eligible buying mandates
+DEL-02,2,Who reaches the decision window,A school partner could put one comparison in front of an eligible class.,Industry and market,Eligible buying mandates
+DEL-02,3,Kerala and the university catchment,Begin at the boundary of Calicut’s directory.,Industry and market,Eligible buying mandates
+DEL-02,4,Karnataka and campus identity,The technical pilot provides a starting point for timing an amendment.,Industry and market,Eligible buying mandates
+DEL-02,5,Tamil Nadu and parallel routes,A TNEA applicant needs a dated round and seat pool.,Industry and market,Eligible buying mandates
+DEL-02,6,Geographic opportunity and admission stages,"Give each candidate catchment the same proposed test across a source amendment, a family choosing two offerings and an independent purchasing decision.",Industry and market,Eligible buying mandates
+DEL-02,7,Affordability and family decision quality,Hypothetical example.,Industry and market,Eligible buying mandates
+DEL-02,8,From campus to purchasing mandate,Treat a college as a possible beneficiary of a placement.,Industry and market,Eligible buying mandates
+DEL-02,9,Conditional sizing and delivery capacity,Eligible independent mandates and evidenced annual net spend are the starting inputs for a monetary estimate.,Industry and market,Eligible buying mandates
+DEL-02,10,Primary research and the selection decision,Select engineering and general-degree tasks before recruitment.,Industry and market,Eligible buying mandates
+DEL-03,1,The decision and its substitutes,Competition changes during one admission season.,Competitive intelligence,Preference against alternatives
+DEL-03,2,Shiksha and national comparison tools,Start with a pair already handled well by Shiksha.,Competitive intelligence,Preference against alternatives
+DEL-03,3,Collegedunia and the institutional advertiser,"A banner, microsite and enquiry campaign serve different procurement briefs.",Competitive intelligence,Preference against alternatives
+DEL-03,4,Careers360 and paid guidance,A predictor converts historical admissions evidence into guidance.,Competitive intelligence,Preference against alternatives
+DEL-03,5,CollegeDekho and assisted applications,An assisted journey can reduce the actions between exploration and application.,Competitive intelligence,Preference against alternatives
+DEL-03,6,Knwdle and regional alternatives,Knwdle directly contests the proposed primary-source proposition.,Competitive intelligence,Preference against alternatives
+DEL-03,7,Public authorities and human advice,For someone already inside a route the official service may finish the task most directly.,Competitive intelligence,Preference against alternatives
+DEL-03,8,Revenue models and editorial trust,"When a fee source also buys a profile, an editorial correction can become a commercial dispute.",Competitive intelligence,Preference against alternatives
+DEL-03,9,Shiksha’s financial performance and search exposure,"Annual recognised revenue, billings and operating cash can move differently.",Competitive intelligence,Preference against alternatives
+DEL-03,10,Positioning and barriers to replication,Use decision stage and authority for the answer as the two dimensions of positioning.,Competitive intelligence,Preference against alternatives
+DEL-03,11,SWOT and the validation decision,Deliberately include a case where the competing service wins.,Competitive intelligence,Preference against alternatives
+DEL-04,1,Institutional job,"Identify beneficiary, budget holder and prior spend",Business model,Collected renewal
+DEL-04,2,Service scope,"Define one campus, four weeks and delivery obligations",Business model,Collected renewal
+DEL-04,3,Price test,Hold scope fixed across independent mandates,Business model,Collected renewal
+DEL-04,4,Contribution,"Reconcile net price, credits, fulfilment and founder time",Business model,Collected renewal
+DEL-04,5,Renewal,"Track signed, paid and repeated cohorts",Business model,Collected renewal
+DEL-04,6,Commercial decision,Define withdrawal and expansion triggers,Business model,Collected renewal
+DEL-05,1,Decision journeys,Map source discovery to official action,Marketing and GTM,Partner access and realized CAC
+DEL-05,2,Reachable segments,Match school access to supported routes,Marketing and GTM,Partner access and realized CAC
+DEL-05,3,Channel experiments,Compare search and permissioned introductions,Marketing and GTM,Partner access and realized CAC
+DEL-05,4,Institutional sales,Track mandates to purchase and collection,Marketing and GTM,Partner access and realized CAC
+DEL-05,5,Seasonality,Distinguish admission deadlines from off-season use,Marketing and GTM,Partner access and realized CAC
+DEL-05,6,Channel review,Compare cost per successful task and collected contribution,Marketing and GTM,Partner access and realized CAC
+DEL-06,1,System boundary,Separate Core and supporting tools from proposed services,Technical architecture,Production load and recovery
+DEL-06,2,Release architecture,Trace reviewed catalogue to public release,Technical architecture,Production load and recovery
+DEL-06,3,Persistence,"Explain identity, effective dates and rollback",Technical architecture,Production load and recovery
+DEL-06,4,Performance,Locate test environment and measured bottlenecks,Technical architecture,Production load and recovery
+DEL-06,5,Hosting and recovery,Compare failure isolation and recovery rehearsal,Technical architecture,Production load and recovery
+DEL-06,6,Qualification gate,"Specify load, access and restore evidence",Technical architecture,Production load and recovery
+DEL-07,1,Authority by field,"Select issuer for fee, eligibility and accreditation",Intelligence and educational data,Blind accuracy and maintenance time
+DEL-07,2,Reuse rights,Identify permissions and unresolved restrictions,Intelligence and educational data,Blind accuracy and maintenance time
+DEL-07,3,Extraction,Compare deterministic rules with offline pilot evidence,Intelligence and educational data,Blind accuracy and maintenance time
+DEL-07,4,Human verification,Design duplicate checks and adjudication,Intelligence and educational data,Blind accuracy and maintenance time
+DEL-07,5,Catalogue governance,"Version amendments, publication and correction",Intelligence and educational data,Blind accuracy and maintenance time
+DEL-07,6,Scale gate,Cost accepted fields and next-cycle maintenance,Intelligence and educational data,Blind accuracy and maintenance time
+DEL-08,1,Service obligations,Define work due before and after publication,Operations and HR,Actual offers and founder time
+DEL-08,2,Work measurement,"Time acquisition, review, amendments and failures",Operations and HR,Actual offers and founder time
+DEL-08,3,Roles,"Allocate editor, reviewer and escalation authority",Operations and HR,Actual offers and founder time
+DEL-08,4,Staffing scenarios,Match workload with funded availability,Operations and HR,Actual offers and founder time
+DEL-08,5,Vendors,"Assess continuity, access and replacement",Operations and HR,Actual offers and founder time
+DEL-08,6,Execution gate,Prioritise work under seasonal congestion,Operations and HR,Actual offers and founder time
+DEL-09,1,Data flows,"Identify collection purpose, retention and third parties",Legal and regulatory,Effective settings and legal/CA opinion
+DEL-09,2,Children and consent,Map access decisions for minors to professional review,Legal and regulatory,Effective settings and legal/CA opinion
+DEL-09,3,Advertising,Protect editorial independence and sponsorship disclosure,Legal and regulatory,Effective settings and legal/CA opinion
+DEL-09,4,Rights and software,Review reuse permissions and licences by asset,Legal and regulatory,Effective settings and legal/CA opinion
+DEL-09,5,Entity and tax,Document founder facts and unresolved treatment,Legal and regulatory,Effective settings and legal/CA opinion
+DEL-09,6,Incident controls,"Assign evidence, escalation and release holds",Legal and regulatory,Effective settings and legal/CA opinion
+DEL-10,1,Opening position,Reconcile unknown actuals and synthetic starting values,Financial feasibility,Opening balances and actual tax
+DEL-10,2,Revenue recognition,Trace a 28-day cohort from bill to cash,Financial feasibility,Opening balances and actual tax
+DEL-10,3,Cost and capacity,Connect service hours to break-even,Financial feasibility,Opening balances and actual tax
+DEL-10,4,Statements,"Reconcile profit, cash, capex and working capital",Financial feasibility,Opening balances and actual tax
+DEL-10,5,Four scenarios,"Compare earnings, economic losses and peak need",Financial feasibility,Opening balances and actual tax
+DEL-10,6,Sensitivity,Identify inputs reversing the pilot decision,Financial feasibility,Opening balances and actual tax
+DEL-11,1,Funding purpose,Distinguish proof capital from scale funding,Funding and investment,Eligibility and founder limits
+DEL-11,2,Cash profile,Read reserve breaches and intra-month uncertainty,Funding and investment,Eligibility and founder limits
+DEL-11,3,Founder constraints,Establish available funds and spending ceiling,Funding and investment,Eligibility and founder limits
+DEL-11,4,Alternatives,"Compare conditional debt, equity and programmes",Funding and investment,Eligibility and founder limits
+DEL-11,5,Release by milestone,Stage funds against measured outcomes,Funding and investment,Eligibility and founder limits
+DEL-11,6,Investment disclosure,Preserve unresolved demand and downside,Funding and investment,Eligibility and founder limits
+DEL-12,1,Risk identification,Trace failure modes across the service,Risk and mitigation,Residual risk evidence
+DEL-12,2,Exposure,Distinguish frequency assumptions and observed incidents,Risk and mitigation,Residual risk evidence
+DEL-12,3,Mitigation,Assign preventive controls and evidence owners,Risk and mitigation,Residual risk evidence
+DEL-12,4,Triggers,Define when to suspend or narrow a service,Risk and mitigation,Residual risk evidence
+DEL-12,5,Residual risk,Test recovery and control failures,Risk and mitigation,Residual risk evidence
+DEL-12,6,Governance,Route unresolved risks to founder decision,Risk and mitigation,Residual risk evidence
+DEL-13,1,Dependency baseline,Identify approvals and outstanding inputs,Implementation roadmap,Named owners and approvals
+DEL-13,2,Private rehearsal,"Establish rights, verification and recovery",Implementation roadmap,Named owners and approvals
+DEL-13,3,Customer validation,Link authorised research to service scope,Implementation roadmap,Named owners and approvals
+DEL-13,4,Commercial gate,"Require signed, collected and delivered cohorts",Implementation roadmap,Named owners and approvals
+DEL-13,5,Capacity gate,Review margin and review backlog under load,Implementation roadmap,Named owners and approvals
+DEL-13,6,Roadmap review,Re-sequence blocked work and record decisions,Implementation roadmap,Named owners and approvals
+DEL-14,1,Founder decision,Summarise immediate scope and alternatives,Executive summary,Founder approval
+DEL-14,2,Market evidence,Explain opportunity and unresolved payer counts,Executive summary,Founder approval
+DEL-14,3,Product evidence,State what private testing demonstrates,Executive summary,Founder approval
+DEL-14,4,Financial outlook,Present four cases and capacity shortfall,Executive summary,Founder approval
+DEL-14,5,Risk and funding,Surface unresolved exposure and funding status,Executive summary,Founder approval
+DEL-14,6,Next gate,Name founder inputs and decision trigger,Executive summary,Founder approval

@@ -2,7 +2,7 @@
 
 ## Current checkpoint | 10 December 2026
 
-A6 is **APPROVED WITH DOCUMENTED LIMITATIONS** (`DEC-0029`). **H3 is COMPLETE WITH DOCUMENTED LIMITATIONS (Ready for Founder Review)**. `A8` remains **Pending separate founder authorization**. See [H3-to-A8 Financial Handover](../11_Financial_Workbook/H3_to_A8_Financial_Handover.md), [H3 Implementation Report](../11_Financial_Workbook/H3_Workbook_Implementation_Report.md), and [H3 Validation Report](../16_Quality_Assurance/H3_Financial_Workbook_Validation_Report.md).
+H3 is founder-approved with documented limitations (DEC-0030). A8 is in progress. A8.1 manuscripts DEL-02 and DEL-03 are ready with limitations for founder review. A8.2 requires separate authorisation. H4, H5 and independent A7 remain pending. See the [A8.1 continuation checkpoint](../13_DPR_Drafts/A8_1_Continuation_Checkpoint.md).
 
 Earlier handovers below are historical.
 
