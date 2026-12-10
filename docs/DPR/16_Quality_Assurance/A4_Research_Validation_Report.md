@@ -1,0 +1,18 @@
+# A4 research validation | 7 December 2026
+**READY WITH LIMITATIONS for founder review.** This gate covers research and offline evidence. Source permissions, actual staff cost and production acceptance remain open.
+
+|Check|Evidence and outcome|
+|---|---|
+|Intake|Located the fourteen required control, methodology, maturity and H2.2 documents. EXT-DAT-0022–0028 resolve to the registered workstream files. The H2.2 acquisition report and technical/measurement indexes are in 04_External_Research, its validation in 16_Quality_Assurance. H2.2's 42 new archives, 138 archived source files, 170 historical source records and 28 historical datasets are acquisition counts at handover. A4 adds URL-only evidence and derived datasets.|
+|Source suitability|Compared field-specific scope against originals. NBA archived HTML has 15,749 rows, including a nominally accredited programme with an expired extension. The KEA fee schedule is labelled provisional. NAAC and Kerala fee-authority gaps are retained. No general licence inferred for a public site.|
+|Licences|Checked PyMuPDF published tag 2.2, its AGPL v3 text and commercial alternative; local system distribution is 2.1. Bundled pypdf 6.21.4 was used for A4. Optional package distribution and model checks remain before adoption.|
+|Extraction reproducibility|Re-executed benchmark.py against seven SHA-256-pinned inputs and saved local Windows OCR observations. Validated output counts per method, original matched contexts and denominators. The six PDF trials attempt ten fields per method and HTML two. Runtime varies between runs. Independent human adjudication, unforeseen-source accuracy and blind locator discovery remain outstanding.|
+|Economics|Re-executed model.py. Independently recomputed the three service subtotals, FX and planning-case hours. Scale CSV includes five sizes under three assumption sets; recurring labour is kept separate from initial labour. No empirical per-campus cost or national scaling inference.|
+|Commercial scope|A3 buyer and primary student validation pending. Experimental prices, revenues, launch state and monetary market size remain unresolved. No commercial subsidy assumed.|
+|Governance|Source inspection separates a draft-only local function from a live integration. Owner-direct is a distinct opt-in Studio path. Existing and proposed functionality, historical and current evidence are labelled.|
+|Repository boundary|Compared intake and completion HEAD plus porcelain status for parent and nested repositories. See the two A4_Repository_State files. Only DPR research and control files were written by this assignment. No services, databases, migrations, application load tests or deployments were used. Git status is a path/state comparison, not a byte-level database audit.|
+|Project controls|H2.2 approval is recorded in DEC-0019. DEC-0020 and existing DEC-0008 remain pending. A5 awaits separate founder authorization. H2-09/H2-10 remain deferred. Primary fieldwork requires separate approval.|
+
+The offline comparison used prespecified targets and field rules. It does not establish seconds per complete dossier. The local en-US OCR returned text on all six pages but preserved only one scorable target under those rules. The source images remain available for checking. A separate human should examine critical cells and time a full onboarding and amendment before accepting any staffing plan.
+
+[Founder decision brief](../04_External_Research/A4_Executive_Research_Summary.md) · [Experiment and limitations](../04_External_Research/10_PathUp_Intelligence/A4_Offline_Experiment/A4_Experiment_Findings_and_Limitations.md) · [Deferred evidence](../03_Research_Methodology/A4_Hydrogen_Followup_Manifest.csv)

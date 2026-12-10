@@ -1,0 +1,830 @@
+Academic_Year,Source_Table,Metric_Type,Programme_or_Discipline,Male,Female,Total
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",34216,44249,78465
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",91817,66555,158372
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. M.A.-Bachelor of Arts,Master of Arts",163,135,298
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.(Hons)-Bachelor of Arts (Honors),931585,1108491,2040076
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.-Bachelor of Arts,5583368,5744193,11327561
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.-Bachelor of Ayurved Medicine,2460,3384,5844
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.S.-Bachelor of Ayurved Medicine & Surgery,28771,37652,66423
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,1124,2496,3620
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Agri.-Bachelor of Agriculture,117414,37540,154954
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Architecture-Bachelor of Architecture,34855,38270,73125
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.B.A. L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",14796,12109,26905
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A.-Bachelor of Business Administration,445205,270218,715423
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.M.-Bachelor of Business Management,11406,7396,18802
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.S.-Bachelor of Business Studies,309,37,346
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.A.-Bachelor of Computer Applications,398996,223701,622697
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.E.-Bachelor of Civil Engineering,269,81,350
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ch.E.-Bachelor of Chemical Engineering,767,228,995
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,546,199,745
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",2,61,63
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. L.L.B.-Bachelor of Commerce, Bachelor of Law",6265,5975,12240
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),38113,27498,65611
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.-Bachelor of Commerce,2290504,2051412,4341916
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.D.S.-Bachelor of Dental Surgery,27198,73442,100640
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Dance-Bachelor of Dance,13,128,141
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.DES. (Communication Design),48,107,155
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des.-Bachelor of Design,13935,30591,44526
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.E.-Bachelor of Engineering,955689,374380,1330069
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Ed. M.Ed-Bachelor of Education,Master of Education",493,753,1246
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ed.-Bachelor of Education,556134,964581,1520715
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.El.Ed.-Bachelor in Elementary Education,1819,3482,5301
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.A.-Bachelor of Fine Arts,15223,15075,30298
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Sc.-Bachelor of Fisheries Science,2656,2071,4727
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Tech.-Bachelor of Fashion Technology,589,2243,2832
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.G.L.-Bachelor of General Law,1377,1288,2665
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.A.-Bachelor of Hospital Administration,2263,2567,4830
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.-Bachelor of Hotel Management,42989,11599,54588
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,17179,3634,20813
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,24971,38576,63547
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",10978,4676,15654
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M-Bachelor of Hospital Management,17,8,25
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,2175,1156,3331
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.B.F.-Bachelor of International Business and Finance,237,99,336
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.M.-Bachelor of Indian Medicine,424,540,964
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.-Bachelor of Journalism,1820,1226,3046
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,12741,10592,23333
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.L.-Bachelor of Law or Laws,44078,26461,70539
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,20039,12725,32764
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.Sc.-Bachelor of Library Science,14593,13607,28200
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Litt.-Bachelor of Literature,2856,4963,7819
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.L.T- Bachelor in Medical Lab Technology,1632,1352,2984
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.M.-Bachelor of Multi Media,3093,2792,5885
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.S.-Bachelor of Management Studies,33189,26695,59884
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Mus.-Bachelor of Music,862,1114,1976
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,3104,5197,8301
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,428,567,995
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.L.-Bachelor of Oriental Learning,257,426,683
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.T.-Bachelor of Occupational Therapy,1450,2759,4209
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Optom.-Bachelor of Clinical Optometry,3320,5057,8377
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.A.-Bachelor of Performing Arts,3308,2929,6237
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.E.-Bachelor of Physical Education,18152,5540,23692
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.Ed.-Bachelor of Physical Education,29944,14280,44224
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,45,73,118
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.S.-Bachelor of Professional Studies,311,473,784
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.T.-Bachelor of Physiotherapy,34136,58450,92586
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,1499,1300,2799
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.-Bachelor of Pharmacy,275886,176286,452172
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Plan.-Bachelor of Planning,782,565,1347
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.S. M.S.-Bachelor of Science, Master of Science",6978,5234,12212
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),1712,2422,4134
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,756,2145,2901
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.S.-Bachelor in Social Sciences,1309,935,2244
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.W.-Bachelor of Social Work,15161,15623,30784
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.SC. (IT) M.Sc. (IT),1433,1246,2679
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc. B.Ed.-Bachelor of Science, Bachelor of Education",33624,35538,69162
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",162,125,287
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(FDP)-Bachelor of Science in Footwear Design and Production,11,11,22
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),359558,290847,650405
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,101824,299362,401186
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),8836,38403,47239
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(RFM)-Bachelor of Science in Retail and Fashion Merchandize,13,11,24
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,1113,339,1452
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.-Bachelor of Science,2423329,2543404,4966733
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Stat.-Bachelor of Statistics,3116,1929,5045
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Tech M.Tech-Bachelor of Technology, Master of Technology",14198,4540,18738
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Tech.-Bachelor of Technology,1786271,728992,2515263
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,3675,4747,8422
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.A.-Bachelor of Visual Arts,244,360,604
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,12115,8575,20690
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.-Bachelor of Veterinary Science,2700,1569,4269
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Voc.-Bachelor of Vocational,34597,27082,61679
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,148,159,307
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Bachelor in Astrology,0,77,77
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.A.-Integrated Master of Arts,3298,4519,7817
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.B.A.-Integrated Master of Business Administration,13410,9383,22793
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,3997,2062,6059
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Sc.-Integrated Master of Science,18445,15290,33735
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,1103,930,2033
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,L.L.B.-Bachelor of Law or Laws,307336,149909,457245
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",375,438,813
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,162257,157892,320149
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",321,364,685
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",257,275,532
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Pharm.D.-Doctor of Pharmacy,14704,23063,37767
+2021-22,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Grand Total,22028992,20128123,42157115
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Agriculture,Not reported,207749,86630
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Architecture and Engineering,Not reported,21,10
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Area Studies,Not reported,21010,21309
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Arts,Not reported,5583302,5744439
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Commerce,Not reported,2328882,2079354
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology,Not reported,138,82
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology & Forensic Science,Not reported,1102,1409
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Cultural Studies,Not reported,3175,3891
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Defence Studies,Not reported,559,311
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Design,Not reported,13819,31494
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Education,Not reported,646915,1072393
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology,Not reported,15277,4982
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology Total,Not reported,2766697,1137819
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fashion Technology,Not reported,4362,14284
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fine Arts,Not reported,23897,25920
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fisheries Science,Not reported,3474,2968
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Footwear Design,Not reported,1007,1353
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Foreign Language,Not reported,93263,113451
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Gandhian Studies,Not reported,338,469
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Home Science,Not reported,7414,77585
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Hospitality and Tourism,Not reported,17010,4741
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Indian Language,Not reported,134853,220743
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Information Technology,Not reported,50,40
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,IT & Computer,Not reported,579083,348928
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Journalism & Mass Communication,Not reported,17087,16392
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Law,Not reported,352791,177658
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Library & Information Science,Not reported,34747,26448
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Linguistics,Not reported,2856,4963
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Management,Not reported,568069,329457
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Marine Science / Oceanography,Not reported,1368,187
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science,Not reported,262,221
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science Total,Not reported,722402,983299
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Oriental Learning,Not reported,36480,24261
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Others,Not reported,22,21
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Paramedical Science,Not reported,34742,30540
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Physical Education,Not reported,48524,20387
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Religious Studies,Not reported,4133,2482
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Science,Not reported,2422049,2496376
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Security Management,Not reported,150,49
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Science,Not reported,635523,649105
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Work,Not reported,15447,15623
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Veterinary & Animal Sciences,Not reported,15057,10261
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Women Studies,Not reported,0,1030
+2021-22,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Grand Total,Not reported,17349567,15778162
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",5546,7393,12939
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",12042,9412,21454
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.(Hons)-Bachelor of Arts (Honors),175802,227304,403106
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.-Bachelor of Arts,1110737,1305578,2416315
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.-Bachelor of Ayurved Medicine,274,547,821
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.S.-Bachelor of Ayurved Medicine & Surgery,3837,5993,9830
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,185,472,657
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Agri.-Bachelor of Agriculture,24647,7817,32464
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Architecture-Bachelor of Architecture,6027,7514,13541
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.B.A. L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",1790,1531,3321
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A.-Bachelor of Business Administration,95217,69004,164221
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.M.-Bachelor of Business Management,2511,1827,4338
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.S.-Bachelor of Business Studies,76,16,92
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.A.-Bachelor of Computer Applications,86041,59837,145878
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.E.-Bachelor of Civil Engineering,37,17,54
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ch.E.-Bachelor of Chemical Engineering,171,52,223
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,73,24,97
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",7,52,59
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com. L.L.B.-Bachelor of Commerce, Bachelor of Law",666,684,1350
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),10998,8543,19541
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.-Bachelor of Commerce,548678,559288,1107966
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.D.S.-Bachelor of Dental Surgery,5267,14715,19982
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Dance-Bachelor of Dance,6,22,28
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.DES. (Communication Design),11,19,30
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Des.-Bachelor of Design,2202,4805,7007
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.E.-Bachelor of Engineering,239989,97264,337253
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Ed. M.Ed-Bachelor of Education,Master of Education",149,200,349
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ed.-Bachelor of Education,231142,432720,663862
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.El.Ed.-Bachelor in Elementary Education,541,827,1368
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.A.-Bachelor of Fine Arts,2728,2677,5405
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Sc.-Bachelor of Fisheries Science,515,399,914
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Tech.-Bachelor of Fashion Technology,99,541,640
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.G.L.-Bachelor of General Law,375,322,697
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.A.-Bachelor of Hospital Administration,351,462,813
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.-Bachelor of Hotel Management,11922,1774,13696
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,3706,670,4376
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,3504,6507,10011
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",1818,815,2633
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,387,196,583
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.B.F.-Bachelor of International Business and Finance,82,47,129
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.M.-Bachelor of Indian Medicine,60,75,135
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.-Bachelor of Journalism,654,397,1051
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,3513,3307,6820
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.L.-Bachelor of Law or Laws,7327,3952,11279
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,3979,3781,7760
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.Sc.-Bachelor of Library Science,7005,7137,14142
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Litt.-Bachelor of Literature,1617,2320,3937
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.L.T- Bachelor in Medical Lab Technology,29,48,77
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.M.-Bachelor of Multi Media,897,790,1687
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.S.-Bachelor of Management Studies,9596,7461,17057
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Mus.-Bachelor of Music,141,335,476
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,229,571,800
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,34,79,113
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.L.-Bachelor of Oriental Learning,45,107,152
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.T.-Bachelor of Occupational Therapy,229,490,719
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Optom.-Bachelor of Clinical Optometry,618,1025,1643
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.A.-Bachelor of Performing Arts,757,615,1372
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.E.-Bachelor of Physical Education,4868,1445,6313
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.Ed.-Bachelor of Physical Education,12632,6148,18780
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,8,19,27
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.S.-Bachelor of Professional Studies,110,148,258
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.T.-Bachelor of Physiotherapy,4377,9654,14031
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,180,157,337
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.-Bachelor of Pharmacy,40200,29812,70012
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Plan.-Bachelor of Planning,135,124,259
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.S. M.S.-Bachelor of Science, Master of Science",1125,709,1834
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),266,453,719
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,127,338,465
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.S.-Bachelor in Social Sciences,163,150,313
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.W.-Bachelor of Social Work,3113,3473,6586
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.SC. (IT) M.Sc. (IT),204,193,397
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc. B.Ed.-Bachelor of Science, Bachelor of Education",5625,6063,11688
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",8,16,24
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(FDP)-Bachelor of Science in Footwear Design and Production,0,0,0
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),75201,60523,135724
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,14849,53251,68100
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),2720,12158,14878
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,210,84,294
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.-Bachelor of Science,575713,677669,1253382
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Stat.-Bachelor of Statistics,652,445,1097
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Tech M.Tech-Bachelor of Technology, Master of Technology",2367,767,3134
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Tech.-Bachelor of Technology,360331,149029,509360
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,912,1136,2048
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.A.-Bachelor of Visual Arts,62,92,154
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,1705,1437,3142
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.-Bachelor of Veterinary Science,366,207,573
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Voc.-Bachelor of Vocational,6154,5738,11892
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,4,4,8
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Bachelor in Astrology,0,24,24
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.A.-Integrated Master of Arts,684,762,1446
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.B.A.-Integrated Master of Business Administration,1292,996,2288
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,435,316,751
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Sc.-Integrated Master of Science,2537,1960,4497
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,156,148,304
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,L.L.B.-Bachelor of Law or Laws,64505,31464,95969
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",138,128,266
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,26474,28073,54547
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",21,57,78
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",35,34,69
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Pharm.D.-Doctor of Pharmacy,1762,3385,5147
+2021-22,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Grand Total,5280551,5458022,10738573
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",40586,53619,94205
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",106257,81990,188247
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. M.A.-Bachelor of Arts,Master of Arts",689,905,1594
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.(Hons)-Bachelor of Arts (Honors),868328,1136850,2005178
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.-Bachelor of Arts,5555527,5990118,11545645
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.-Bachelor of Ayurved Medicine,3360,4730,8090
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.S.-Bachelor of Ayurved Medicine & Surgery,35517,63991,99508
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,1083,2698,3781
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Agri.-Bachelor of Agriculture,126832,42441,169273
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Arch-Bachelor of Architecture,33074,37690,70764
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A.-Bachelor of Business Administration,495683,305979,801662
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A-L.L.B(Hons),2287,2127,4414
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.B.A-L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",16426,14578,31004
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.M.-Bachelor of Business Management,12174,7868,20042
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.S.-Bachelor of Business Studies,246,61,307
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.A.-Bachelor of Computer Applications,504247,280739,784986
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.E.-Bachelor of Civil Engineering,589,94,683
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ch.E.-Bachelor of Chemical Engineering,374,177,551
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,799,198,997
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",74,92,166
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. M.Com-Bachelor of Commerce, Master of Commerce",101,95,196
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),64347,54371,118718
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.-Bachelor of Commerce,2201334,1994183,4195517
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com-L.L.B.-Bachelor of Commerce, Bachelor of Law",7044,6962,14006
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.D.S.-Bachelor of Dental Surgery,26374,73048,99422
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Dance-Bachelor of Dance,2,27,29
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des. (Communication Design),4,23,27
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des.-Bachelor of Design,15268,36192,51460
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.E.-Bachelor of Engineering,921575,390769,1312344
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Ed. -M.Ed-Bachelor of Education,Master of Education",1748,1819,3567
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ed.-Bachelor of Education,586527,1039347,1625874
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.El.Ed.-Bachelor in Elementary Education,3142,6261,9403
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.A.-Bachelor of Fine Arts,14278,16025,30303
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Sc.-Bachelor of Fisheries Science,2670,2525,5195
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Tech.-Bachelor of Fashion Technology,520,2270,2790
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.G.L.-Bachelor of General Law,1342,1251,2593
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.A.-Bachelor of Hospital Administration,3091,3407,6498
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.-Bachelor of Hotel Management,39329,12363,51692
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,16910,4294,21204
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,25585,40188,65773
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",9601,4482,14083
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M-Bachelor of Hospital Management,495,543,1038
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,1703,952,2655
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.B.F.-Bachelor of International Business and Finance,1173,118,1291
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.M.-Bachelor of Indian Medicine,394,510,904
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.-Bachelor of Journalism,1658,1088,2746
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,10223,10836,21059
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.L.-Bachelor of Law or Laws,49055,31534,80589
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,12893,11784,24677
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.Sc.-Bachelor of Library Science,17839,16846,34685
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Litt.-Bachelor of Literature,3153,6773,9926
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.L.T- Bachelor in Medical Lab Technology,9733,7554,17287
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.M.-Bachelor of Multi Media,1815,1638,3453
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.S.-Bachelor of Management Studies,36669,28719,65388
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Mus.-Bachelor of Music,1078,1225,2303
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,3556,6034,9590
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,577,968,1545
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.L.-Bachelor of Oriental Learning,585,794,1379
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.T.-Bachelor of Occupational Therapy,2050,3181,5231
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Optom.-Bachelor of Clinical Optometry,3599,5203,8802
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.A.-Bachelor of Performing Arts,3384,3150,6534
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.E.-Bachelor of Physical Education,18218,6447,24665
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.Ed.-Bachelor of Physical Education,34406,16005,50411
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,139,167,306
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.S.-Bachelor of Professional Studies,265,296,561
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.T.-Bachelor of Physiotherapy,38719,65578,104297
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,677,519,1196
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.-Bachelor of Pharmacy,322477,206794,529271
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Plan.-Bachelor of Planning,762,615,1377
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.R.S-Bachelor of Rural Studies,183,125,308
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.S.- M.S.-Bachelor of Science, Master of Science",7344,6003,13347
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),1461,2459,3920
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,613,2229,2842
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.S.-Bachelor in Social Sciences,1131,1086,2217
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.W.-Bachelor of Social Work,22207,18737,40944
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc -Medical Radiology Technician,4,2,6
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc- Operation Theatre Technician,3,7,10
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.SC. (IT)- M.Sc. (IT),2201,1459,3660
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc.- B.Ed.-Bachelor of Science, Bachelor of Education",35923,40306,76229
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",203,158,361
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(FD&P)-Bachelor of Science in Footwear Design and Production,2,3,5
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),320467,279283,599750
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,128089,360220,488309
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),10452,42939,53391
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(RFM)-Bachelor of Science in Retail and Fashion Merchandize,46,33,79
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,1297,340,1637
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.-Bachelor of Science,2335195,2542377,4877572
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Stat.-Bachelor of Statistics,749,742,1491
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Tech.-Bachelor of Technology,1896391,800385,2696776
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Tech-M.Tech-Bachelor of Technology, Master of Technology",17101,6483,23584
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,3617,4635,8252
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.A.-Bachelor of Visual Arts,1353,1513,2866
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,12131,8618,20749
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.-Bachelor of Veterinary Science,3317,1911,5228
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Voc.-Bachelor of Vocational,39373,30706,70079
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,1040,583,1623
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Bachelor in Fashion and Apparel Designing,11,344,355
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,BAJMC(Bachelor of Arts-Journalism and Mass Communication) 4 years Honours Course,186,121,307
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.A.-Integrated Master of Arts,3373,4756,8129
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.B.A.-Integrated Master of Business Administration,17090,11729,28819
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,5321,2558,7879
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Com.-Integrated Master of Commerce,275,521,796
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Sc.-Integrated Master of Science,18669,15625,34294
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,969,803,1772
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,L.L.B.-Bachelor of Law or Laws,325681,158856,484537
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",315,263,578
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,185938,182785,368723
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",83,185,268
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",233,217,450
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Pharm.D.-Doctor of Pharmacy,15553,24630,40183
+2022-23,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Grand Total,22463919,21349320,43813239
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Agriculture,Not reported,210684,88047
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Allied Health Science,Not reported,7,9
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Apparel,Not reported,24,29
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Architecture and Engineering,Not reported,10,6
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Area Studies,Not reported,18375,19575
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Arts,Not reported,5554479,5989501
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,"Banking, Financial Services & Insurance",Not reported,380,308
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Commerce,Not reported,2265616,2048778
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology,Not reported,493,258
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology & Forensic Science,Not reported,1394,1604
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Culinary Arts,Not reported,19,11
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Cultural Studies,Not reported,3188,4134
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Defence Studies,Not reported,1016,559
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Design,Not reported,14670,35952
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Education,Not reported,663085,1142475
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology,Not reported,13452,4975
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology Total,Not reported,2853546,1229918
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering Science,Not reported,961,455
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fashion & Apparel Design,Not reported,20,423
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fashion Technology,Not reported,3461,15318
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fine Arts,Not reported,23128,27251
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fisheries Science,Not reported,3195,3259
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Food Processing,Not reported,253,118
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Footwear Design,Not reported,817,1086
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Foreign Language,Not reported,93479,123891
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Gandhian Studies,Not reported,347,558
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Home Science,Not reported,7760,78339
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Hospitality and Tourism,Not reported,15473,5116
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Indian Language,Not reported,123518,227620
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Information Technology,Not reported,872,676
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,IT & Computer,Not reported,686486,411931
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Journalism & Mass Communication,Not reported,14467,16976
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Law,Not reported,376078,191641
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Library & Information Science,Not reported,30868,28742
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Life Science & Health Care,Not reported,280,232
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Linguistics,Not reported,3153,6773
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Management,Not reported,621058,370180
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Management & Entrepreneurship,Not reported,139,44
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Marine Science / Oceanography,Not reported,1635,154
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Media & Entertainment,Not reported,149,94
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science,Not reported,112,121
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science Total,Not reported,829971,1130720
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Oriental Learning,Not reported,33952,20079
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Paramedical Science,Not reported,46768,47013
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Physical Education,Not reported,53201,23420
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Religious Studies,Not reported,1882,2124
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Retails,Not reported,84,61
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Rural Studies,Not reported,183,125
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Science,Not reported,2287245,2475744
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Security Management,Not reported,49,52
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Science,Not reported,595639,663057
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Work,Not reported,22348,18737
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Veterinary & Animal Sciences,Not reported,15799,10729
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Women Studies,Not reported,0,850
+2022-23,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Grand Total,Not reported,17481704,16464752
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",8007,10789,18796
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",12619,9860,22479
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. M.A.-Bachelor of Arts,Master of Arts",63,107,170
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.(Hons)-Bachelor of Arts (Honors),166050,235855,401905
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.-Bachelor of Arts,1177315,1388648,2565963
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.-Bachelor of Ayurved Medicine,465,781,1246
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.S.-Bachelor of Ayurved Medicine & Surgery,4555,6959,11514
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,178,545,723
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Agri.-Bachelor of Agriculture,27495,9589,37084
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Arch-Bachelor of Architecture,6147,7177,13324
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A.-Bachelor of Business Administration,97958,69493,167451
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A-L.L.B(Hons),299,269,568
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.B.A-L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",2128,1856,3984
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.M.-Bachelor of Business Management,2308,1671,3979
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.S.-Bachelor of Business Studies,68,17,85
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.A.-Bachelor of Computer Applications,85187,57064,142251
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.E.-Bachelor of Civil Engineering,119,32,151
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ch.E.-Bachelor of Chemical Engineering,124,52,176
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,149,26,175
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",0,22,22
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),12647,11042,23689
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.-Bachelor of Commerce,527305,535122,1062427
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com-L.L.B.-Bachelor of Commerce, Bachelor of Law",787,753,1540
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.D.S.-Bachelor of Dental Surgery,4992,15116,20108
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Dance-Bachelor of Dance,5,15,20
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Des.-Bachelor of Design,2398,5938,8336
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.E.-Bachelor of Engineering,212470,87347,299817
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Ed. -M.Ed-Bachelor of Education,Master of Education",452,531,983
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ed.-Bachelor of Education,248081,455336,703417
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.El.Ed.-Bachelor in Elementary Education,884,1574,2458
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.A.-Bachelor of Fine Arts,2821,3096,5917
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Sc.-Bachelor of Fisheries Science,766,588,1354
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Tech.-Bachelor of Fashion Technology,116,520,636
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.G.L.-Bachelor of General Law,328,248,576
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.A.-Bachelor of Hospital Administration,361,537,898
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.-Bachelor of Hotel Management,9846,1996,11842
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,4253,906,5159
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,3649,6746,10395
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",1764,859,2623
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M-Bachelor of Hospital Management,42,55,97
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,157,83,240
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.B.F.-Bachelor of International Business and Finance,62,54,116
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.M.-Bachelor of Indian Medicine,43,60,103
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.-Bachelor of Journalism,518,394,912
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,3057,3249,6306
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.L.-Bachelor of Law or Laws,7384,4392,11776
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,8879,6964,15843
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.Sc.-Bachelor of Library Science,6969,7302,14271
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Litt.-Bachelor of Literature,664,1503,2167
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.L.T- Bachelor in Medical Lab Technology,1121,919,2040
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.M.-Bachelor of Multi Media,522,461,983
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.S.-Bachelor of Management Studies,9619,7989,17608
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Mus.-Bachelor of Music,182,306,488
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,303,660,963
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,61,132,193
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.L.-Bachelor of Oriental Learning,156,170,326
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.T.-Bachelor of Occupational Therapy,236,472,708
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Optom.-Bachelor of Clinical Optometry,654,1084,1738
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.A.-Bachelor of Performing Arts,772,812,1584
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.E.-Bachelor of Physical Education,5081,1955,7036
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.Ed.-Bachelor of Physical Education,13312,6225,19537
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,25,36,61
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.S.-Bachelor of Professional Studies,83,76,159
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.T.-Bachelor of Physiotherapy,5293,11429,16722
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,99,99,198
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.-Bachelor of Pharmacy,46726,33828,80554
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Plan.-Bachelor of Planning,150,133,283
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.R.S-Bachelor of Rural Studies,52,5,57
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.S.- M.S.-Bachelor of Science, Master of Science",1284,851,2135
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),233,504,737
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,104,420,524
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.S.-Bachelor in Social Sciences,197,130,327
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.W.-Bachelor of Social Work,2889,3382,6271
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.SC. (IT)- M.Sc. (IT),253,203,456
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc.- B.Ed.-Bachelor of Science, Bachelor of Education",8324,9321,17645
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",36,16,52
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),78144,65530,143674
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,17832,64382,82214
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),3225,13808,17033
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(RFM)-Bachelor of Science in Retail and Fashion Merchandize,4,8,12
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,333,103,436
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.-Bachelor of Science,564505,673384,1237889
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Stat.-Bachelor of Statistics,148,177,325
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Tech.-Bachelor of Technology,359796,149907,509703
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Tech-M.Tech-Bachelor of Technology, Master of Technology",3045,1215,4260
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,1014,940,1954
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.A.-Bachelor of Visual Arts,250,260,510
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,2102,1609,3711
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.-Bachelor of Veterinary Science,479,299,778
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Voc.-Bachelor of Vocational,7405,7130,14535
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,28,20,48
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Bachelor in Fashion and Apparel Designing,0,109,109
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,BAJMC(Bachelor of Arts-Journalism and Mass Communication) 4 years Honours Course,33,20,53
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.A.-Integrated Master of Arts,250,385,635
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.B.A.-Integrated Master of Business Administration,1778,1255,3033
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,686,423,1109
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Com.-Integrated Master of Commerce,14,27,41
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Sc.-Integrated Master of Science,2586,1852,4438
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,113,121,234
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,L.L.B.-Bachelor of Law or Laws,71251,33179,104430
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",104,74,178
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,29629,31081,60710
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",27,46,73
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",68,42,110
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Pharm.D.-Doctor of Pharmacy,1874,3448,5322
+2022-23,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Grand Total,5310689,5634882,10945571
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",39248,57563,96811
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",110709,89146,199855
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.A. M.A.-Bachelor of Arts,Master of Arts",1100,1028,2128
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.(Hons)-Bachelor of Arts (Honors),904187,1254235,2158422
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.-Bachelor of Arts,5042329,5893877,10936206
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.-Bachelor of Ayurvedic Medicine,3124,4228,7352
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.M.S.-Bachelor of Ayurvedic Medicine & Surgery,38525,50583,89108
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,1114,2990,4104
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Agri.-Bachelor of Agriculture,129343,47515,176858
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Arch-Bachelor of Architecture,29754,34842,64596
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A.(Hons)- Bachelor of Business Administration (Honors),11033,7265,18298
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A.-Bachelor of Business Administration,539716,341520,881236
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A-D&I-Bachelor of Business Administration in Design and Innovation,92,64,156
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.A-L.L.B(Hons),1898,1742,3640
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.B.A-L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",18003,16034,34037
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.M.-Bachelor of Business Management,12687,8212,20899
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.B.S.-Bachelor of Business Studies,386,161,547
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.A. .(Hons)-Bachelor of Computer Applications(Honors),10203,7719,17922
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.A.-Bachelor of Computer Applications,606664,353152,959816
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.C.E.-Bachelor of Civil Engineering,817,123,940
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ch.E.-Bachelor of Chemical Engineering,449,154,603
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,615,169,784
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",39,122,161
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com. M.Com-Bachelor of Commerce, Master of Commerce",301,350,651
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),112572,90885,203457
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Com.-Bachelor of Commerce,2010776,1866219,3876995
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Com-L.L.B.-Bachelor of Commerce, Bachelor of Law",7987,7623,15610
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.D.S.-Bachelor of Dental Surgery,26188,74058,100246
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Dance-Bachelor of Dance,3,60,63
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des. (Communication Design),51,143,194
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des.-Bachelor of Design,15998,40722,56720
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Des.-Bachelor of Interior Design,142,412,554
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.E.-Bachelor of Engineering,931202,429896,1361098
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Ed. -M.Ed-Bachelor of Education,Master of Education",1385,1821,3206
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Ed.-Bachelor of Education,554738,1029205,1583943
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.El.Ed.-Bachelor in Elementary Education,3417,7213,10630
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.A.-Bachelor of Fine Arts,13548,16689,30237
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Sc.-Bachelor of Fisheries Science,2541,2469,5010
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.F.Tech.-Bachelor of Fashion Technology,535,2404,2939
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.G.L.-Bachelor of General Law,1002,951,1953
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.A.-Bachelor of Hospital Administration,2695,3346,6041
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.-Bachelor of Hotel Management,32525,10450,42975
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,16434,4340,20774
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,25832,39882,65714
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",7418,4842,12260
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.M-Bachelor of Hospital Management,1291,1394,2685
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,1335,860,2195
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.B.F.-Bachelor of International Business and Finance,1194,138,1332
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.I.M.-Bachelor of Indian Medicine,350,466,816
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.-Bachelor of Journalism,1229,983,2212
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,9368,10457,19825
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.L.-Bachelor of Law or Laws,47857,32420,80277
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,14236,12368,26604
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Lib.Sc.-Bachelor of Library Science,16600,15316,31916
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Litt.-Bachelor of Literature,2570,4530,7100
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.L.T- Bachelor in Medical Lab Technology,13470,12161,25631
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.M.-Bachelor of Multi Media,1575,1408,2983
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.M.S.-Bachelor of Management Studies,37393,29533,66926
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Mus.-Bachelor of Music,758,934,1692
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,4451,7280,11731
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,600,908,1508
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.L.-Bachelor of Oriental Learning,441,850,1291
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.O.T.-Bachelor of Occupational Therapy,2530,4098,6628
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Optom.-Bachelor of Clinical Optometry,3875,5651,9526
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.A.-Bachelor of Performing Arts,4720,4850,9570
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.E.-Bachelor of Physical Education,17030,5931,22961
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.E.S.-Bachelor of Physical Education and Sports,1035,304,1339
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.Ed.-Bachelor of Physical Education,38221,17851,56072
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,160,173,333
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.S.-Bachelor of Professional Studies,262,293,555
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.P.T.-Bachelor of Physiotherapy,43405,73034,116439
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,369,389,758
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Pharm.-Bachelor of Pharmacy,358104,232728,590832
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Plan.-Bachelor of Planning,689,593,1282
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.R.S-Bachelor of Rural Studies,4150,1431,5581
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.S.- M.S.-Bachelor of Science, Master of Science",6315,5653,11968
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),1491,2465,3956
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,643,2650,3293
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.S.-Bachelor in Social Sciences,673,1102,1775
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.S.W.-Bachelor of Social Work,25768,21917,47685
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc- Emergency Medicine Technician,232,180,412
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc -Medical Radiology Technician,1181,1148,2329
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc- Operation Theatre Technician,1252,1615,2867
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.SC. (IT)- M.Sc. (IT),2122,1899,4021
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc. (Renal Dialysis Technology) - Bachelor of Science in Renal Dialysis Technology,15,23,38
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc.- B.Ed.-Bachelor of Science, Bachelor of Education",34656,40659,75315
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc. in Hotel Management and Catering Technology,1938,539,2477
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",322,221,543
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(FD&P)-Bachelor of Science in Footwear Design and Production,1,Not reported,1
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),324432,315473,639905
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,142987,403652,546639
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),11829,42876,54705
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(RFM)-Bachelor of Science in Retail and Fashion Merchandize,25,17,42
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,1349,364,1713
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Sc.-Bachelor of Science,2189572,2508625,4698197
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Stat.-Bachelor of Statistics,1673,987,2660
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Tech.-Bachelor of Technology,2059888,901816,2961704
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"B.Tech-M.Tech-Bachelor of Technology, Master of Technology",18875,7415,26290
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,3527,5169,8696
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.A.-Bachelor of Visual Arts,1317,1338,2655
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,13096,9298,22394
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.V.Sc.-Bachelor of Veterinary Science,3364,2058,5422
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.Voc.-Bachelor of Vocational,41545,32174,73719
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,915,662,1577
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Bachelor in Fashion and Apparel Designing,54,657,711
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Bachelor of Business Administration in Computer Application,375,218,593
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,BAJMC(Bachelor of Arts-Journalism and Mass Communication) 4 years Honours Course,271,385,656
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,BTTM-Bachelor of Tourism and Travel Management,542,427,969
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"Integrated B.B.A M.B.A. - Bachelor of Business Administration, Master of Business Administration",398,288,686
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.A.-Integrated Master of Arts,3441,4985,8426
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.B.A.-Integrated Master of Business Administration,16724,11833,28557
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,7225,3336,10561
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Com.-Integrated Master of Commerce,913,1035,1948
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Des.-Integrated Master of Design,20,47,67
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated M.Sc.-Integrated Master of Science,20695,17617,38312
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,683,426,1109
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,L.L.B.-(Bachelor of Laws) (Hons),605,671,1276
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,L.L.B.-Bachelor of Law or Laws,343462,168362,511824
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",315,316,631
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,202637,202487,405124
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",115,191,306
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",246,241,487
+2023-24,Table 11 Programme Enrolment (Actual),Enrolment_Stock_Actual,Pharm.D.-Doctor of Pharmacy,16791,26742,43533
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Agriculture,Not reported,208621,93278
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Allied Health Science,Not reported,2665,2943
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Animal Husbandry and Dairy Science,Not reported,40,39
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Apparel,Not reported,27,48
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Architecture and Engineering,Not reported,1,1
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Area Studies,Not reported,18874,18984
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Arts,Not reported,5027958,5874503
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,"Banking, Financial Services & Insurance",Not reported,649,573
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Commerce,Not reported,2123388,1957083
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology,Not reported,909,448
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Criminology & Forensic Science,Not reported,1830,2145
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Culinary Arts,Not reported,156,29
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Cultural Studies,Not reported,3196,3831
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Defence Studies,Not reported,1058,548
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Design,Not reported,15920,42632
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Education,Not reported,637035,1141892
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology,Not reported,13509,5479
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering & Technology Total,Not reported,3023413,1367592
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Engineering Science,Not reported,990,437
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fashion & Apparel Design,Not reported,76,768
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fashion Technology,Not reported,2944,14844
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fine Arts,Not reported,22701,28412
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Fisheries Science,Not reported,3212,3189
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Food Processing,Not reported,199,107
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Footwear Design,Not reported,739,774
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Footwear Technology,Not reported,3,1
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Foreign Language,Not reported,93333,131591
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Forest Management,Not reported,16,15
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Gandhian Studies,Not reported,302,518
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Health Care Profession (HCP),Not reported,28,17
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Home Science,Not reported,5701,81092
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Hospitality and Tourism,Not reported,18212,6549
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Indian Language,Not reported,150951,278711
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Information Technology,Not reported,1218,968
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,IT & Computer,Not reported,822288,521612
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Journalism & Mass Communication,Not reported,13725,17276
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Law,Not reported,392926,202404
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Library & Information Science,Not reported,31016,27849
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Life Science & Health Care,Not reported,663,695
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Linguistics,Not reported,2570,4530
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Logistics,Not reported,7,1
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Management,Not reported,668162,412804
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Management & Entrepreneurship,Not reported,94,61
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Marine Science / Oceanography,Not reported,1674,175
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Media & Entertainment,Not reported,226,58
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science,Not reported,112,121
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Medical Science Total,Not reported,907721,1223069
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Oriental Learning,Not reported,38018,22668
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Paramedical Science,Not reported,55046,60224
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Performing Arts,Not reported,401,513
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Physical Education,Not reported,55868,24710
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Physical Education and Sports,Not reported,1035,304
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Rehabilitation,Not reported,25,25
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Religious Studies,Not reported,1389,1753
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Retails,Not reported,416,356
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Rural Studies,Not reported,4150,1431
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Science,Not reported,2126703,2441696
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Security Management,Not reported,209,229
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Science,Not reported,609550,728576
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Social Work,Not reported,25768,21917
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Veterinary & Animal Sciences,Not reported,17012,11944
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Vocational Studies,Not reported,1854,722
+2023-24,Table 12 UG Discipline Enrolment (Actual),UG_Discipline_Stock_Actual,Women Studies,Not reported,Not reported,1015
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. B.Ed.-Bachelor of Arts, Bachelor of Education",10300,13949,24249
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. L.L.B.-Bachelor of Arts, Bachelor of Law or Laws",14446,11462,25908
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.A. M.A.-Bachelor of Arts,Master of Arts",71,73,144
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.(Hons)-Bachelor of Arts (Honors),175006,245196,420202
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.-Bachelor of Arts,1094412,1348076,2442488
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.-Bachelor of Ayurvedic Medicine,490,706,1196
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.M.S.-Bachelor of Ayurvedic Medicine & Surgery,5796,8196,13992
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.A.S.L.P.-Bachelor of Audiology and Speech Language Pathology,179,555,734
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Agri.-Bachelor of Agriculture,26142,9907,36049
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Arch-Bachelor of Architecture,6294,7187,13481
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A.(Hons)- Bachelor of Business Administration (Honors),1910,1456,3366
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A.-Bachelor of Business Administration,102018,73272,175290
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.A-L.L.B(Hons),302,311,613
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.B.A-L.L.B.-Bachelor of Business Administration, Bachelor of Law or Laws",2735,2295,5030
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.M.-Bachelor of Business Management,1994,1597,3591
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.B.S.-Bachelor of Business Studies,79,31,110
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.A. .(Hons)-Bachelor of Computer Applications(Honors),1117,799,1916
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.A.-Bachelor of Computer Applications,91105,59739,150844
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.C.E.-Bachelor of Civil Engineering,209,43,252
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ch.E.-Bachelor of Chemical Engineering,131,47,178
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Chem.Tech.-Bachelor of Chemical Technology,128,26,154
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com. B.Ed.-Bachelor of Commerce, Bachelor of Education",1,9,10
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com. M.Com-Bachelor of Commerce, Master of Commerce",19,85,104
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.(Hons)-Bachelor of Commerce (Honors),25496,22456,47952
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Com.-Bachelor of Commerce,462246,495346,957592
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Com-L.L.B.-Bachelor of Commerce, Bachelor of Law",850,927,1777
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.D.S.-Bachelor of Dental Surgery,5169,14929,20098
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Dance-Bachelor of Dance,2,19,21
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Des. (Communication Design),9,17,26
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Des.-Bachelor of Design,2767,6644,9411
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Des.-Bachelor of Interior Design,31,163,194
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.E.-Bachelor of Engineering,201540,85199,286739
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Ed. -M.Ed-Bachelor of Education,Master of Education",598,628,1226
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Ed.-Bachelor of Education,257394,468352,725746
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.El.Ed.-Bachelor in Elementary Education,1087,2152,3239
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.A.-Bachelor of Fine Arts,2725,3076,5801
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Sc.-Bachelor of Fisheries Science,608,573,1181
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.F.Tech.-Bachelor of Fashion Technology,106,438,544
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.G.L.-Bachelor of General Law,269,182,451
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.A.-Bachelor of Hospital Administration,433,599,1032
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.-Bachelor of Hotel Management,8450,2126,10576
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.C.T.-Bachelor of Hotel Management and Catering Technology,3934,886,4820
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M.S.-Bachelor of Homeopathic Medicine and Surgery,4798,7773,12571
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.H.M.T.T.-Bachelor of Hotel Management, Travel and Tourism",1415,758,2173
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.M-Bachelor of Hospital Management,188,171,359
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.H.T.M.-Bachelor of Hotel and Tourism Management,191,67,258
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.B.F.-Bachelor of International Business and Finance,59,29,88
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.I.M.-Bachelor of Indian Medicine,45,96,141
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.-Bachelor of Journalism,551,318,869
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.J.M.C.-Bachelor of Journalism and Mass Communication,2542,2988,5530
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.L.-Bachelor of Law or Laws,7635,4840,12475
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.I.Sc.-Bachelor of Library & Information Science,10531,8957,19488
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Lib.Sc.-Bachelor of Library Science,7231,7510,14741
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Litt.-Bachelor of Literature,666,1220,1886
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.L.T- Bachelor in Medical Lab Technology,2231,1844,4075
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.M.-Bachelor of Multi Media,254,317,571
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.M.S.-Bachelor of Management Studies,8406,7368,15774
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Mus.-Bachelor of Music,158,216,374
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.N.Y.S.-Bachelor of Naturopathy and Yogic Sciences,431,796,1227
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Nat.(Yogic Sciences)-Bachelor of Naturopathy and Yogic Sciences,77,145,222
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.L.-Bachelor of Oriental Learning,100,158,258
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.O.T.-Bachelor of Occupational Therapy,312,595,907
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Optom.-Bachelor of Clinical Optometry,730,1195,1925
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.A.-Bachelor of Performing Arts,809,722,1531
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.E.-Bachelor of Physical Education,4274,1571,5845
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.E.S.-Bachelor of Physical Education and Sports,181,44,225
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.Ed.-Bachelor of Physical Education,14207,6728,20935
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.O-Bachelor of Prosthetics and Orthotics,45,66,111
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.S.-Bachelor of Professional Studies,78,121,199
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.P.T.-Bachelor of Physiotherapy,6236,12055,18291
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.(Ayu.) -Bachelor of Ayurved in Pharmacy,59,63,122
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Pharm.-Bachelor of Pharmacy,61585,42996,104581
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Plan.-Bachelor of Planning,169,136,305
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.R.S-Bachelor of Rural Studies,1289,484,1773
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.S.- M.S.-Bachelor of Science, Master of Science",1046,752,1798
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.Course-Bachelor of Science (Physician Assistant and Emergency & Trauma Care Management),320,460,780
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.M.S.-Bachelor of Sridhar Medicine and Surgery,112,437,549
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.S.-Bachelor in Social Sciences,129,64,193
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.S.W.-Bachelor of Social Work,2788,3375,6163
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc- Emergency Medicine Technician,21,25,46
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc -Medical Radiology Technician,181,124,305
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc- Operation Theatre Technician,205,182,387
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.SC. (IT)- M.Sc. (IT),203,184,387
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc.- B.Ed.-Bachelor of Science, Bachelor of Education",9546,10540,20086
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc. in Hotel Management and Catering Technology,463,139,602
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Sc. L.L.B.-Bachelor of Science, Bachelor of Law or Laws",50,37,87
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(FD&P)-Bachelor of Science in Footwear Design and Production,1,Not reported,1
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Hons)-Bachelor of Science (Honors),82841,72001,154842
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Nursing)-Bachelor of Science in Nursing,21613,70750,92363
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Post Basic)-B.Sc (Post Basic),3318,14859,18177
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(RFM)-Bachelor of Science in Retail and Fashion Merchandize,9,2,11
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.(Sericulture)-Bachelor of Science in Sericulture,297,107,404
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Sc.-Bachelor of Science,524394,626376,1150770
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Stat.-Bachelor of Statistics,282,283,565
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Tech.-Bachelor of Technology,375645,157068,532713
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"B.Tech-M.Tech-Bachelor of Technology, Master of Technology",2353,755,3108
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.U.M.S.-Bachelor of Unani Medicine and Surgery,1035,1073,2108
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.A.-Bachelor of Visual Arts,237,235,472
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.&A.H.-Bachelor of Veterinary Science & Animal Husbandry,2294,1421,3715
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.V.Sc.-Bachelor of Veterinary Science,494,283,777
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.Voc.-Bachelor of Vocational,7863,7331,15194
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,B.X.R.T- Bachelor in X-Ray Radiographer Technician,210,129,339
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Bachelor in Fashion and Apparel Designing,16,196,212
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Bachelor of Business Administration in Computer Application,9,13,22
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,BAJMC(Bachelor of Arts-Journalism and Mass Communication) 4 years Honours Course,61,44,105
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,BTTM-Bachelor of Tourism and Travel Management,61,76,137
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"Integrated B.B.A M.B.A. - Bachelor of Business Administration, Master of Business Administration",35,17,52
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.A.-Integrated Master of Arts,437,689,1126
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.B.A.-Integrated Master of Business Administration,2069,1490,3559
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.C.A.-Integrated Master of Computer Applications,768,414,1182
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Com.-Integrated Master of Commerce,49,65,114
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Des.-Integrated Master of Design,5,20,25
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated M.Sc.-Integrated Master of Science,3021,2512,5533
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Integrated Ph.D-Integrated Doctor of Philosophy,98,72,170
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,L.L.B.-(Bachelor of Laws) (Hons),35,81,116
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,L.L.B.-Bachelor of Law or Laws,78060,36722,114782
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.A. B.Ed.-Master of Arts, Bachelor of Education",101,92,193
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,M.B.B.S.-Bachelor of Medicine and Bachelor of Surgery,32806,33030,65836
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Com. B.Ed.-Master of Commerce, Bachelor of Education",13,63,76
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,"M.Sc. B.Ed.-Master of Science, Bachelor of Education",68,38,106
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Pharm.D.-Doctor of Pharmacy,2314,3788,6102
+2023-24,Table 34 Programme Out-Turn (Actual),OutTurn_PassOut_Actual,Grand Total,5247310,5705836,10953146

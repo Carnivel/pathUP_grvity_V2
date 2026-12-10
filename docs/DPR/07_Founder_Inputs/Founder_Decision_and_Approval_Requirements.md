@@ -1,0 +1,5 @@
+# Founder checkpoint
+
+Confirmed by programme control: Core is the commercial base case, CMS/Intelligence/Insights/V2 are supporting systems, Karnataka is the technical pilot recommendation, essential discovery is intended free, and A5 and its limitations were accepted. The A6 brief authorized this research and the 14-report specification. No signed opening accounts, new fieldwork results or state decision accompanied it.
+
+Decide in order: identify legal seller and IP owner; approve redacted financial opening and sustainable loss cap; name the independent reviewer and weekly hours; approve private pilot rights and privacy boundary; authorize any separate fieldwork with consent safeguards; choose the commercial catchment only after measured evidence. Approve profile terms, acceptable discount/credit policy and funding restrictions before taking money. Review H3 scenarios as hypotheses and separately authorize workbook implementation. Record recommendations and decisions under different IDs. Never store actual student records, private IDs or bank statements here.

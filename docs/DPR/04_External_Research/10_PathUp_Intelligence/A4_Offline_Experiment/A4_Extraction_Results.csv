@@ -1,0 +1,49 @@
+sample,method,field,risk,raw,normalized,reference,disposition,prespecified_locator,source_context,failure
+SMP-01,plain,institute_id,low,IR-C-C-20653,IR-C-C-20653,IR-C-C-20653,exact,p1 institute header,Institute Name: Kristu Jayanti College [IR-C-C-20653],
+SMP-01,plain,ug_intake,high,3700,3700,3700,exact,p1 sanctioned intake UG3 / 2023-24,UG [3 Years Program(s)] 3700,
+SMP-01,layout,institute_id,low,IR-C-C-20653,IR-C-C-20653,IR-C-C-20653,exact,p1 institute header,Institute Name: Kristu Jayanti College [IR-C-C-20653],
+SMP-01,layout,ug_intake,high,3700,3700,3700,exact,p1 sanctioned intake UG3 / 2023-24,UG [3 Years Program(s)]                 3700,
+SMP-01,windows_ocr,institute_id,low,,,IR-C-C-20653,missing,,,
+SMP-01,windows_ocr,ug_intake,high,,,3700,missing,,,
+SMP-06,plain,institute_id,low,IR-E-C-37013,IR-E-C-37013,IR-E-C-37013,exact,p1 institute header,Institute Name: PSG College of Technology [IR-E-C-37013],
+SMP-06,plain,ug_intake,high,1254,1254,1254,exact,p1 sanctioned intake UG4 / 2023-24,UG [4 Years Program(s)] 1254,
+SMP-06,layout,institute_id,low,IR-E-C-37013,IR-E-C-37013,IR-E-C-37013,exact,p1 institute header,Institute Name: PSG College of Technology [IR-E-C-37013],
+SMP-06,layout,ug_intake,high,1254,1254,1254,exact,p1 sanctioned intake UG4 / 2023-24,UG [4 Years Program(s)]                 1254,
+SMP-06,windows_ocr,institute_id,low,,,IR-E-C-37013,missing,,,
+SMP-06,windows_ocr,ug_intake,high,,,1254,missing,,,
+SMP-11,plain,uvce_gm,high,"56,500",56500,56500,exact,p1 UVCE / col 2 provisional 2026-27,"UVCE 56,500/- - 0/- 22,900/-",
+SMP-11,plain,uvce_cat1,high,"22,900",22900,22900,exact,p1 UVCE / col 5 annual income up to 2.5 lakh,"UVCE 56,500/- - 0/- 22,900/-",
+SMP-11,layout,uvce_gm,high,,,56500,missing,,,method returned empty text
+SMP-11,layout,uvce_cat1,high,,,22900,missing,,,method returned empty text
+SMP-11,windows_ocr,uvce_gm,high,,,56500,missing,,,
+SMP-11,windows_ocr,uvce_cat1,high,,,22900,missing,,,
+SMP-14,plain,kke_sm,high,9347,9347,9347,exact,p1 Applied Electronics and Instrumentation KKE / SM phase 2,"KKE Government Engineering College, Kozhikkode G 9347 14245",
+SMP-14,plain,kke_ez,high,14245,14245,14245,exact,p1 Applied Electronics and Instrumentation KKE / EZ phase 2,"KKE Government Engineering College, Kozhikkode G 9347 14245",
+SMP-14,layout,kke_sm,high,9347,9347,9347,exact,p1 Applied Electronics and Instrumentation KKE / SM phase 2,"KKE   Government Engineering College,                    G        9347     14245",
+SMP-14,layout,kke_ez,high,14245,14245,14245,exact,p1 Applied Electronics and Instrumentation KKE / EZ phase 2,"KKE   Government Engineering College,                    G        9347     14245",
+SMP-14,windows_ocr,kke_sm,high,,,9347,missing,,,
+SMP-14,windows_ocr,kke_ez,high,,,14245,missing,,,
+SMP-12,plain,vtu_ncc,high,,,1,missing,,,method returned empty text
+SMP-12,layout,vtu_ncc,high,,,1,missing,,,method returned empty text
+SMP-12,windows_ocr,vtu_ncc,high,,,1,missing,,,
+SMP-09,html,programme,low,Computer Engineering,Computer Engineering,Computer Engineering,exact,tbody first row column 2,"<td> Bharatiya Vidya Bhavans Sardar Patel Institute of Technology (MUMBAI) </td>
+                            
+                            <td>Computer Engineering</td>
+                            <td>Under Graduate</td>
+                            
+                            <td>
+                                ACCREDITED
+                            </td>
+                            <td>Academic Year 2017-18, 2018-19, 2019-20 and 2020-21, i.e., upto 30-06-2021; Further Accredited for Academic Year 2021-22, 2022-23 and 2023-24, i.e. upto 30-06-2024</td>",
+SMP-09,html,valid_through,high,30-06-2024,30-06-2024,30-06-2024,exact,tbody first row column 5 final extension,"<td> Bharatiya Vidya Bhavans Sardar Patel Institute of Technology (MUMBAI) </td>
+                            
+                            <td>Computer Engineering</td>
+                            <td>Under Graduate</td>
+                            
+                            <td>
+                                ACCREDITED
+                            </td>
+                            <td>Academic Year 2017-18, 2018-19, 2019-20 and 2020-21, i.e., upto 30-06-2021; Further Accredited for Academic Year 2021-22, 2022-23 and 2023-24, i.e. upto 30-06-2024</td>",
+SMP-13,plain,prospectus_year,low,2026-27,2026-27,2026-27,exact,p1 title,PROSPECTUS 2026-27,
+SMP-13,layout,prospectus_year,low,,,2026-27,missing,,,method returned empty text
+SMP-13,windows_ocr,prospectus_year,low,2026-27,2026-27,2026-27,exact,p1 title,PROSPECTUS 2026-27,

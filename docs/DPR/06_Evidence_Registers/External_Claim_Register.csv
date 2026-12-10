@@ -1,0 +1,28 @@
+Claim_ID,Claim,Source_IDs,Locator,Period,A2_Disposition
+A2-C1,"India has 34,582,268 estimated UG students",EXT-SRC-0006,"6TotalEnr, All India, UG total",2023-24,Stock; imputed
+A2-C2,"38,524 national private college respondents",EXT-SRC-0006,"5ManagementCollegeNo, All India, private total",2023-24,Management of participating colleges
+A2-C3,"7,394 private college respondents in three states",EXT-SRC-0006,Table 5 private total across three states,2023-24,Sum; buyer independence unverified
+A2-C4,"3,964,021 regional XI-XII pupils",EXT-SRC-0014,"Table 5.1 p85, three state rows",2025-26,Two-grade population
+A2-C5,"1,848,788 appearances and 1,646,045 passes across four state-board rows",EXT-SRC-0084,Table 3.23 printed pp136-137,2024,Exam records; no national-board allocation
+A2-C6,"15,752,330 appearances and 13,379,200 passes nationally",EXT-SRC-0084,Tables 3.23-24 pp137 and 140,2024,Regular and open board totals
+A2-C7,"24,283 unallotted engineering seats after Karnataka R3",EXT-SRC-0022,Final page 49 Prof Code Total,2026,Single route and stage
+A2-C8,"44,845 general academic vacancies after TNEA supplementary round",EXT-SRC-0038,"Seven community columns, 3,468 rows, pp1-285",2026,A2 direct recount; supersedes H2 subtotal
+A2-C9,"Tamil Nadu March HSE 792,494 appeared and 753,142 passed",EXT-SRC-0086,PDF p7 comparison row 1,2025,Single board examination
+A2-C10,"Kerala recorded 302,943 eligible in higher secondary courses",EXT-SRC-0085,PDF p369 HSS subsection,2025,Vocational separately reported
+A2-C11,General UG portals consolidate within limited remits,EXT-SRC-0087;EXT-SRC-0088,FYUGP CAP prospectus title; TNGASA portal scope,2026-27,"Availability, no usage survey"
+A2-C12,Supplier reports real clients and search distribution pressure,EXT-SRC-0074,Annual report PDF p49 printed pp94-95,FY26,Management disclosure; not private college price evidence
+A2-C13,"Bengaluru Urban has 1,148 AISHE registered colleges",EXT-SRC-0005,PDF p36 district discussion Box 2,2023-24,All ownership classes
+A3-C01,Shiksha FY26 revenue 1698m INR and billings 1637m INR,EXT-SRC-0074,"PDF p10, Shiksha discussion",FY26,Management-reported product figures; no regional split
+A3-C02,IIM Mumbai procured admissions newspaper advertising,EXT-SRC-0115,Rows 106 and 116,2026,Evidence of work orders; no realized digital profile price
+A3-C03,DES Pune solicited course discovery vendors,EXT-SRC-0120,"Vendor selection, category 2",2026,Invitation only; technical annex inaccessible in inspection
+A3-C04,Knwdle publishes sourcing and free tools,EXT-SRC-0112 / EXT-SRC-0123,Chelannur programme list and finder FAQ,Access 2026-12-06,Public feature overlap; no independent accuracy audit
+A3-C05,At least one F03 private candidate is government-managed,EXT-SRC-0116,VTU row 33; KEA 2025 after all rounds PDF p1; F03-KA-001,2025-26,Exclude from private buyer qualification
+A4-C01,Archived KEA schedule labels the engineering/architecture fee provisional,EXT-SRC-0023,"p1 header, UVCE row and columns 2/5",2026-27,"Candidate fees require date, category and amendment check"
+A4-C02,NBA ACCREDITED status can coexist with a past validity date,EXT-SRC-0138,"First tbody row, fifth column",Through 30 June 2024,Current badge requires scoped validity
+A4-C03,PyMuPDF 2.2 has a tagged GNU AGPL v3 licence,EXT-SRC-0171 / EXT-SRC-0177,Tag 2.2 COPYING and release,2026-11-25,Production use subject to deployment-specific review
+A4-C04,Weekly backups cost 20% of VM price in the selected plan,EXT-SRC-0175,"Percentage-based pricing, weekly",2026-12-06,List price excludes tax
+A4-C05,RBI reports INR 93.0431 per USD,EXT-SRC-0176,FBIL rates at 13:00 IST,2026-12-04,Conversion convention only
+A4-C06,Third-party directory reuse requires separate terms,EXT-SRC-0173 / EXT-SRC-0174,IP rights and automated access clauses,A4 inspection,Do not use as commercial bulk feed
+A5-C01,Separate commencement for fiduciary obligations,"EXT-SRC-0183,0184,0272,0273","GSR 843 clauses a–c, 846 rule 1 and corrigendum",2025–27,Core scheduled May 2027
+A5-C02,Shiksha FY26 revenue 1698m and operating PBT 131m,"EXT-SRC-0233,0234","May p36, Oct p37",FY26,Vertical management figures
+A5-C03,Three dated ELEVATE tracks open,EXT-SRC-0274,Call portal key dates and eligibility,10 Dec 2026,"Window verified, eligibility unknown"

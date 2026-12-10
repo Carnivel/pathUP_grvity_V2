@@ -1,0 +1,22 @@
+driver,value,peak
+price,6000,3255366.48
+win,0.45,3227935.18
+delay,3,3435029.08
+renew,0.75,3103710.47
+lag,56,3435029.08
+credit,0.1,3468715.81
+catalogue,9000,3831029.08
+payroll,48000,4649429.08
+host,120.2,3788741.73
+marketing,10000,3831029.08
+season,0.5,3435029.08
+contacts,12,3488616.6
+price 3000 x renewal,0.25,3708501.75
+price 3000 x renewal,0.55,3614691.67
+price 3000 x renewal,0.82,3263328.98
+price 4500 x renewal,0.25,3600704.19
+price 4500 x renewal,0.55,3435029.08
+price 4500 x renewal,0.82,2814469.68
+price 6000 x renewal,0.25,3492906.63
+price 6000 x renewal,0.55,3255366.48
+price 6000 x renewal,0.82,2365610.38

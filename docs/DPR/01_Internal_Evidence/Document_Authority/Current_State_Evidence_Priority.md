@@ -1,0 +1,17 @@
+# Current-State Evidence Priority
+
+**Purpose:** Establishes which internal sources carry highest precedence for current-state verification as of **2026-12-05**, and why.
+
+---
+
+## 1. Evidence Precedence Hierarchy
+
+| Domain / Claim Type | Primary Authoritative Sources | Supporting Sources | Excluded / Subordinate Sources | Rationale |
+|---|---|---|---|---|
+| **Database V2 Serving & Pilot Infrastructure State** | `DOC-0037` (`PATHUP_DATABASE_V2_PRIVATE_PILOT_READINESS_REPORT.md`, 4 Dec 2026) + `Path_Up/pathup_backend/pathup_backend/settings_v2.py`, `pilot.py`, `v2_pilot.py`, `next_frontend/pilot-server.mjs` | `DOC-0032` (Phase 3A Blocker Resolution), `DOC-0036` (Phase 3B Pilot Plan), `DOC-0031` (Course ID Crosswalk) | `DOC-0033` (superseded by 3B.0), `DOC-0045` (`08_DATABASE_DESIGN.md`) | `DOC-0037` is the latest Dec 4 execution checkpoint verifying `0007` migration, 8 serving roles, and loopback gateway `:3100`; code shows subsequent uncommitted rehearsal tooling. |
+| **Database V2 Architecture & Compatibility** | `DOC-0062` (`PATHUP_CORE_DATABASE_V2_DESIGN.md`, 2 Dec 2026) + `Path_Up/pathup_backend/core_v2/*.py` | `DOC-0025` (Physical Schema), `DOC-0006` (API Compatibility), `DOC-0030` (API Parity Matrix) | `DOC-0045`, `DOC-0092` | `core_v2/` source files and Dec 2-4 specs reflect the actual V2 schema (87 tables post-`0007`). |
+| **Legacy Database V1 Coverage & Quality** | `DOC-0063` (`PATHUP_DATABASE_AUDIT.md`, 2 Dec 2026) | `Path_Up/pathup_backend/colleges/models.py` | Marketing copy (`10,000+` in `DOC-0002`) | `DOC-0063` reports exact read-only `COUNT(*)` measurements on `pathup_db` (838 colleges, 4 published, 0 cutoffs). |
+| **CMS V2 & PathUp Studio Implementation** | `DOC-0061` (`PATHUP_CMS_V2_COMPLETE_GUIDE.md`, Dec 2) + `Path_Up/pathup_backend/cms/*.py` + `next_frontend/src/app/studio/*` | `DOC-0050` (Editor V2 P0), `DOC-0007` (DB V2 CMS Integration), `urls_phase3a.py`, `studio/catalog-v2/` | `DOC-0038` Sec 11 (`PROPOSED`), `DOC-0042` stale `PROPOSED` sections, `DOC-0089` | `cms/` and `studio/` code + `DOC-0061` prove full Phases 0–5 implementation; note V2 compatibility replaces legacy studio catalog routes with `/studio/catalog-v2/`. |
+| **PathUp Intelligence Implementation** | `DOC-0029` (`PATHUP_INTELLIGENCE_HANDOFF_CONTRACT.md`, 3 Dec) + `core_v2/handoff.py` + `colleges/importers.py` + root `enrich*.cjs` | `DOC-0044` (`07_PATHUP_INTELLIGENCE_ARCHITECTURE.md`) for target intent only | Any assumption of live crawlers or LLM extraction | Distinguishes the implemented HMAC draft handoff adapter & CLI scripts from proposed AI research automation. |
+| **Security Controls** | Direct inspection of `settings.py` vs `settings_v2.py`, `cms/auth.py`, `cms/mfa.py`, `campus/views.py` vs `core_v2/campus_access.py`, plus `DOC-0026` & `DOC-0027` | `DOC-0046` (`09_SECURITY_ARCHITECTURE.md`) for legacy V1 baseline | — | Legacy `settings.py` and `campus/views.py` remain unhardened in V1 profile while V2 pilot enforces strict DB/auth isolation. |
+| **Public Production Operations & Commercial Traction** | **NO AUTHORITATIVE INTERNAL EVIDENCE IN REPO** (Must be supplied/verified by Founder & Astra) | `DOC-0038` Sec 9 (zero revenue/contracts noted), `DOC-0047` (unverified prod topology) | Local acceptance logs, synthetic benchmarks, `pathup_db` legacy rows | Local loopback acceptance (`127.0.0.1`) cannot prove public `https://pathup.in` operation, traffic, or paying customers. |

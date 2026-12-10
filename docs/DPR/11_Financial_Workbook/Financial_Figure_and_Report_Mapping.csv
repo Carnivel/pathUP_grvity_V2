@@ -1,0 +1,24 @@
+Deliverable_ID,Subject,Workbook_Sheet_Reference,Reporting_Unit,Applicable_Limitation,Workbook_Output_Scope
+DEL-01,Master DPR,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Founder actuals and release gates,All statements and peak gap
+DEL-02,Industry and market,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Eligible buying mandates,Reachable pool is hypothetical
+DEL-03,Competitive intelligence,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Preference against alternatives,No peer margin transfer
+DEL-04,Business model,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Collected renewal,Contract cohort and contribution
+DEL-05,Marketing and GTM,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Partner access and realized CAC,CAC and contact capacity
+DEL-06,Technical architecture,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Production load and recovery,Hosting and engineering
+DEL-07,Intelligence and educational data,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Blind accuracy and maintenance time,Catalogue cost per accepted output
+DEL-08,Operations and HR,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Actual offers and founder time,Role capacity and employer cost
+DEL-09,Legal and regulatory,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Effective settings and legal/CA opinion,Tax and working capital switches
+DEL-10,Financial feasibility,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Opening balances and actual tax,60-month statements and sensitivity
+DEL-11,Funding and investment,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Eligibility and founder limits,"Peak gap, debt and dilution alternatives"
+DEL-12,Risk and mitigation,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Residual risk evidence,Cash trough and downside
+DEL-13,Implementation roadmap,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Named owners and approvals,Staged budget releases
+DEL-14,Executive summary,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Founder approval,"Revenue, loss, peak funding"
+DEL-15,Financial workbook,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Separate H3 authority,All schedules and reference fixtures
+DEL-16,Investor presentation,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Traction unknown,Funding milestone and cash gap
+DEL-17,Business presentation,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Launch and staffing evidence,"Revenue, costs and capacity"
+DEL-18,Founder handbook,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Founder inputs,Runway and spending cap
+DEL-19,Evidence repository,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Rights and URL-only records,Derived only; retain originals
+DEL-20,Reusable visual assets,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),H3 chart tables,Reconcile before rendering
+DEL-21,Structured datasets,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),Replace planning assumptions,Scenario and period outputs
+DEL-22,Document and evidence indexes,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),H3 and A8 crosslinks,Formula IDs
+DEL-23,Master library index,Scenario_Comparison!C5:F21; Annual_Statements!B5:H22; Unit_Economics_BE!B5:B25,INR / INR Lakh (Hypothetical Scenarios),H4/H5/A7 sign-off,Final approved version only

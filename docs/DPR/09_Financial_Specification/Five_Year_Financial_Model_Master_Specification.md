@@ -1,0 +1,7 @@
+# Five-year model contract
+
+Use the assumptions register, scenario definitions, formula register and a6_reference.py together. Build 60 calendar months from a configurable first-of-month start. Default 1 April 2027 aligns planning years with Indian April–March FY. For other starts publish both rolling years 1–5 and fiscal years labelled with partial coverage. Sum period flows, take the last balance and weight ratios by denominators. Preserve full precision until display. INR primary; store vendor currency, original rate/date, exchange rate, tax and settlement date.
+
+The deterministic reference represents expected order volumes, including fractions, aggregated on synchronized 28-day starts. Real orders must use individual dates and integers. Report run-rate, accounting profit, economic profit, operating cash flow, net financing and unmet cash need separately. Negative cash in the unfunded reference measures the cumulative shortfall. H3 must flag the first reserve breach and suppress any assertion that the unfunded enterprise could continue without capital. No balancing plug or implicit overdraft.
+
+Synthetic entity begins with zero assets, debt and equity; the founder's actual opening position is blank. Employee benefits, GST registration, income taxes, founder draw, development policy, working capital terms and funds are switches requiring sign-off. Reference profits are pre-income-tax. Illustrative zero output GST and no extension schedules apply to the benchmark only. Require a CA-reviewed entity case for any operating decision.

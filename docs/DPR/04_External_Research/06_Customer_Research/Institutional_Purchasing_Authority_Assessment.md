@@ -1,0 +1,16 @@
+# From campus records to purchasing accounts
+
+Recount of EXT-DAT-0019 gives 454 unique row identifiers, with 213 Tamil Nadu, 128 Karnataka and 113 Kerala rows. Registry-count frequencies for one through five are 229, 96, 60, 63 and 6. Thus 225 rows carry two or more registry matches. A prefix filter on the cluster field gives 65 flagged rows across 22 distinct literal labels. Labels can overlap economically. H2.1's fieldwork example mentions four RVS campuses; only F03-TN-113 and F03-TN-136 carry the shared-domain RVS label. These are selected engineering-heavy cases. No inclusion probabilities or authority-confirmed buyer denominator were supplied.
+
+| Record inspected | Primary check and disposition |
+|---|---|
+| F03-TN-001 / 1101 | TNEA 2026 Information about Colleges, PDF p4 lists Aalim Muhammed Salegh under self-financing colleges. The code verifies the campus identity. Autonomous status gives no evidence of marketing discretion. |
+| F03-TN-006 / 1111 | Same source PDF p25 explicitly identifies the Rajalakshmi Perungudi off-campus location. Keep a distinct campus record and a candidate group link until a procurement document names the counterparty and campuses covered. |
+| F03-KA-001 / E002 | KEA 2025 vacancy after all rounds, PDF p1 explicitly names Govt. S K S J T Institute. VTU independently lists the government institution in Bengaluru. Quarantine from private prospects and re-screen management classifications before recruitment. |
+| F03-KL-001 / AIK | KEAM 2025 engineering phase 2 PDF p3 identifies the college. AISAT names the Educational and Charitable Trust of Archdiocese of Verapoly as manager. Keep a management link; neither record assigns the recruitment budget or contract signature. |
+
+[VTU affiliated colleges, row 33](https://vtu.ac.in/en/bengaluru-affiliated-colleges/) · [AISAT disclosure](https://aisat.ac.in/about-us/mandatory-disclosure/) · [F03 original](../02_Regional_Markets/F03_Private_Campus_Trust_Crosswalk_Sample.csv)
+
+Keep separate CRM identifiers for campus and programme-year-route, education provider/legal entity, brand, parent trust/university and purchasing account. Record source, effective dates and confidence for each relationship. Affiliating university is a separate role from manager. Parent ownership may coexist with a campus delegation. Record budget owner, beneficiary campuses, PO issuer, authorized signatory role and invoice payer per service and period. Confirm shared purchasing only through a redacted order, delegation or independent role confirmation with scope. If several campuses use the same payer but have separate authority, attach separate opportunities and count unique purchasing mandates using the negotiated scope. Never merge on domain, person name, address or brand alone. Preserve split history, avoid duplicate outreach, and keep ambiguous records out of monetizable counts. B1 in the buyer guide resolves these cases.
+
+Primary source identifiers for the spot checks are EXT-SRC-0045 (TNEA), EXT-SRC-0020 (KEA), EXT-SRC-0028 (KEAM), EXT-SRC-0116 (VTU) and EXT-SRC-0117 (AISAT). A targeted join of the KEA vacancy summary to F03 on the KEA code also identifies E002 when the source name contains the government label. Name matching alone cannot clear the remaining records.

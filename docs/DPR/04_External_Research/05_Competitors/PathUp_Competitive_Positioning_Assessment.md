@@ -1,0 +1,16 @@
+# Competitive positioning | test before claiming an advantage
+
+First test a comparison of two programmes across different routes within a bounded catchment. Show the effective year, campus, fee components, official reference and unresolved fields at the decision point. A1 establishes source-level identity, versioning, editorial and discovery capabilities. The last documented local V2 release held no public educational records. Customer relevance below derives from the decision structure established in A2. Magnitude, repeat use and preference remain unobserved.
+
+Most interface elements can be copied. A harder capability would be a maintained history of source changes, corrections and relationships with reliable local contributors. It becomes commercially valuable only if measurable accuracy endures through amendment cycles and families can find and use it. Budget ongoing editor and independent verifier time for the free catalogue even when no sponsor pays. Compare against the strongest relevant alternative for each task. [A1 baseline](../../02_Internal_Assessment/A1_Internal_Assessment_Executive_Summary.md) · [Competitor matrix](Competitive_Feature_Benchmark.csv)
+
+| Candidate | Why a student might care and existing equivalent | Build, replication and recurring cost | Test and sustainability condition |
+| --- | --- | --- | --- |
+| Cited facts and visible verification | Resolve contradictory claims; Knwdle names official sources | Field-level citations, review state and expiry; easy UI, costly review | Can user recover the original and spot an unresolved field? |
+| Year and route comparison | Prior-round rank and current fee can be confused; Careers360 has historical cutoffs | Versioned route/quota keys and amendment watch; recurring specialist effort | Score year and route errors against the official answer after an amendment |
+| Fee components | Compare compulsory and optional cost; Shiksha compares fees and authorities publish orders | Normalize components and periods; hostel and deposits may remain unknown | Can a family reconstruct comparable outlay without guessing? |
+| Campus and course identity | Similar names or off-campus sites; official codes and Knwdle canonical courses exist | Preserve aliases, effective dates and split/merge history; resolver review is costly | Blind test near-name pairs and record false merges |
+| Regional depth and language | University CAP already serves its own catchment; DISHA spans states | Bilingual editorial and independent review each season; translations are replicable | Test comprehension in chosen language against original portal |
+| Low friction and accessibility | Public browsing is widely available | Anonymous mobile task, keyboard use and readable tables; regression testing | Measure unassisted completion on ordinary devices and abandonment |
+| Commercial neutrality | Sponsored choice could be confused with official ranking | Disclosures, separate inventory and audit trail; potential revenue forgone | Can participants correctly distinguish sponsor and source authority? |
+| Maintenance infrastructure | Corrections benefit users only when published in time | CMS, Intelligence and V2 require operators, release controls and incident response | Trace a changed fee through publication and rollback; time every handoff |

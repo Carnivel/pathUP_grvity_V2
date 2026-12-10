@@ -1,0 +1,7 @@
+# Linked statements and control totals
+
+P&L = earned service − fulfilment − common operating costs − payment fees − bad debts − depreciation − interest − entity-specific tax. Show gross contribution, EBITDA, operating result and profit after tax separately. Retained earnings close at opening plus net profit less distributions. Owner drawings reduce capital/distributions according to entity form. Equity and shareholder loans have separate roll-forwards.
+
+Balance sheet assets = cash + AR + tax recoverables + prepaids + deposits + net equipment. Liabilities = AP + accruals + tax due + refunds due + deferred consideration + debt. Equity = contributed capital + retained earnings. Literal balance check every month including opening. Flag negative pro forma cash as unfunded need. Report the funded alternative only with a dated signed tranche or labelled hypothetical overlay.
+
+Direct operating cash = receipts less cash operating payments and operating taxes. Indirect = profit + depreciation and other noncash charges − Δnet operating assets + Δoperating liabilities; with net AR, avoid adding write-offs a second time. Invest equipment purchases and disposals in CFI. Financing includes equity, debt receipts, principal, distributions; define interest classification consistently with CA. Closing cash = opening + CFO + CFI + CFF. Restricted grants may be deferred and released by matching conditions under CA policy. Funding proceeds never enter customer sales. Use the independent fixtures for invoice tax, lag, debt and equity.

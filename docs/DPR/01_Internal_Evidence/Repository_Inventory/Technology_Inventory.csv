@@ -1,0 +1,23 @@
+Technology,Category,Declared_Version_or_Spec,Manifest_or_Config_Location,Observed_Usage_Status,Notes
+Python,Runtime,3.13 (Windows V2 baseline),Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active in backend & V2 scripts,Legacy root `requirements.txt` contains system install links rather than pinned pip packages
+Django,Backend Framework,6.0.2,Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active (monolith),"Hosts `colleges`, `cms`, `campus`, `core_v2`"
+Django REST Framework,API Framework,3.16.1,Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active across all APIs,"Powers public, Studio, Campus, and Core V2 endpoints"
+django-filter,API Filtering,25.2,Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active in `colleges/views.py`,Provides `CollegeFilter`
+django-cors-headers,CORS Middleware,4.9.0,Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active (misconfigured in legacy `settings.py`),Legacy `settings.py` sets `CORS_ALLOW_ALL_ORIGINS = True`
+django-jazzmin,Admin UI,3.0.4,Path_Up/pathup_backend/requirements-v2-win-py313.txt,Active on `/admin/`,Themes Django Admin (`PathUpAdminSite`)
+MySQL / mysqlclient / PyMySQL,Relational Database,MySQL 9.6.0 (local) / mysqlclient 2.2.8 / PyMySQL 1.1.2,settings.py & settings_v2.py & requirements-v2-win-py313.txt,Active (split local V1 `:3306` vs V2 `:13306`),InnoDB `utf8mb4`; `pathup_db_v2` uses 8 scoped SQL principals + views/triggers
+Redis / Memurai / django-redis,Cache & Message Broker,redis 7.3.0 / django-redis 6.0.0,settings.py & settings_v2.py & v2_local.py,Active in code & local V2 namespaces,V2 serving uses `127.0.0.1:16379` DBs 8/9/10; rehearsal uses `16380` DBs 11/12/13
+Celery,Async Task Queue & Beat,5.6.2,Path_Up/pathup_backend/pathup_backend/celery.py,Active in code; production execution unverified,Queues `default` and `search_indexing` (V2 prefixed `pathup_v2_*`)
+Meilisearch,Search Engine,meilisearch 0.40.0 client / v1.58.0 binary,colleges/search_service.py & .pathup-v2-local/,Active in code; refused connection in Dec 2 V1 audit; verified empty in Dec 4 V2,Zero-downtime index swap implemented in Phase 5
+PyJWT & Cryptography,Auth & Encryption,pyjwt 2.13.0 / cryptography 49.0.0,cms/auth.py & cms/mfa.py & cms/webhooks.py,Active in CMS V2,HS256 JWT + Fernet MFA secrets + MultiFernet webhook secrets
+Segno,QR Code Generation,1.6.6,cms/mfa.py,Active in CMS MFA,Generates TOTP enrollment QR SVGs
+Pandas / OpenPyXL,Tabular Import,pandas 2.3.3 / openpyxl 3.1.5,colleges/importers.py & import_excel_data.py,Active in CLI & Studio import,CSV/Excel parsing and staging
+Pillow,Image Processing,12.3.0,colleges/image_utils.py & cms/media_utils.py,Active,WebP optimization and image validation
+Sentry SDK,Error Tracking,2.54.0,settings.py & requirements-v2-win-py313.txt,Conditional (unset DSN in local),Legacy `settings.py` sets `send_default_pii=True` when DSN is configured
+Next.js & React,Frontend Framework,next 16.1.6 / react 19.2.3,next_frontend/package.json,Active,"App Router with SSR/ISR, proxy.js, BFF API routes, and `pilot-server.mjs`"
+Tiptap,Rich Text Editor,@tiptap/react 3.35.1 (MIT) + 8 extensions,next_frontend/package.json,Active in Studio Article Editor V2,Powers document-first canvas and custom PathUp block nodes
+Tailwind CSS,Styling,v4 (@tailwindcss/postcss),next_frontend/package.json,Active alongside route CSS files,Used heavily in Studio and newer UI
+Framer Motion & Lucide React,UI Motion & Icons,framer-motion ^12.34.3 / lucide-react ^0.575.0,next_frontend/package.json,Active,Frontend animations and iconography
+Vitest & Playwright,Testing Frameworks,vitest 5.1.2 / @playwright/test 1.65.1,next_frontend/package.json,Active in frontend test suites,"Unit/editor tests + E2E specs (`article-editor-v2`, `catalog-v2`, `phase3a-acceptance`)"
+AI / LLM SDKs,AI Extraction / Recommendations,None declared,Checked `requirements-v2-win-py313.txt` and `package.json`,NOT PRESENT IN CODEBASE,Zero OpenAI/Anthropic/Gemini/LangChain dependencies exist
+Billing / Payment Gateways,Monetization / SaaS Billing,None declared,Checked Python & Node manifests and apps,NOT PRESENT IN CODEBASE,Zero Razorpay/Stripe/subscription dependencies or code exist

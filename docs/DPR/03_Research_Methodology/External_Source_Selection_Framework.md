@@ -1,0 +1,9 @@
+# External source selection framework
+
+1. Select the source competent to establish the exact claim. Prefer official statistics with definitions, regulators and gazettes for legal scope, official institutions/counselling for campus facts, audited or exchange filings for reported finances, official vendor pricing for list cost, and original research for behavioural measurements. Authority varies by claim, geography, period, jurisdiction and analytic population.
+2. Inspect original tables, footnotes, revisions and denominators. Check timeliness, granularity, coverage, sampling, completeness, comparability and license/reuse terms separately. Government counts may omit private pathways, named commercial metrics may use nonstandard definitions, and automation rights can differ from public access.
+3. Prefer independent evidence when a claim is consequential or uncertain. An issuer’s prospectus may establish its current published fees for an exact scope. A promotional placement claim needs exact cohorts and outcome definitions, with corroboration where available. Check both publication date and effective/data date.
+4. Use a secondary source only where the primary source is inaccessible or the secondary work supplies distinct analysis. Preserve the underlying citation, flag the gap, and restrict inference. Classify as accepted, accepted with limits, pending verification or rejected with a reason.
+5. Collect under authorized public access. Retain clean original filenames and source metadata, page/table identifiers, revisions, access status and reuse restrictions. No invented link or replacement for an inaccessible source. Log blocker and feasible primary alternatives. Avoid copying sensitive or unnecessary material.
+
+Hydrogen acquires and extracts. Astra determines admissibility, statistical comparability and claim interpretation. See [verification protocol](Evidence_and_Claim_Verification_Protocol.md).

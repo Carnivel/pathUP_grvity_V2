@@ -1,0 +1,19 @@
+Limitation_ID,Evidence_Boundary,Consequence,Closure
+A2-L1,State-board records omit residence allocation for central boards and repeat behaviour,No unique resident discovery count,F02 and A3 user tasks
+A2-L2,Entry flow is missing across institution-managed and general-degree routes,No all-UG admission or applicant rate,F01/F05
+A2-L3,"Nonresponse, multiple campuses and shared trusts",Private management totals cannot be used as customer counts,F03 and buyer interviews
+A2-L4,Information architecture observed; customer harm and substitution unmeasured,No regional adoption estimate,A3 matched user tasks
+A2-L5,"No realized regional net prices, conversion, retention or delivery limits","Monetary TAM, SAM and SOM withheld","A3 contracts, A4 coverage and A6 operating model"
+A2-L6,"Rounds, categories and amendments vary; H2 missed TNEA branch rows",No statewide fill-rate comparison,F04
+A2-L7,Publication lag and changing legal status,2023-24 supply frame requires refresh before outreach,F03
+A2-L8,No validated district-level access or interstate flow panel across three states,No commercial launch selection,F02/F03 and founder confirmation
+A3-L01,No founder-executed sessions or transactions available,"Preference, price, channels and renewal unvalidated",Separate authorization and fieldwork protocol
+A3-L02,One public institute inside selected private crosswalk; group rules heuristic,Re-screen candidates; independent buying mandates unknown,Confirm management and actual purchasing authority per account
+A3-L03,Competitor web pages and public award scopes differ,Incomplete access and no comparable local private unit price,Inspect a redacted comparable purchase and time delivery
+A3-L04,No comparable regional distribution or maintenance cost,Commercial launch geography open,Matched catchment experiments and A4 time audit
+A4-L01,"Seven purposively chosen documents, one reference reader, twelve prespecified targets",Accuracy cannot generalize to new layouts or autonomous evidence discovery,Blind independent reference labels and unseen editions
+A4-L02,"No observed human labour, approval queue, amendment cycle or end-to-end production load",Commercial coverage and sustainable price unknown,Measure complete dossiers and subsequent updates
+A4-L03,"NAAC and Kerala fee orders, commercial rights and bilingual OCR remain incomplete",Withhold affected claims and unlicensed access,A4 follow-up manifest and A5 rights review
+A4-L04,"Historical synthetic benchmark only, functioning live controls unverified",Public release and production capacity unqualified,"Approved environment-specific role, restore and load tests"
+A5-L01,No live processing or processor account inspection,No assertion of production safety or live exposure,Synthetic staging trace and operator evidence
+A5-L02,No current wage determination or role-matched private offers,No legally validated minimum payroll or total burn,Operative wage orders and offers by role and place

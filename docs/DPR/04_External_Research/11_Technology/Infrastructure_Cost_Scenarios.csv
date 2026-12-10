@@ -1,0 +1,4 @@
+plan,vendor,region,pricing_date,billing,vm_count,vm_usd,weekly_backup_usd,spaces_usd,mysql_usd,subtotal_usd,fx_inr_per_usd,subtotal_inr,treatment
+shared,DigitalOcean,BLR1 intended; confirm inventory,2026-12-06,USD per full month,1,48.0,9.6,5.0,0,62.6,93.0431,5824.5,Pre-tax list rates; no credit; within included transfer; sizing unqualified
+split,DigitalOcean,BLR1 intended; confirm inventory,2026-12-06,USD per full month,2,96.0,19.2,5.0,0,120.2,93.0431,11183.78,Pre-tax list rates; no credit; within included transfer; sizing unqualified
+managed_floor,DigitalOcean,BLR1 intended; confirm inventory,2026-12-06,USD per full month,1,48.0,9.6,5.0,15.15,77.75,93.0431,7234.1,Pre-tax list rates; no credit; within included transfer; sizing unqualified

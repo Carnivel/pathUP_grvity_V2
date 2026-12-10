@@ -1,0 +1,11 @@
+Cycle,Pool,Counselling_Stage,PDF_Pages,Branch_Rows_Parsed,Colleges_With_Vacancies_Or_Listed,OC_Vacant,BC_Vacant,BCM_Vacant,MBC_Vacant,SC_Vacant,SCA_Vacant,ST_Vacant,Total_Vacant_Seats,Source_File
+TNEA 2026,General Academic,After Round 1,301,3462,417,43302,42119,5665,32422,25824,5331,1773,156436,TNEA_2026_Gen_Acad_Vacancy_After_R1.pdf
+TNEA 2026,General Academic,After Round 2,284,3462,417,20974,30428,4187,23434,21091,4772,1598,106484,TNEA_2026_Gen_Acad_Vacancy_After_R2.pdf
+TNEA 2026,General Academic,After Round 3,283,3462,417,5172,16906,2531,12258,12105,3345,1295,53612,TNEA_2026_Gen_Acad_Vacancy_After_R3.pdf
+TNEA 2026,General Academic,After SCA-to-SC Conversion,287,3456,417,3869,14548,2262,9886,10011,2679,1195,44450,TNEA_2026_Gen_Acad_Vacancy_After_SCA_SC.pdf
+TNEA 2026,General Academic,After Supplementary,285,3462,417,3867,14535,2258,9876,9997,3069,1194,44796,TNEA_2026_Gen_Acad_Vacancy_After_Supp.pdf
+TNEA 2026,Govt 7.5% School Academic,After Round 1,297,3462,417,3493,3361,476,2515,2038,428,140,12451,TNEA_2026_Govt_Acad_Vacancy_After_R1.pdf
+TNEA 2026,Govt 7.5% School Academic,After Round 2,293,3456,417,222,571,204,342,803,258,81,2481,TNEA_2026_Govt_Acad_Vacancy_After_R2.pdf
+TNEA 2026,Govt 7.5% School Academic,After Round 3,284,3456,417,0,0,0,0,0,20,11,31,TNEA_2026_Govt_Acad_Vacancy_After_R3.pdf
+TNEA 2026,Govt 7.5% School Academic,After SCA-to-SC Conversion,286,3456,417,0,0,0,0,0,0,6,6,TNEA_2026_Govt_Acad_Vacancy_After_SCA_SC.pdf
+TNEA 2026,Govt 7.5% School Academic,After Supplementary,284,3462,417,0,0,0,0,0,4,6,10,TNEA_2026_Govt_Acad_Vacancy_After_Supp.pdf

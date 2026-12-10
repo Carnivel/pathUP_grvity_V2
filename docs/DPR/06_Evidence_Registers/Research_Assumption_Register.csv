@@ -1,0 +1,16 @@
+Assumption_ID,Input,Working_Definition,Restriction,Validation_Phase,Required_Evidence
+A2-A01,Transition proxy,Exam appearances and passes bound the scale of a board event,Do not treat them as adoption bounds,A3,Observed discovery behaviour by pathway
+A2-A02,Qualified buyer count,Identify unique legal budget owners with an active relevant UG offering,,A3/A4,"Verify group, ownership, campus and budget owner"
+A2-A03,Annual spend per buyer,Comparable annual net spend for a specified visibility or enquiry service,,A3/A6,Signed comparable scopes or paid pilots with tax and term normalized
+A2-A04,Serviceability,Share of unique buyers reachable in supported languages with current verified fields,,A4,Timed catalogue audit and operating capacity
+A2-A05,Sales motion,"Seller capacity, reachable accounts, monthly qualified meetings, close rate and lag",,A3/A6,Pipeline cohorts by month and segment
+A2-A06,Retention and delivery,"Renewal probability, term, onboarding slots and ongoing service capacity",,A3/A6,Renewal cohorts and operating logs
+A2-A07,Monetized unit,Select one non-overlapping annual spend per buyer or per incremental service,,A3,"Contract bundles, attribution, consent and refunds"
+A3-A01,Independent buying mandate,A campus may share or hold a delegated budget,No group factor or private-account count from F03,Fieldwork/A6,Scope of prior order plus payer and signatory role
+A3-A02,Profile price,One defined four-week placement at one of two test prices,No projection use,Fieldwork/A6,"Comparable delivery, realized cash, credits and renewal"
+A3-A03,Acquisition and refresh cost,Loaded founder and editor hours plus attributable channel spend,No imputed conversion or recurring margin,A4/A6,Time logs and matured cohorts
+A4-A01,Productive labour cost and time,INR 300/hour; 100 productive hours/person-month,Scenario only; excludes engineering overhead,A6,"Timed diaries, payroll and contractor quotes"
+A4-A02,Document reuse and update load,model.py CASES; one shared order per up to 25 campuses,Single-route planning construct; no measured yield,A4 pilot / A6,"Observed amendments, translation and effective scope"
+A4-A03,Monthly hosting,8 GiB regular VM; weekly backup; within included egress,Pre-tax nominal prices; no capacity or regional inventory guarantee,A6,"Regional checkout, restore and target-environment test"
+A5-A01,Unsigned external funding,Zero inflows in baseline,No inference on founder capital,A6,Award or signed investment agreement and draw conditions
+A5-A02,Staff envelopes,Illustrative seats and occupation means,Not payroll forecasts or lawful wage floors,A6,"Local floor, offers and productive hours"

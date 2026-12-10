@@ -1,0 +1,20 @@
+sample,method,attempted,correct,incorrect,missing,extraction_wall_seconds,processing_failure
+SMP-01,plain,2,2,0,0,0.050634,
+SMP-01,layout,2,2,0,0,0.081236,
+SMP-01,windows_ocr,2,0,0,2,0.496358,
+SMP-06,plain,2,2,0,0,0.065954,
+SMP-06,layout,2,2,0,0,0.089685,
+SMP-06,windows_ocr,2,0,0,2,0.242254,
+SMP-11,plain,2,2,0,0,0.182223,
+SMP-11,layout,2,0,0,2,0.009721,method returned empty text
+SMP-11,windows_ocr,2,0,0,2,0.321792,
+SMP-14,plain,2,2,0,0,0.114603,
+SMP-14,layout,2,2,0,0,0.177698,
+SMP-14,windows_ocr,2,0,0,2,0.324551,
+SMP-12,plain,1,0,0,1,0.31483,method returned empty text
+SMP-12,layout,1,0,0,1,0.453207,method returned empty text
+SMP-12,windows_ocr,1,0,0,1,0.213172,
+SMP-09,html,2,2,0,0,0.075137,
+SMP-13,plain,1,1,0,0,0.176999,
+SMP-13,layout,1,0,0,1,0.194053,method returned empty text
+SMP-13,windows_ocr,1,1,0,0,0.156417,

@@ -1,0 +1,13 @@
+# Commercial governance for the pilot
+
+| Decision | Rule and accountable role | Evidence or stop condition |
+|---|---|---|
+| Paid visibility and profiles | Sales may sell a separate, plainly labelled sponsor module. Editorial owns factual fields and independent corrections for all colleges. | Screenshot and order bind exact placement; suspend if a sponsor seeks an unsupported statistic or organic rank change. |
+| Ranking and recommendations | Publish user-selected criteria, year, weights if used, coverage and treatment of missing values. Keep sponsor eligibility outside organic scoring. | Rerun the same query before and after a sponsorship change; investigate any unexplained order change. |
+| Verification | Reviewer attaches source, scope, effective date and correction status per field. A badge must describe the check and expire or be withdrawn. | No purchasable badge, fabricated statistics or guarantee of accuracy. Log reversals and notify affected users where feasible. |
+| Sponsored articles | Label at entry and on article, identify payer, distinguish promotional copy from evidence-backed facts. Commercial staff cannot veto factual corrections. | Run recognition test in the local language; withdraw confusing presentation. |
+| Enquiries | Leave browsing anonymous; request separate affirmative permission for a named recipient and purpose. Show optional fields, withdrawal route and implications before sharing. | Keep minimum necessary event evidence with restricted access, retention and deletion schedule. Suppress revoked or misrouted requests, investigate and credit when warranted. |
+| Institutional amendments | Treat submissions as claims pending source checks. Keep who reviewed, changes, dates and appeal outcome; retain public correction route for non-paying institutions. | Escalate contested facts to an independent reviewer. Where the founder holds both roles, defer contested publication until independent review. |
+| Recruitment and referrals | Identify material payments to students, counsellors or distributors; prohibit payment-driven steering. Avoid student data exchanges as a partner benefit. | Suspend use following unauthorized contact, unresolved disclosure failures or unsafe minor participation. |
+
+Assign a named operator and backup before a real pilot. Restrict access by role, agree downstream use and deletion with the institution, test withdrawal and complaint handling, and retain aggregate reporting wherever possible. Have A5 review applicable privacy, child safeguarding, advertising, referral, contractual and tax obligations. This is a proposed operating policy.

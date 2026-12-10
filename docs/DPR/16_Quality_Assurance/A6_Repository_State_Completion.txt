@@ -1,0 +1,98 @@
+.
+e63ee60ccffdc1b0de4b34cb2db8f4c633f775ec
+## feature/pathup-database-v2
+ m Path_Up
+ M next_frontend/pilot-server.mjs
+ M next_frontend/src/app/api/campus/[...path]/route.js
+ M next_frontend/src/app/colleges/page.jsx
+ M next_frontend/src/app/components/colleges/FilterSidebar.jsx
+ M next_frontend/src/app/components/colleges/FinderHeroAndQuickStrips.jsx
+ M next_frontend/src/app/components/colleges/LoadMoreColleges.jsx
+ M next_frontend/src/app/fee-atlas/page.jsx
+ M next_frontend/src/app/studio/StudioShell.jsx
+ M next_frontend/src/app/studio/audit-logs/page.jsx
+ M next_frontend/src/app/studio/catalog-v2/page.jsx
+ M next_frontend/src/app/studio/colleges/[id]/edit/page.jsx
+ M next_frontend/src/app/studio/colleges/[id]/preview/page.jsx
+ M next_frontend/src/app/studio/colleges/page.jsx
+ M next_frontend/src/app/studio/components/editor/ArticleCanvas.jsx
+ M next_frontend/src/app/studio/components/editor/ArticleEditorV2.jsx
+ M next_frontend/src/app/studio/components/editor/__tests__/pathupBlockAdapter.test.jsx
+ M next_frontend/src/app/studio/components/editor/__tests__/persistenceAndRecovery.test.js
+ M next_frontend/src/app/studio/components/editor/pathupBlockAdapter.js
+ M next_frontend/src/app/studio/components/editor/useSerializedAutosave.js
+ M next_frontend/src/app/studio/courses/[id]/edit/page.jsx
+ M next_frontend/src/app/studio/courses/page.jsx
+ M next_frontend/src/app/studio/dashboard/page.jsx
+ M next_frontend/src/app/studio/seo/page.jsx
+ M next_frontend/src/app/studio/studio.css
+ M next_frontend/src/app/studio/taxonomy/page.jsx
+ M next_frontend/src/app/studio/verification/page.jsx
+ M next_frontend/src/lib/catalogMode.js
+ M next_frontend/src/lib/cmsApi.js
+ M next_frontend/src/lib/pilotFetch.js
+ M next_frontend/src/lib/studioServer.js
+?? docs/DPR/
+?? next_frontend/e2e/catalog-v2-rehearsal.spec.mjs
+?? next_frontend/src/app/studio/catalog-v2/Advanced.jsx
+?? next_frontend/src/app/studio/catalog-v2/CatalogShell.jsx
+?? next_frontend/src/app/studio/catalog-v2/GuidedForm.jsx
+?? next_frontend/src/app/studio/catalog-v2/ProposalDetail.jsx
+?? next_frontend/src/app/studio/catalog-v2/Publication.jsx
+?? next_frontend/src/app/studio/catalog-v2/Records.jsx
+?? next_frontend/src/app/studio/catalog-v2/Sources.jsx
+?? next_frontend/src/app/studio/catalog-v2/Workspace.jsx
+?? next_frontend/src/app/studio/catalog-v2/[id]/
+?? next_frontend/src/app/studio/catalog-v2/advanced/
+?? next_frontend/src/app/studio/catalog-v2/forms.js
+?? next_frontend/src/app/studio/catalog-v2/forms.test.js
+?? next_frontend/src/app/studio/catalog-v2/new/
+?? next_frontend/src/app/studio/catalog-v2/publication/
+?? next_frontend/src/app/studio/catalog-v2/records/
+?? next_frontend/src/app/studio/catalog-v2/shared.jsx
+?? next_frontend/src/app/studio/catalog-v2/sources/
+?? next_frontend/src/app/studio/components/editor/__tests__/editorRaceFixes.test.jsx
+Path_Up
+d7ea6e435efce0ae7107bd84da0e24a30734eddd
+## feature/pathup-database-v2
+ M .gitignore
+ M pathup_backend/cms/auth.py
+ M pathup_backend/cms/blocks.py
+ M pathup_backend/cms/media_utils.py
+ M pathup_backend/cms/outbox.py
+ M pathup_backend/cms/proposal_services.py
+ M pathup_backend/cms/serializers.py
+ M pathup_backend/cms/services.py
+ M pathup_backend/cms/tasks.py
+ M pathup_backend/cms/tests_phase1.py
+ M pathup_backend/cms/tests_phase5_m1.py
+ M pathup_backend/cms/views.py
+ M pathup_backend/cms/views_phase1.py
+ M pathup_backend/cms/views_phase5.py
+ M pathup_backend/colleges/management/commands/sync_meilisearch.py
+ M pathup_backend/colleges/management/commands/sync_search.py
+ M pathup_backend/colleges/search_service.py
+ M pathup_backend/colleges/signals.py
+ M pathup_backend/colleges/tasks.py
+ M pathup_backend/colleges/tests.py
+ M pathup_backend/colleges/views.py
+ M pathup_backend/pathup_backend/__pycache__/settings.cpython-313.pyc
+ M pathup_backend/pathup_backend/settings.py
+?? pathup_backend/.env.v2.example
+?? pathup_backend/core_v2/
+?? pathup_backend/pathup_backend/pilot.py
+?? pathup_backend/pathup_backend/settings_v2.py
+?? pathup_backend/pathup_backend/urls_phase3a.py
+?? pathup_backend/pathup_backend/urls_phase3a_campus.py
+?? pathup_backend/pathup_backend/urls_phase3a_governance.py
+?? pathup_backend/pathup_backend/urls_v2.py
+?? pathup_backend/requirements-v2-win-py313.txt
+?? pathup_backend/v2_checks.py
+?? pathup_backend/v2_governance_grants.py
+?? pathup_backend/v2_lifecycle.py
+?? pathup_backend/v2_local.py
+?? pathup_backend/v2_phase3a_guards.py
+?? pathup_backend/v2_pilot.py
+?? pathup_backend/v2_pilot_grants.py
+?? pathup_backend/v2_rehearsal_cms.py
+?? pathup_backend/v2_test_targets.py

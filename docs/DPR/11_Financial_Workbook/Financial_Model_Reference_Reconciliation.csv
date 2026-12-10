@@ -1,0 +1,33 @@
+Check_ID,Scope,Metric,Workbook_Value_INR,A6_Reference_INR,Abs_Diff_INR,Status
+CHK-S1-REV,Downside,5-Yr Revenue,21735.0,21735.0,0.0,PASS
+CHK-S1-PROF,Downside,5-Yr Operating Profit,-3978426.38,-3978426.38,0.002,PASS
+CHK-S1-PEAK,Downside,Peak Funding Gap,4078426.38,4078426.38,0.002,PASS
+CHK-S2-REV,Base,5-Yr Revenue,569088.0,569088.0,0.002,PASS
+CHK-S2-PROF,Base,5-Yr Operating Profit,-3335029.08,-3335029.08,0.0039,PASS
+CHK-S2-PEAK,Base,Peak Funding Gap,3435029.08,3435029.08,0.0037,PASS
+CHK-S3-REV,Upside,5-Yr Revenue,7802338.42,7802338.42,0.0014,PASS
+CHK-S3-PROF,Upside,5-Yr Operating Profit,-855297.15,-855297.15,0.0002,PASS
+CHK-S3-PEAK,Upside,Peak Funding Gap,1056707.45,1056707.45,0.0023,PASS
+CHK-S4-REV,Bootstrap,5-Yr Revenue,82472.73,82472.73,0.0027,PASS
+CHK-S4-PROF,Bootstrap,5-Yr Operating Profit,-1144079.02,-1144079.02,0.0005,PASS
+CHK-S4-PEAK,Bootstrap,Peak Funding Gap,1194079.02,1194079.02,0.0005,PASS
+CHK-A-DO-Y1,Downside Y1,Annual Operating Profit,-801576.53,-801576.53,0.0002,PASS
+CHK-A-DO-Y2,Downside Y2,Annual Operating Profit,-799447.82,-799447.82,0.0002,PASS
+CHK-A-DO-Y3,Downside Y3,Annual Operating Profit,-800422.05,-800422.05,0.0012,PASS
+CHK-A-DO-Y4,Downside Y4,Annual Operating Profit,-788489.85,-788489.85,0.0043,PASS
+CHK-A-DO-Y5,Downside Y5,Annual Operating Profit,-788490.13,-788490.13,0.0035,PASS
+CHK-A-BA-Y1,Base Y1,Annual Operating Profit,-673458.92,-673458.92,0.0037,PASS
+CHK-A-BA-Y2,Base Y2,Annual Operating Profit,-593996.92,-593996.92,0.003,PASS
+CHK-A-BA-Y3,Base Y3,Annual Operating Profit,-595591.67,-595591.67,0.0049,PASS
+CHK-A-BA-Y4,Base Y4,Annual Operating Profit,-731142.21,-731142.21,0.0047,PASS
+CHK-A-BA-Y5,Base Y5,Annual Operating Profit,-740839.37,-740839.37,0.0023,PASS
+CHK-A-UP-Y1,Upside Y1,Annual Operating Profit,-530920.42,-530920.42,0.0017,PASS
+CHK-A-UP-Y2,Upside Y2,Annual Operating Profit,310797.79,310797.79,0.0027,PASS
+CHK-A-UP-Y3,Upside Y3,Annual Operating Profit,310797.79,310797.79,0.0027,PASS
+CHK-A-UP-Y4,Upside Y4,Annual Operating Profit,200761.75,200761.75,0.0032,PASS
+CHK-A-UP-Y5,Upside Y5,Annual Operating Profit,-1146734.06,-1146734.06,0.0003,PASS
+CHK-A-BO-Y1,Bootstrap Y1,Annual Operating Profit,-230036.29,-230036.29,0.0013,PASS
+CHK-A-BO-Y2,Bootstrap Y2,Annual Operating Profit,-219199.03,-219199.03,0.0035,PASS
+CHK-A-BO-Y3,Bootstrap Y3,Annual Operating Profit,-224328.86,-224328.86,0.003,PASS
+CHK-A-BO-Y4,Bootstrap Y4,Annual Operating Profit,-235231.47,-235231.47,0.0015,PASS
+CHK-A-BO-Y5,Bootstrap Y5,Annual Operating Profit,-235283.37,-235283.37,0.0028,PASS

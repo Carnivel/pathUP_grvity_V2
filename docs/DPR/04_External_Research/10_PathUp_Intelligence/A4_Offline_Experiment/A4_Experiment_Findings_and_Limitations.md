@@ -1,0 +1,22 @@
+# What the seven-document exercise established
+Plain pypdf matched 9/10 PDF fields after normalization. Layout mode matched 6/10 on the same pages. The archived NBA HTML row yielded 2/2. Using plain PDF text and HTML as the baseline gives 11/12 exact and complete (91.7%), 1/12 missing and 0/11 incorrect returned values (0/12 attempts). Seven of eight high-risk fields matched, including both provisional UVCE fee categories and both KKE phase-two cutoff categories. The scanned special-category NCC seat count remained missing. All four lower-risk items matched. Numeric count/amount/rank values matched 6/7. The NBA date is evaluated separately as a date. The two UVCE values require grouping-comma removal for canonical numeric equality.
+
+For the baseline, one of seven document operations returned an empty text layer. Layout mode had three failures among six PDF operations. All 11 returned baseline values agree with their prespecified source cells. The script records the source text around each match and carries the supplied locator forward, so a separate automatic evidence-attribution accuracy has no measured denominator. The page and table targets were specified in advance. Independent locator discovery, entity matching and whole-document completeness were not tested. Required-field completeness here refers only to the twelve experimental targets. No post-extraction repairs were applied. One baseline field would require manual entry or a different tool. An actual human correction rate is unmeasured.
+
+The HTML result tests a single fixed table row. The rank rules target a named row, and the fee rules assume a known table layout. A correct integer alone does not prove that future releases retain this layout. The Calicut measurement tests its cover year only. No Kannada translation, whole-prospectus extraction or eligibility interpretation was validated. Six page renders were retained for independent checking. No human timed the work. Agent active time and queue-to-approval elapsed time were not instrumented. Per-method elapsed processing seconds are in the results. No external AI requests or model tokens, paid translation or managed OCR. Windows en-US OCR ran on all six rendered pages. The same rules recovered 1/10 PDF targets (the prospectus year), with 9/10 missing, 0 wrong and 0/6 failed API calls. OCR returned the seat-table row heading without its seat count, and flattened the rank table into columns. This result is specific to the supplied resolution, language pack and line-based rules. Kannada, Malayalam and Tamil OCR were unavailable in the installed Windows language inventory. A human visual read could recover the scanned seat cell. No inference about commercial operating cost or regional accuracy follows from twelve selected fields.
+
+### Operational measurement coverage
+|H2.2 metric|A4 observation|
+|---|---|
+|OPM-01 discovery|Already archived input. Human search and elapsed discovery time unmeasured.|
+|OPM-02 institution and OPM-03 offering|Selected header, programme and intake cells only. Method runtime recorded; no complete dossier timed.|
+|OPM-04 fee verification|Two targeted category values read from one provisional fee row. Actual human verification time pending.|
+|OPM-05 rework|Baseline requires one missing field supplied to match the references. No production record was corrected.|
+|OPM-06 independent review|No second human. No approval latency or human minutes observed.|
+|OPM-07 evidence preparation|Sample file hashes checked; locators preassigned. No independent locator creation or timed evidence registration.|
+|OPM-08 AI usage|Zero external extraction calls. No separate approved offline model/weights and metering harness were established. Agent reading to label the references was not evaluated as an independent extraction method.|
+|OPM-09 multilingual|Mixed-script fee original inspected; local English OCR trial. Regional language translation quality and staffing unmeasured.|
+|OPM-10 publication|No publication rehearsal or release activation.|
+|OPM-11 maintenance|No longitudinal observation. Record subsequent amendment and no-change effort in the founder pilot.|
+
+The baseline had zero observed identity-processing attempts: entity error rate is undefined. Document processing failure counts empty output or exception separately from downstream field-rule abstention. The OCR engine returned text on all six images despite nine missing fields. Document read success alone overstates useful coverage.

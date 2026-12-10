@@ -1,0 +1,23 @@
+Formula_ID,Output,Workbook_Sheet,Cell_Range,Equation_Spec,Control
+F01,Eligible contacts,Market_and_Funnel,G6:G71,"MIN(unused independent mandates, staffed contacts × season)",Never reuse pool on exhaustion
+F02,Qualified / proposed,Market_and_Funnel,J6:K71,Contacts × qualified share; qualified × proposal share,Separate counts and dates
+F03,New accepted,Market_and_Funnel,Q6:Q71,"MIN(lagged proposals × win, slots − eligible renewals)",Lost excess held out of revenue
+F04,Active mandates,Market_and_Funnel,R6:R71,Prior active − expiries + new + repeats,No double-count at renewal
+F05,Contracted,Revenue_AR_Deferred,F6:F71,Starts × list × (1−discount),Tax excluded
+F06,Net billed,Revenue_AR_Deferred,G6:G71,Contracted − credits,Issue actual invoice and credit note separately
+F07,Earned,Revenue_AR_Deferred,B78:BI78,Net consideration × overlap days / 28,Service dates inclusive start exclusive end
+F08,Deferred,Revenue_AR_Deferred,B84:BI84,Opening + net billed ex GST − earned,Close residual at period end
+F09,AR,Revenue_AR_Deferred,B82:BI82,Opening + gross bills − credits − cash applied − TDS − writeoffs,Age unpaid invoices
+F10,GST payable,Capex_WC_Tax_Funding,Tax/GST switches (0 in ref),Opening + output tax − eligible offsets − remittances ± credit adjustments,Confirm RCM and place of supply
+F11,Collected,Revenue_AR_Deferred,B79:BI79,Due invoice balances × (1−loss) less TDS,Do not equate gateway net deposit with gross customer receipt
+F12,Cost,Opex_Schedule,B19:BI19,Fixed × (1+buffer) + starts × delivery + fees + writeoffs + depreciation,One cost ID per ledger event
+F13,Net equipment,Capex_WC_Tax_Funding,B9:BI9,Opening + purchases − depreciation − disposals at carrying amount,Never depreciate below residual
+F14,Operating profit,Monthly_PL,B14:BI14,Earned − operating expense,Show income tax and interest separately
+F15,Equity,Monthly_BS,B12:BI14,Opening capital + new contributions + retained profit − distributions,Debt proceeds excluded
+F16,Cash,Monthly_CF,B18:BI18,Opening cash + CFO + CFI + CFF,Match BS and direct/indirect cash
+F17,Peak need,Unit_Economics_BE,B20,"MAX(0, max(reserve − unfunded closing cash))",Report month of trough and opening breach
+F18,Continuous institutions,Unit_Economics_BE,B14,CEILING((fixed+dep)×28/(365.25/12)/contribution),Reject nonpositive contribution
+F19,Customer payback,Unit_Economics_BE,B10,First period cumulative net contribution covers fully loaded CAC,Blank if never achieved
+F20,Financing,Capex_WC_Tax_Funding,B20:BI25,Closing debt = opening + draws − principal; interest = opening × annual rate/12,Equity and loan principal bypass sales
+F21,Finite customer value,Unit_Economics_BE,B6:B10,Sum cycle contribution × survival to that cycle − CAC,No extrapolation beyond measured horizon
+F22,Annual flows / stocks,Annual_Statements,B5:H22,Sum monthly flow; closing stock = last month,Fiscal year April to March; label partial periods

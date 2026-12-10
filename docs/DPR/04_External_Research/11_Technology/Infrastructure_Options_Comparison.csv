@@ -1,0 +1,6 @@
+"option","data placement","services and operations","cost basis","decision"
+"Single VPS","app MySQL Redis Celery and search share one host","cheapest to operate; one outage affects all; restore from external backup","one regular 8 GiB Basic VM plus weekly backup and object store","bounded private qualification only"
+"Split hosts","separate app and MySQL/search hosts","narrows some contention; two hosts to patch and restore; no HA by default","two identical VMs plus backups and shared bucket","compare on the same workload before buying"
+"Managed SQL","app/search on VM; managed MySQL","less database maintenance; single node still a failure domain; verify PITR retention","single standard 1 GiB floor; larger RAM or HA costs more","price floor not validated performance"
+"Managed OCR translation or AI","approved region and data processor only","retain crop/source alignment retries human checks and provider exit","price per pages chars or input/output tokens; no contracted India processor quote","zero usage in MVP; benchmark hard cases before purchase"
+"Managed search monitoring cache","separate vendors or managed Valkey","monitor sync parity backup region and egress; owner must still handle corrections","see EXT-DAT-0027; exact sized plans not quoted","retain existing services until demonstrated need"

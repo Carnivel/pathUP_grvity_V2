@@ -1,0 +1,5 @@
+# Balance schedules
+
+Start from dated, signed opening balances; specify useful life, residual, in-service date, expense/capital approval and payment date for each asset. Dr equipment / Cr cash or payable; depreciate from available-for-use date over approved useful life, cap accumulated depreciation at depreciable cost. No residual or disposals in the reference. Disposals need proceeds, accumulated depreciation and gain/loss. Expense pre-launch development pending CA assessment of recognition criteria.
+
+Prepay an annual service to current assets and release over its coverage period. Refundable deposits remain assets until recovered or impaired. Accrue payroll and suppliers when service is received; settlement reduces payable, not operating profit again. Split advances, invoice AR, refunds payable, output GST, eligible ITC, RCM, TDS, tax provisions and statutory payment dates. Keep net working capital by counterparty and maturity. Restricted grant balances require eligibility schedules and policy review. The reference settles operating costs immediately; accrued liabilities, tax balances and deposits are scenario-zero, never assumed actual.

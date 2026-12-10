@@ -1,0 +1,5 @@
+Scenario,Five_Year_Revenue_INR,Five_Year_Opex_INR,Avg_Monthly_Opex_INR,Five_Year_Operating_Profit_INR,Five_Year_Economic_Profit_INR,Five_Year_OCF_INR,Five_Year_Capex_INR,Closing_Cash_M60_INR,Month_1_Capital_Incl_Reserve_INR,Peak_Funding_Gap_INR,Peak_Month,Contribution_Margin_INR,Breakeven_Institutions,Delivery_Capacity_Slots,First_Profitable_Month,First_OCF_Month,Cash_Recovery_Month
+Downside,21735.0,4000161.38,66669.36,-3978426.38,-5778426.38,-3933426.38,45000.0,-3978426.38,210707.51,4078426.38,60,1031.35,60,5,None,None,None
+Base,569088.0,3904117.07,65068.62,-3335029.08,-5495029.08,-3290029.08,45000.0,-3335029.08,206736.95,3435029.08,60,2986.93,20,12,None,None,None
+Upside,7802338.42,8657635.57,144293.93,-855297.15,-3735297.15,-776707.45,80000.0,-856707.45,402027.16,1056707.45,60,4933.82,24,28,8,6,31
+Bootstrap,82472.73,1226551.75,20442.53,-1144079.02,-2944079.02,-1124079.02,20000.0,-1144079.02,89606.95,1194079.02,60,1827.67,11,4,None,None,None

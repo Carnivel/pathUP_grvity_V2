@@ -1,0 +1,28 @@
+"Platform","Feature or action","Evidence status","Access or deployment","Finding and limit","Source"
+"Shiksha","College and course comparison, fees, seats and admissions","Directly observed","Public comparison page","Popular pairs and criteria visible; full download gate untested","EXT-SRC-0105"
+"Shiksha","Career guidance, counselling and enquiries","Officially documented","Action-specific registration or service terms","Terms describe student and B2B services; no enquiry submitted","EXT-SRC-0075–0077"
+"Shiksha","Editorial breadth and freshness","Officially documented","Public","Annual catalogue metrics are business disclosures; individual fee freshness unknown","EXT-SRC-0074"
+"Collegedunia","Regional predictor and admissions guides","Directly observed","Public landing page; Kerala NEET","Rank, category and cutoff inputs; output gate untested","EXT-SRC-0106"
+"Collegedunia","Sponsored inventory and lead capture","Officially documented","Institutional sales contact","Banner and opt-in email offerings; outcome not audited","EXT-SRC-0071–0072"
+"Careers360","College filters and historical round-wise cutoff reports","Officially documented","Public index; exam-specific products","KCET, KEAM and TNEA listed; prediction accuracy untested","EXT-SRC-0107"
+"Careers360","Predictor and counselling packages","Directly observed","Paid student package advertised","Paid entry plan; no entitlement test","EXT-SRC-0108"
+"CollegeDekho","College and course discovery, filters and fees","Directly observed","Public landing page","Applicant fee distinguished from tuition","EXT-SRC-0109"
+"CollegeDekho","Application and counselling","Officially documented","Personal application or assisted journey","Partner application workflow; completion gates untested","EXT-SRC-0068–0069 / 0109"
+"GetMyUni","College/course search, exam content and counselling","Directly observed","Public index; counselling completion unknown","Southern colleges listed; timetable headlines vary in year","EXT-SRC-0110"
+"Knwdle","Official sourcing, programme identities, rank year and predictor","Directly observed","Public; JoSAA-specific predictor","NIRF year and data sources named; example intake missing","EXT-SRC-0111–0112 / 0123"
+"EducationDunia","College and course inventory","Directly observed","Public","UG and PG navigation; verification methodology not established","EXT-SRC-0113"
+"DISHA","Regional fee and course discovery","Officially documented","Public; South India","Cross-state discovery advertised; update latency unknown","EXT-SRC-0114"
+"EduDunia","Selection and application guidance","Officially documented","Counselling; public enquiry entry","Contact requested to proceed with enquiry","EXT-SRC-0121"
+"Calicut CAP","Course type and permanent intake","Directly observed","Public; Calicut affiliates","University directory within admission jurisdiction","EXT-SRC-0119"
+"PathUp current (A1)","Finder, course navigation, fee and predictor interfaces","Officially documented","Source-level; public serving unknown","No live user or production data parity assumed","A1 executive summary"
+"PathUp current (A1)","Versioned identity, evidence and releases","Officially documented","Local private acceptance","Dec 4 empty position-zero release; editorial workflow in code","A1 executive summary"
+"PathUp target","Year/route fee comparison, public evidence status, free essential journey","Unknown","Proposed","Requires populated release, task testing and update labour","DEC-0010 / DEC-0013"
+"PathUp target","Disclosed paid profile and enquiry","Unknown","Proposed","Requires buyers, governance and commercial approval","A3 business model assessment"
+Knwdle,Comparison and free calculators,Officially documented,Public without sign-in per FAQ,Low-friction discovery already claimed; paid ranking differentiation unsupported,EXT-SRC-0123
+Careers360,Comparison and sourcing,Officially documented,B.Tech Companion product offer,"Publisher identifies official JoSAA, CSAB and state matrices and fee comparison; accuracy claim unvalidated",EXT-SRC-0108
+Collegedunia,Rank sources and review moderation,Officially documented,Public methodology and guidelines,Publisher describes ranking inputs and reviewer eligibility; school-level fee verification not inferred,EXT-SRC-0124 / 0128
+Collegedunia,Comparison and assisted admissions,Directly observed,Public college index; callback requires contact,Compare navigation and callback offer; no personal details supplied,EXT-SRC-0126 / 0127
+Shiksha,Exam-specific predictors,Officially documented,Public index; individual report gate unknown,Choice of course and exam; predictive accuracy untested,EXT-SRC-0125
+GetMyUni,Historic ownership,Third-party reported,Public report,PTI attributes 2022 acquisition to CEO; current ownership filing not verified,EXT-SRC-0122
+Material private competitors,Realized institutional pricing,Not found within inspected scope,Private terms unknown,No qualifying regional buyer order or seller unit price for P1,Pricing_Evidence_Register.csv
+DES Pune buyer alternative,Detailed discovery vendor criteria,Access restricted,Linked spreadsheet unavailable in web tool,Invitation visible; technical thresholds not asserted,EXT-SRC-0120

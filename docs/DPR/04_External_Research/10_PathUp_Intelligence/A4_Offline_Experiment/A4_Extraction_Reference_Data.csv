@@ -1,0 +1,13 @@
+sample,field,reference,locator,risk
+SMP-01,institute_id,IR-C-C-20653,p1 institute header,low
+SMP-01,ug_intake,3700,p1 sanctioned intake UG3 / 2023-24,high
+SMP-06,institute_id,IR-E-C-37013,p1 institute header,low
+SMP-06,ug_intake,1254,p1 sanctioned intake UG4 / 2023-24,high
+SMP-11,uvce_gm,56500,p1 UVCE / col 2 provisional 2026-27,high
+SMP-11,uvce_cat1,22900,p1 UVCE / col 5 annual income up to 2.5 lakh,high
+SMP-14,kke_sm,9347,p1 Applied Electronics and Instrumentation KKE / SM phase 2,high
+SMP-14,kke_ez,14245,p1 Applied Electronics and Instrumentation KKE / EZ phase 2,high
+SMP-12,vtu_ncc,1,p371 VTU Chintamani EEE / NCC 2026-27,high
+SMP-13,prospectus_year,2026-27,p1 title,low
+SMP-09,programme,Computer Engineering,tbody first row column 2,low
+SMP-09,valid_through,30-06-2024,tbody first row column 5 final extension,high

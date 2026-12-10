@@ -1,0 +1,20 @@
+Visual_ID,Visual_Name,Grain,Measure,Workbook_Sheet,Workbook_Range,Export_CSV,Acceptance_Rule
+V1,Regional comparison,State × vintage × metric,2024 XII pass records and 2023–24 private respondents,Non-financial / A8-H4,N/A,External / Qualitative,Separate panels and original units
+V2,Institutional funnel,Cohort × independent mandate × step,Contacts qualified proposals signed paid renewed,Non-financial / A8-H4,N/A,External / Qualitative,Allow payment after service; label expected fractions
+V3,Five-year revenue,FY × scenario,Sum earned net INR,Chart_Data,A5:B10,Financial_Model_Annual_Outputs.csv,Exclude tax and financing
+V4,Five-year expenditure,FY × cost ID,Sum recognized expense,Chart_Data,A5:C10,Financial_Model_Annual_Outputs.csv,Match P&L
+V5,Monthly burn,Month × scenario,Negative CFO less CFI,Chart_Data,A13:F73,Financial_Model_Monthly_Outputs.csv,Signed axis; identify capex
+V6,Runway,Month × case,Closing cash and floor,Chart_Data,A13:H73,Financial_Model_Monthly_Outputs.csv,First breach; hypothetical opening
+V7,Operating P&L,Month and FY,Earned minus operating cost,Chart_Data,A5:E10,Financial_Model_Annual_Outputs.csv,Pre-tax and economic bridge
+V8,Customer growth,Cohort × month,New repeat expired closing active,Chart_Data,A13:J73,Financial_Model_Monthly_Outputs.csv,Plot closing stock once
+V9,Revenue composition,FY × approved stream,Profile income only in benchmark,Chart_Data,A5:B10,Financial_Model_Annual_Outputs.csv,Show future streams only after approval
+V10,Cost composition,FY × category,"Common payroll, external QA, host, delivery, gateway, other, D&A",Opex_Schedule,A5:BJ19,Financial_Model_Monthly_Outputs.csv,Stack to recognized total
+V11,Staffing growth,Stage × role,Paid FTE and founder productive hours,Non-financial / A8-H4,N/A,External / Qualitative,Separate labour units
+V12,Data acquisition,Tier × complexity,Initial and recurring accepted-output cost,Non-financial / A8-H4,N/A,External / Qualitative,Separate one-time and monthly panels
+V13,Break-even,Scenario × slots,Required active and supported capacity,Scenario_Comparison,C17:F18,Financial_Model_Scenario_Outputs.csv,Flag infeasible threshold
+V14,Funding,Month × tranche,"Pre-finance gap, reserve, conditional financing",Capex_WC_Tax_Funding,A12:BJ27,A6_Financing_Alternatives.csv,Show unfunded case first
+V15,Scenario comparison,Scenario × FY,"Revenue, profit, cash and cash gap",Chart_Data,A76:E80,Financial_Model_Scenario_Outputs.csv,Common scale and currency
+V16,Sensitivity,Price × repeat share,Peak deficit INR with other drivers fixed,Sensitivity,A20:D23,A6_Sensitivity_Reference.csv,"Show axis values, base cell and time horizon"
+V17,Strategic roadmap,Stage × owner,Dependency and evidence gate,Non-financial / A8-H4,N/A,External / Qualitative,Relative time; no guaranteed release
+V18,Risk heatmap,Risk × impact × control evidence,"Release-blocking, material or contained vs untested, designed or demonstrated controls",Non-financial / A8-H4,N/A,External / Qualitative,Position by cited evidence and owner judgement; no numeric likelihood
+V19,Organization,Stage × role,"Reporting responsibility, independent reviewer and coverage",Non-financial / A8-H4,N/A,External / Qualitative,Proposed until hired

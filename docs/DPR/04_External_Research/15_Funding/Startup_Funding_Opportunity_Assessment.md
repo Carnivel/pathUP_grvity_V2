@@ -1,0 +1,8 @@
+# Funding routes that merit preparation
+
+A5 | 10 December 2026 IST | Research judgment pending founder review
+As of 10 December 2026 there is a genuine dated Karnataka call. The three tracks have materially different eligibility. [Startup Karnataka, eligibility and key dates](https://elevate.startupkarnataka.in/public/) supersedes the H2.3 portal-access gap for these tracks only. Do not change domicile, disclose sensitive founder information or claim deep technology just to meet a deadline. Confirm any extensions with issuer on action day.
+
+The [SISFS portal final notice](https://seedfund.startupindia.gov.in/startup) confirms the startup deadline passed on 31 May 2026. CGSS guarantees qualifying lenders, FoF backs AIFs, and NIDHI/MeitY usually route support through implementing organisations. The June 2026 national playbook (255) sometimes describes year-round applications by intermediaries. That is insufficient evidence of a current startup intake. Kerala programme descriptions are useful for preparing milestones and margins, with no current dated competitive round established here. [StartupTN policy](https://startuptn.in/pdf/Tamil-Nadu-Startup-and-Innovation-Policy-2023.pdf) describes historic categories. No current TANSEED call, stake or PathUp eligibility confirmed.
+
+Use the scheme register and the Kerala note together. Each entry is a conditional route, not a receivable. Unspecified age, match, charges, repayment, ownership or application period must be checked against the exact host call and award terms. No automatic programme eligibility based on student status, a ten-campus pilot, or operating in an education-related market.
