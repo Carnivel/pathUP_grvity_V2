@@ -69,6 +69,28 @@ export const ROLE_LABELS = {
   cms_admin: "Super Admin",
 };
 
+const ROLE_PRIORITY = [
+  "super_admin",
+  "cms_admin",
+  "publisher",
+  "data_reviewer",
+  "data_editor",
+  "content_manager",
+  "seo_manager",
+  "content_writer",
+  "analyst",
+  "fact_reviewer",
+  "author",
+];
+
+function getPrimaryRoleLabel(user, userRoles) {
+  const isAdmin = user?.is_superuser || userRoles.includes("super_admin") || userRoles.includes("cms_admin");
+  if (isAdmin && userRoles.includes("data_editor")) return "Administrator · Curator";
+  if (isAdmin) return "Administrator";
+  const highest = ROLE_PRIORITY.find((r) => userRoles.includes(r));
+  return ROLE_LABELS[highest] || "CMS Staff";
+}
+
 const ROUTE_BREADCRUMBS = {
   "/studio/dashboard": ["Dashboard"],
   "/studio/articles": ["Articles & Guides"],
@@ -84,6 +106,7 @@ const ROUTE_BREADCRUMBS = {
   "/studio/courses": ["Courses"],
   "/studio/seo": ["SEO Pages (Phase 4)"],
   "/studio/verification": ["Verification Queue"],
+  "/studio/catalog-v2": ["Educational Data"],
   "/studio/integrations": ["Integrations (Phase 5)"],
 };
 
@@ -286,7 +309,8 @@ function StudioShellInner({ children }) {
 
   const userRoles = user.roles || [];
   const isAdmin = user.is_superuser || userRoles.includes("super_admin") || userRoles.includes("cms_admin");
-  const primaryRoleLabel = ROLE_LABELS[userRoles[0]] || (user.is_superuser ? "Super Admin" : "CMS Staff");
+  const primaryRoleLabel = getPrimaryRoleLabel(user, userRoles);
+  const assignedRoleLabels = [...new Set(userRoles.map((r) => ROLE_LABELS[r] || r))];
   const initials = (user.full_name || user.username || "A")
     .split(/\s+/)
     .map((p) => p[0])
@@ -313,6 +337,12 @@ function StudioShellInner({ children }) {
 
   const breadcrumbs =
     ROUTE_BREADCRUMBS[cleanPath] ||
+    (cleanPath.startsWith("/studio/catalog-v2/new/") ? ["Educational Data", "New Proposal"] : null) ||
+    (cleanPath.startsWith("/studio/catalog-v2/publication") ? ["Educational Data", "Publication"] : null) ||
+    (cleanPath.startsWith("/studio/catalog-v2/sources") ? ["Educational Data", "Sources & Evidence"] : null) ||
+    (cleanPath.startsWith("/studio/catalog-v2/advanced") ? ["Educational Data", "Advanced Operations"] : null) ||
+    (cleanPath.startsWith("/studio/catalog-v2/records/") ? ["Educational Data", "Record Details"] : null) ||
+    (cleanPath.startsWith("/studio/catalog-v2/") ? ["Educational Data", "Proposal Details"] : null) ||
     (cleanPath.startsWith("/studio/colleges/") ? ["Colleges", "College Editor"] : null) ||
     (cleanPath.startsWith("/studio/courses/") ? ["Courses", "Course Workbench"] : null) ||
     (cleanPath.startsWith("/studio/articles/") ? ["Articles", "Article Editor"] : ["Studio"]);
@@ -610,7 +640,12 @@ function StudioShellInner({ children }) {
                 </div>
                 <div className="hidden md:block text-left leading-tight">
                   <div className="text-xs font-semibold">{user.full_name || user.username}</div>
-                  <div className="text-[11px] text-[var(--cms-text-muted)]">{primaryRoleLabel}</div>
+                  <div
+                    className="text-[11px] text-[var(--cms-text-muted)]"
+                    title={assignedRoleLabels.length > 1 ? `Assigned roles: ${assignedRoleLabels.join(", ")}` : primaryRoleLabel}
+                  >
+                    {primaryRoleLabel}
+                  </div>
                 </div>
                 <ChevronDown className="w-3.5 h-3.5 text-[var(--cms-text-muted)]" />
               </button>
@@ -622,6 +657,18 @@ function StudioShellInner({ children }) {
                     <div className="text-[11px] text-[var(--cms-text-muted)] mt-0.5">
                       MFA: {user.mfa_enabled ? "Protected" : user.mfa_required ? "Required" : "Optional"}
                     </div>
+                    {assignedRoleLabels.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {assignedRoleLabels.map((roleLabel) => (
+                          <span
+                            key={roleLabel}
+                            className="inline-block rounded px-1.5 py-0.5 text-[10px] font-medium bg-[var(--cms-surface-subtle)] text-[var(--cms-text-secondary)] border border-[var(--cms-border)]"
+                          >
+                            {roleLabel}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <Link
                     href="/studio/profile"
@@ -678,7 +725,7 @@ function StudioShellInner({ children }) {
         )}
 
         {/* Workspace Main Viewport */}
-        <main className="flex-1 min-w-0">
+        <main className="flex-1 min-w-0 overflow-x-clip">
           {typeof children === "function" ? children({ user, refreshSession: loadSession }) : children}
         </main>
       </div>

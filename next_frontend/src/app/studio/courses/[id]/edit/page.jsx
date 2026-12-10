@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import StudioShell, { STATUS_BADGE_MAP } from "../../../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import { LegacyRecord } from "../../../catalog-v2/Records";
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -526,5 +528,7 @@ function CourseWorkbenchInner({ user }) {
 }
 
 export default function StudioCourseEditPage() {
+  const { id } = useParams();
+  if (CORE_V2_PREVIEW) return <StudioShell><LegacyRecord kind="course" id={id} /></StudioShell>;
   return <StudioShell>{({ user }) => <CourseWorkbenchInner user={user} />}</StudioShell>;
 }

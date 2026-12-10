@@ -16,7 +16,9 @@ async function send(request, context) {
         return Response.json({ detail: 'Unknown Campus route.' }, { status: 404 });
     }
     const base = (process.env.PATHUP_V2_CAMPUS_API_URL || getBackendApiBase()).replace(/\/$/, '');
-    if (!['http://127.0.0.1:18101/api', 'http://127.0.0.1:18100/api'].includes(base)) {
+    const rehearsalCampus = process.env.PATHUP_V2_PRIVATE_PILOT === 'rehearsal' &&
+        base === 'http://127.0.0.1:18201/api';
+    if (!rehearsalCampus && !['http://127.0.0.1:18101/api', 'http://127.0.0.1:18100/api'].includes(base)) {
         return Response.json({ detail: 'The isolated Campus backend is unavailable.' }, { status: 503 });
     }
     const { access, csrf } = await getActiveAccessToken();

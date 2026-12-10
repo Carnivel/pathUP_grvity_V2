@@ -255,7 +255,7 @@ export default function ArticleCanvas({
 
   // Synchronize external revision reloads (revision switch / conflict reload / recovery restore) cleanly
   useEffect(() => {
-    if (!editor) return;
+    if (!editor || editor.isDestroyed) return;
     if (lastLoadedRevKeyRef.current === revSyncKey) return;
     lastLoadedRevKeyRef.current = revSyncKey;
 
@@ -264,10 +264,11 @@ export default function ArticleCanvas({
       return;
     }
     skipNextOnUpdateRef.current = true;
-    editor.commands.setContent(parsed.doc, false);
-    setTimeout(() => {
+    try {
+      editor.commands.setContent(parsed.doc, { emitUpdate: false });
+    } finally {
       skipNextOnUpdateRef.current = false;
-    }, 0);
+    }
   }, [revSyncKey, editor, form?.body_blocks, form?._syncNonce]);
 
   useEffect(() => {

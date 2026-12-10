@@ -213,8 +213,10 @@ export async function forwardStudioRequest(request, subPath) {
   }
 
   const base = getBackendApiBase();
-  if (catalogPreview && base.replace(/\/$/, "") !== "http://127.0.0.1:18100/api") {
-    return NextResponse.json({ code: "preview_unavailable", message: "The isolated catalog backend is unavailable." }, { status: 503 });
+  const governanceOffset = process.env.PATHUP_V2_PRIVATE_PILOT === "rehearsal" &&
+    base === "http://127.0.0.1:18200/api" ? 18200 : base === "http://127.0.0.1:18100/api" ? 18100 : null;
+  if (catalogPreview && (governanceOffset === null || process.env.PATHUP_V2_GOVERNANCE_SPLIT !== "1")) {
+    return NextResponse.json({ code: "catalog_configuration", message: "The catalog governance services are not configured for this Studio environment." }, { status: 503 });
   }
   const urlObj = new URL(request.url);
   const query = urlObj.search || "";
@@ -261,16 +263,17 @@ export async function forwardStudioRequest(request, subPath) {
   }
 
   let targetBase = base;
-  if (catalogPreview && process.env.PATHUP_V2_GOVERNANCE_SPLIT === "1") {
+  if (catalogPreview) {
     if (cleanSegments.length > 2 || (cleanSegments[1] && !/^[1-9][0-9]*$/.test(cleanSegments[1]))) {
       return NextResponse.json({ code: "bad_path", message: "Unknown catalog operation path." }, { status: 404 });
     }
     const rolePorts = new Map([
       ["create", 18102], ["edit", 18102], ["submit", 18102], ["reconcile", 18102],
-      ["review", 18103], ["review_source", 18103], ["publish", 18104], ["activate", 18104], ["register_source", 18104],
+      ["review", 18103], ["review_source", 18103], ["publish", 18104], ["owner_direct_publish", 18104], ["activate", 18104], ["register_source", 18104], ["register_locator", 18104],
       ["prepare", 18105], ["deliver", 18106],
     ]);
-    let port = method === "GET" ? 18102 : undefined;
+    let port = method === "GET" ? (cleanSegments.length === 1 && urlObj.searchParams.get("resource") === "publication_status"
+      ? 18106 : 18102) : undefined;
     if (method === "POST" && typeof bodyPayload === "string") {
       try {
         port = rolePorts.get(JSON.parse(bodyPayload)?.operation);
@@ -279,7 +282,7 @@ export async function forwardStudioRequest(request, subPath) {
       }
     }
     if (!port) return NextResponse.json({ code: "bad_operation", message: "Choose a supported catalog operation." }, { status: 400 });
-    targetBase = `http://127.0.0.1:${port}/api`;
+    targetBase = `http://127.0.0.1:${governanceOffset + (port - 18100)}/api`;
   }
   const targetUrl = `${targetBase}/cms/studio/${joinedPath}/${query}`.replace(/\/+\?/, "/?").replace(/([^:]\/)\/+/g, "$1");
 
@@ -298,9 +301,11 @@ export async function forwardStudioRequest(request, subPath) {
   let backendRes;
   try {
     backendRes = await performFetch(access);
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { code: "backend_unreachable", message: `Backend unreachable: ${err.message}` },
+      { code: "backend_unreachable", message: catalogPreview
+        ? "The required catalog service is unreachable. Try again once the service is running."
+        : "The Studio backend is unreachable." },
       { status: 502 }
     );
   }

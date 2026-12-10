@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import StudioShell from "../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import Records from "../catalog-v2/Records";
 
 const QUICK_DEGREES = ["B.Tech", "BBA", "BCA", "MBA", "M.Tech", "MBBS", "B.Des"];
 const QUICK_STATES = ["Kerala", "Karnataka", "Tamil Nadu"];
@@ -787,5 +789,6 @@ function CoursesDirectoryContent({ user }) {
 }
 
 export default function StudioCoursesPage() {
+  if (CORE_V2_PREVIEW) return <StudioShell><Records section="courses" /></StudioShell>;
   return <StudioShell>{({ user }) => <CoursesDirectoryContent user={user} />}</StudioShell>;
 }

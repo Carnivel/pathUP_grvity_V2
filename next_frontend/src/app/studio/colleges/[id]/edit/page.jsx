@@ -31,6 +31,8 @@ import {
 import StudioShell, { STATUS_BADGE_MAP } from "../../../StudioShell";
 import MediaPickerModal from "../../../components/editor/MediaPickerModal";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import { LegacyRecord } from "../../../catalog-v2/Records";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: Building2 },
@@ -71,6 +73,7 @@ function annualPreview(amount, billingPeriod, durationYears) {
 
 export default function StudioCollegeEditPage({ params }) {
   const resolved = use(params);
+  if (CORE_V2_PREVIEW) return <StudioShell><LegacyRecord kind="campus" id={resolved.id} /></StudioShell>;
   return (
     <StudioShell>
       {({ user }) => <CollegeEditorWorkspace collegeId={Number(resolved.id)} user={user} />}

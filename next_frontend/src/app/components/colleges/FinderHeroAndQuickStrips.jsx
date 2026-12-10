@@ -7,6 +7,7 @@ import {
     Scale, Compass, Target
 } from 'lucide-react';
 import { collegeCategories, states, feeRanges } from '../../../data/collegesData';
+import { CORE_V2_PREVIEW, OWNERSHIP_OPTIONS } from '../../../lib/catalogMode';
 import './FinderHeroAndQuickStrips.css';
 
 const CITY_CARDS = [
@@ -104,6 +105,7 @@ export default function FinderHeroAndQuickStrips({
     type,
     fee,
     sort,
+    preserved = {},
 }) {
     const router = useRouter();
 
@@ -117,6 +119,7 @@ export default function FinderHeroAndQuickStrips({
             type: type && type !== 'All' ? type : '',
             fee: fee && fee !== 'all' ? fee : '',
             sort: sort && sort !== 'rating' ? sort : '',
+            ...preserved,
             ...overrides,
         };
         Object.entries(merged).forEach(([k, v]) => {
@@ -140,11 +143,11 @@ export default function FinderHeroAndQuickStrips({
                         Search verified Indian institutes by name, or jump in by city or stream below.
                     </p>
                     <p className="finder-hero-meta">
-                        <span>{Number(totalCount || 0).toLocaleString('en-IN')} institutes</span>
-                        <span>·</span>
-                        <span>28+ Indian States &amp; UTs</span>
-                        <span>·</span>
-                        <span>Verified Fees &amp; Cutoffs</span>
+                        {totalCount != null && <span>{totalCount.toLocaleString('en-IN')} institutes</span>}
+                        {!CORE_V2_PREVIEW && <>
+                            <span>·</span><span>28+ Indian States &amp; UTs</span>
+                            <span>·</span><span>Verified Fees &amp; Cutoffs</span>
+                        </>}
                     </p>
                 </div>
 
@@ -156,6 +159,7 @@ export default function FinderHeroAndQuickStrips({
                     {type && type !== 'All' && <input type="hidden" name="type" value={type} />}
                     {fee && fee !== 'all' && <input type="hidden" name="fee" value={fee} />}
                     {sort && <input type="hidden" name="sort" value={sort} />}
+                    {Object.entries(preserved).map(([key, value]) => <input type="hidden" key={key} name={key} value={value} />)}
 
                     <Search size={19} className="finder-search-icon" />
                     <input
@@ -251,9 +255,14 @@ export default function FinderHeroAndQuickStrips({
                             onChange={(e) => handleQuickSelect('type', e.target.value)}
                         >
                             <option value="">Ownership</option>
+                            {CORE_V2_PREVIEW ? <>
+                                {type?.includes(',') && <option value={type}>Multiple types</option>}
+                                {OWNERSHIP_OPTIONS.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                            </> : <>
                             <option value="Government">Government</option>
                             <option value="Private">Private</option>
                             <option value="Aided">Aided</option>
+                            </>}
                         </select>
                     </div>
 

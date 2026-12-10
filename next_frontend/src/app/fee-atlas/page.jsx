@@ -8,7 +8,7 @@ import {
 import { getFeeAtlas } from '../../lib/api';
 import { useCompare } from '../../context/CompareContext';
 import FeeScopeSelect, { formatFee } from '../../components/FeeScopeSelect';
-import { CORE_V2_PREVIEW } from '../../lib/catalogMode';
+import { CORE_V2_PREVIEW, OWNERSHIP_OPTIONS, canonicalOwnership, ownershipLabel } from '../../lib/catalogMode';
 import PageTransition from '../../components/PageTransition';
 import './FeeAtlas.css';
 
@@ -58,7 +58,7 @@ function FeeAtlasContent() {
                 for (const [key, value] of Object.entries(scope)) params.set(key, String(value));
             }
             if (stateFilter) params.set('state', stateFilter);
-            if (ownership) params.set('ownership_type', ownership);
+            if (ownership) params.set('ownership_type', CORE_V2_PREVIEW ? canonicalOwnership(ownership).join(',') : ownership);
             if (accreditation) params.set('accreditation', accreditation);
 
             try {
@@ -187,14 +187,15 @@ function FeeAtlasContent() {
                         </div>
 
                         <div className="atlas-ownership-pills">
-                            {['', 'Government', 'Private', 'Aided'].map((own) => (
+                            {(CORE_V2_PREVIEW ? [['', 'All Ownership'], ...OWNERSHIP_OPTIONS] :
+                                ['', 'Government', 'Private', 'Aided'].map(own => [own, own || 'All Ownership'])).map(([own, label]) => (
                                 <button
                                     key={own || 'all'}
                                     type="button"
                                     className={ownership === own ? 'active' : ''}
                                     onClick={() => setOwnership(own)}
                                 >
-                                    {own || 'All Ownership'}
+                                    {label}
                                 </button>
                             ))}
                         </div>
@@ -259,7 +260,7 @@ function FeeAtlasContent() {
                                 return (
                                     <div key={item.schedule_version ?? item.id ?? item.slug} className="atlas-college-card">
                                         <div className="atlas-card-top">
-                                            <span className="atlas-own-tag"><Building2 size={13} /> {item.ownership_type}</span>
+                                            <span className="atlas-own-tag"><Building2 size={13} /> {ownershipLabel(item.ownership_type)}</span>
                                             {item.rating && <span className="atlas-rating"><Star size={13} fill="currentColor" /> {item.rating}</span>}
                                         </div>
                                         <h3>{item.name}</h3>

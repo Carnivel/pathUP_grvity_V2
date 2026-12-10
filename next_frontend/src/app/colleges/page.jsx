@@ -7,7 +7,7 @@ import { collegeCategories, coursePrograms, states, feeRanges } from '../../data
 import FinderHeroAndQuickStrips from '../components/colleges/FinderHeroAndQuickStrips';
 import LoadMoreColleges from '../components/colleges/LoadMoreColleges';
 import FilterSidebar from '../components/colleges/FilterSidebar';
-import { CORE_V2_PREVIEW, FEE_SCOPE_FIELDS } from '../../lib/catalogMode';
+import { CORE_V2_PREVIEW, FEE_SCOPE_FIELDS, canonicalOwnership } from '../../lib/catalogMode';
 import './CollegeFinder.css'; // Re-use the existing CSS 
 
 export const metadata = {
@@ -16,15 +16,18 @@ export const metadata = {
 };
 
 export const dynamic = 'force-dynamic';
+const extraFilters = [...FEE_SCOPE_FIELDS, 'district', 'institution_type', 'university', 'discipline',
+    'public_course_id', 'study_mode', 'entrance_exam'];
 
 // Next.js 15 Server Component
 export default async function CollegesPage({ searchParams }) {
     // searchParams must be awaited in Next.js 15
     const params = await searchParams;
-    const { name, state, city, stream, course, type, fee, accreditation, sort } = params || {};
+    const { name, state, city, stream, course, type: rawType, fee, accreditation, sort } = params || {};
+    const type = CORE_V2_PREVIEW ? canonicalOwnership(rawType).join(',') : rawType;
 
     const queryParams = new URLSearchParams();
-    if (name) queryParams.set('name', name);
+    if (name) queryParams.set(CORE_V2_PREVIEW ? 'q' : 'name', name);
     if (state && state !== 'All States') queryParams.set('state', state);
     if (city) queryParams.set('city', city);
     if (stream && stream !== 'all') queryParams.set('stream', stream);
@@ -32,8 +35,7 @@ export default async function CollegesPage({ searchParams }) {
     if (type && type !== 'All') queryParams.set('ownership_type', type);
     if (accreditation) queryParams.set('accreditation', accreditation);
     if (CORE_V2_PREVIEW) {
-        for (const key of [...FEE_SCOPE_FIELDS, 'district', 'institution_type', 'university', 'discipline',
-            'public_course_id', 'study_mode', 'entrance_exam']) {
+        for (const key of extraFilters) {
             if (typeof params?.[key] === 'string' && params[key]) queryParams.set(key, params[key]);
         }
     }
@@ -51,14 +53,18 @@ export default async function CollegesPage({ searchParams }) {
     queryParams.set('limit', '30');
     queryParams.set('offset', '0');
 
-    const activeSort = sort || (CORE_V2_PREVIEW ? 'name' : 'rating');
+    const scoped = FEE_SCOPE_FIELDS.every(key => queryParams.has(key));
+    const sorts = ['name', 'nameDesc', 'oldest', ...(scoped ? ['feeLowHigh', 'feeHighLow'] : [])];
+    const activeSort = CORE_V2_PREVIEW ? (sorts.includes(sort) ? sort : 'name') : sort || 'rating';
     if (activeSort === 'rating') queryParams.set('ordering', '-rating');
     if (activeSort === 'name') queryParams.set('ordering', 'name');
+    if (activeSort === 'nameDesc') queryParams.set('ordering', '-name');
     if (activeSort === 'oldest') queryParams.set('ordering', 'established_year');
     if (activeSort === 'feeLowHigh') {
         queryParams.set('ordering', 'min_fee');
-        queryParams.set('offered_courses__tuition_fee__gt', '0');
+        if (!CORE_V2_PREVIEW) queryParams.set('offered_courses__tuition_fee__gt', '0');
     }
+    if (activeSort === 'feeHighLow') queryParams.set('ordering', '-min_fee');
 
     // Fetch from backend
     const apiData = await getColleges(queryParams.toString()) || {};
@@ -66,13 +72,17 @@ export default async function CollegesPage({ searchParams }) {
     // Extract results depending on whether the response is paginated
     const collegesList = apiData.results ? apiData.results : (Array.isArray(apiData) ? apiData : []);
     const totalCount = apiData.count || collegesList.length;
+    const preserved = CORE_V2_PREVIEW ? Object.fromEntries(
+        [...extraFilters, 'course', 'accreditation'].flatMap(key =>
+            typeof params?.[key] === 'string' && params[key] ? [[key, params[key]]] : [])
+    ) : {};
     
 
     return (
         <PageTransition>
             <div className="college-finder-page">
                 <FinderHeroAndQuickStrips
-                    totalCount={totalCount}
+                    totalCount={isCatalogUnavailable ? null : totalCount}
                     name={name}
                     state={state}
                     city={city}
@@ -80,12 +90,14 @@ export default async function CollegesPage({ searchParams }) {
                     type={type}
                     fee={fee}
                     sort={activeSort}
+                    preserved={preserved}
                 />
 
                 <div className="container">
                     <div className="finder-layout">
                         {/* LEFT SIDEBAR: Filters (Client Component for Mobile Toggle) */}
                         <FilterSidebar 
+                            key={queryParams.toString()}
                             name={name}
                             state={state}
                             city={city}
@@ -113,20 +125,28 @@ export default async function CollegesPage({ searchParams }) {
                                         {type && <input type="hidden" name="type" value={type} />}
                                         {fee && <input type="hidden" name="fee" value={fee} />}
                                         {accreditation && <input type="hidden" name="accreditation" value={accreditation} />}
-                                        {CORE_V2_PREVIEW && FEE_SCOPE_FIELDS.map(key => params?.[key] &&
+                                        {CORE_V2_PREVIEW && extraFilters.map(key => typeof params?.[key] === 'string' && params[key] &&
                                             <input key={key} type="hidden" name={key} value={params[key]} />)}
                                         
-                                        <label>Sort by:</label>
-                                        <select name="sort" className="sort-select" defaultValue={activeSort}>
+                                        <label htmlFor="college-sort">Sort by</label>
+                                        <select id="college-sort" name="sort" className="sort-select" defaultValue={activeSort}>
                                             {!CORE_V2_PREVIEW && <option value="rating">Highest Rating</option>}
                                             {!CORE_V2_PREVIEW && <option value="feeLowHigh">Fees (Low → High)</option>}
                                             <option value="name">Name A–Z</option>
+                                            {CORE_V2_PREVIEW && <option value="nameDesc">Name Z–A</option>}
                                             <option value="oldest">Oldest First</option>
+                                            {CORE_V2_PREVIEW && <option value="feeLowHigh" disabled={!scoped}>Fees low to high{!scoped && ' (choose a fee scope)'}</option>}
+                                            {CORE_V2_PREVIEW && <option value="feeHighLow" disabled={!scoped}>Fees high to low{!scoped && ' (choose a fee scope)'}</option>}
                                         </select>
                                         <button type="submit" className="btn-secondary" style={{ padding: '6px 12px', fontSize: '12px' }}>Sort</button>
                                     </form>
                                 </div>
                             </div>
+                            {CORE_V2_PREVIEW && sort && !sorts.includes(sort) && <p role="status">
+                                {['feeLowHigh', 'feeHighLow'].includes(sort)
+                                    ? 'Choose a comparable fee scope to sort by fees. Showing name order.'
+                                    : 'That sort is unavailable for this catalog. Showing name order.'}
+                            </p>}
 
                             {isCatalogUnavailable ? (
                                 <div className="no-results">
@@ -144,6 +164,7 @@ export default async function CollegesPage({ searchParams }) {
                                 </div>
                             ) : (
                                 <LoadMoreColleges 
+                                    key={queryParams.toString() + ':' + (apiData.release || '')}
                                     initialColleges={collegesList} 
                                     searchParamsString={queryParams.toString()} 
                                     totalCount={totalCount}

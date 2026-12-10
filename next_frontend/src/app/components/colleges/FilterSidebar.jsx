@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Search, MapPin, Building2, Filter, GraduationCap, ChevronDown, Square, X, SlidersHorizontal } from 'lucide-react';
 import { collegeCategories, coursePrograms, states, feeRanges } from '../../../data/collegesData';
 import FeeScopeSelect from '../../../components/FeeScopeSelect';
-import { CORE_V2_PREVIEW } from '../../../lib/catalogMode';
+import { CORE_V2_PREVIEW, OWNERSHIP_OPTIONS, canonicalOwnership } from '../../../lib/catalogMode';
 
 export default function FilterSidebar({ 
     name, state, city, stream, course, type, fee, accreditation, sort, feeScope = {}
@@ -143,7 +143,11 @@ export default function FilterSidebar({
                     {/* Ownership Type */}
                     <div className="filter-group">
                         <h3>Ownership</h3>
-                        <div className="custom-select-wrapper">
+                        {CORE_V2_PREVIEW ? <div role="group" aria-label="Ownership">
+                            {OWNERSHIP_OPTIONS.map(([value, label]) => <label key={value} style={{display: 'block'}}>
+                                <input type="checkbox" name="type" value={value} defaultChecked={canonicalOwnership(type).includes(value)} /> {label}
+                            </label>)}
+                        </div> : <div className="custom-select-wrapper">
                             <Building2 size={16} className="select-icon" />
                             <select name="type" defaultValue={type || 'All'} className="filter-select">
                                 <option value="All">All Types</option>
@@ -152,7 +156,7 @@ export default function FilterSidebar({
                                 <option value="Aided">Aided</option>
                             </select>
                             <ChevronDown size={16} className="select-arrow" />
-                        </div>
+                        </div>}
                     </div>
 
                     {/* Accreditation */}

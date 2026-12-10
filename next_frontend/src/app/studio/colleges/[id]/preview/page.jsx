@@ -4,9 +4,12 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, Eye, ShieldCheck } from "lucide-react";
 import StudioShell from "../../../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import { LegacyRecord } from "../../../catalog-v2/Records";
 
 export default function StudioCollegePreviewPage({ params }) {
   const resolved = use(params);
+  if (CORE_V2_PREVIEW) return <StudioShell><LegacyRecord kind="campus" id={resolved.id} /></StudioShell>;
   return (
     <StudioShell>
       {() => <CollegePreviewPane collegeId={Number(resolved.id)} />}

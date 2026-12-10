@@ -148,6 +148,11 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
   formRef.current = form;
   const createPromiseRef = useRef(null);
   const pendingContentTypeRef = useRef("guide");
+  const loadSeqRef = useRef(0);
+  const userDirtyOrRestoredRef = useRef(false);
+  const recoveryHandledRef = useRef(false);
+  const hadExplicitTitleRef = useRef(!isNew);
+  const hadExplicitSlugRef = useRef(!isNew);
 
   // Roles & Capabilities
   const userRoles = user?.roles || [];
@@ -229,6 +234,12 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
         }
         articleRef.current = created;
         workingRevRef.current = created.working_revision;
+        const createdSlug = created.working_revision?.proposed_slug || created.slug || "";
+        if (createdSlug && formRef.current && !formRef.current.proposed_slug?.trim()) {
+          const backfilled = { ...formRef.current, proposed_slug: createdSlug };
+          formRef.current = backfilled;
+          setForm((prev) => (prev && !prev.proposed_slug?.trim() ? { ...prev, proposed_slug: createdSlug } : prev));
+        }
         setArticle(created);
         setResolvedColleges(created.working_revision?.resolved_colleges || []);
         setResolvedCourses(created.working_revision?.resolved_courses || []);
@@ -239,18 +250,43 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
       }
 
       if (curRev.is_frozen) return null;
-      return studioApi.saveRevision(curArt.id, curRev.id, {
+      const patchPayload = {
         ...snapshot,
         expected_draft_version: expectedDraftVersion ?? curRev.draft_version,
-      });
+      };
+      if (!patchPayload.proposed_slug?.trim() && !hadExplicitSlugRef.current) {
+        patchPayload.proposed_slug = curRev.proposed_slug || curArt.slug || "";
+      }
+      if (!patchPayload.title?.trim() && !hadExplicitTitleRef.current) {
+        patchPayload.title = curRev.title || curArt.title || "Untitled Draft";
+      }
+      return studioApi.saveRevision(curArt.id, curRev.id, patchPayload);
     },
     onSaved: (ack) => {
       if (!ack) return;
-      setArticle((prev) => (prev ? { ...prev, working_revision: ack } : prev));
+      workingRevRef.current = ack;
+      if (articleRef.current) {
+        articleRef.current = {
+          ...articleRef.current,
+          working_revision: ack,
+          slug: articleRef.current.status === "DRAFT" ? (ack.proposed_slug || articleRef.current.slug) : articleRef.current.slug,
+        };
+      }
+      setBanner((prev) => (prev.type === "error" ? { type: "", text: "" } : prev));
+      setArticle((prev) =>
+        prev
+          ? {
+              ...prev,
+              working_revision: ack,
+              slug: prev.status === "DRAFT" ? (ack.proposed_slug || prev.slug) : prev.slug,
+            }
+          : prev
+      );
       if (Array.isArray(ack.resolved_colleges)) setResolvedColleges(ack.resolved_colleges);
       if (Array.isArray(ack.resolved_courses)) setResolvedCourses(ack.resolved_courses);
       setConflictModal({ open: false, details: null, localSnapshot: null });
     },
+    isConflictError: (err) => err?.status === 409 && Boolean(articleRef.current?.id && workingRevRef.current?.id),
     onConflict: (err, localSnap) => {
       setConflictModal({
         open: true,
@@ -267,7 +303,12 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
 
   // Load initial data
   const loadWorkbench = useCallback(
-    async ({ forceFormSync = false } = {}) => {
+    async ({ forceFormSync = false, allowOverwriteDirty = false } = {}) => {
+      const reqSeq = ++loadSeqRef.current;
+      if (allowOverwriteDirty) {
+        userDirtyOrRestoredRef.current = false;
+        recoveryHandledRef.current = false;
+      }
       purgeExpiredRecoverySnapshots();
       try {
         const catalogsPromise = Promise.all([
@@ -279,15 +320,26 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
 
         if (isNew && !articleRef.current?.id) {
           const [catRes, authRes, tagRes, assetRes] = await catalogsPromise;
+          if (reqSeq !== loadSeqRef.current) return;
           setCategories(catRes?.results || []);
           setAuthors(authRes?.results || []);
           setTags(tagRes?.results || []);
           setAssets(assetRes?.results || []);
-          const emptyForm = buildDraftForm(null, null);
-          setForm(emptyForm);
-          autosave.seedConfirmedState(buildSavePayload(emptyForm), 1);
 
-          if (user?.id) {
+          const preserveEarlyEdits =
+            !allowOverwriteDirty &&
+            (userDirtyOrRestoredRef.current || autosave.isDirty() || hasMeaningfulDraftContent(formRef.current));
+
+          if (!preserveEarlyEdits) {
+            const emptyForm = buildDraftForm(null, null);
+            formRef.current = emptyForm;
+            setForm(emptyForm);
+            autosave.seedConfirmedState(buildSavePayload(emptyForm), 1);
+            hadExplicitTitleRef.current = false;
+            hadExplicitSlugRef.current = false;
+          }
+
+          if (user?.id && !recoveryHandledRef.current) {
             const rec = readRecoverySnapshot({ userId: user.id, articleId: "new", revisionId: "new" });
             if (rec && hasMeaningfulDraftContent(rec)) {
               setRecoveryPrompt(rec);
@@ -302,22 +354,34 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
           studioApi.getArticle(targetId),
           catalogsPromise,
         ]);
+        if (reqSeq !== loadSeqRef.current) return;
 
-        setArticle(artData);
+        articleRef.current = artData;
         const rev = artData.working_revision || artData.published_revision;
+        workingRevRef.current = rev;
+        setArticle(artData);
         const nextForm = buildDraftForm(artData, rev);
-        if (forceFormSync || !formRef.current) {
-          nextForm._syncNonce = (formRef.current?._syncNonce || 0) + 1;
-          setForm(nextForm);
-        } else {
-          // Keep active form & just sync draftVersion on non-forced metadata reload unless revision changed
-          setForm((prev) =>
-            workingRevRef.current?.id !== rev?.id
-              ? { ...nextForm, _syncNonce: (prev?._syncNonce || 0) + 1 }
-              : prev
-          );
+
+        const preserveExistingEdits =
+          !allowOverwriteDirty && (userDirtyOrRestoredRef.current || autosave.isDirty());
+
+        if (!preserveExistingEdits) {
+          if (forceFormSync || !formRef.current) {
+            nextForm._syncNonce = (formRef.current?._syncNonce || 0) + 1;
+            formRef.current = nextForm;
+            setForm(nextForm);
+            autosave.seedConfirmedState(buildSavePayload(nextForm), rev?.draft_version || 1);
+            hadExplicitTitleRef.current = Boolean(nextForm.title?.trim());
+            hadExplicitSlugRef.current = Boolean(nextForm.proposed_slug?.trim());
+          } else if (workingRevRef.current?.id !== rev?.id) {
+            const synced = { ...nextForm, _syncNonce: (formRef.current?._syncNonce || 0) + 1 };
+            formRef.current = synced;
+            setForm(synced);
+            autosave.seedConfirmedState(buildSavePayload(nextForm), rev?.draft_version || 1);
+            hadExplicitTitleRef.current = Boolean(nextForm.title?.trim());
+            hadExplicitSlugRef.current = Boolean(nextForm.proposed_slug?.trim());
+          }
         }
-        autosave.seedConfirmedState(buildSavePayload(nextForm), rev?.draft_version || 1);
         setResolvedColleges(rev?.resolved_colleges || []);
         setResolvedCourses(rev?.resolved_courses || []);
         setCategories(catRes?.results || []);
@@ -325,7 +389,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
         setTags(tagRes?.results || []);
         setAssets(assetRes?.results || []);
 
-        if (user?.id && rev && !rev.is_frozen && canEditRole) {
+        if (user?.id && rev && !rev.is_frozen && canEditRole && !recoveryHandledRef.current) {
           const rec = readRecoverySnapshot({
             userId: user.id,
             articleId: artData.id,
@@ -336,9 +400,13 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
           }
         }
       } catch (err) {
-        setBanner({ type: "error", text: err?.message || "Failed to load article workspace." });
+        if (reqSeq === loadSeqRef.current) {
+          setBanner({ type: "error", text: err?.message || "Failed to load article workspace." });
+        }
       } finally {
-        setLoading(false);
+        if (reqSeq === loadSeqRef.current) {
+          setLoading(false);
+        }
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -347,6 +415,9 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
 
   useEffect(() => {
     loadWorkbench({ forceFormSync: true });
+    return () => {
+      loadSeqRef.current += 1;
+    };
   }, [loadWorkbench]);
 
   // Sync unsaved warning indicator cleanly
@@ -386,30 +457,38 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
   const patchForm = useCallback(
     (patch) => {
       if (!isEditable) return;
-      setForm((prev) => {
-        const next = { ...prev, ...patch };
-        autosave.markDirty(buildSavePayload(next));
-        return next;
-      });
+      userDirtyOrRestoredRef.current = true;
+      if ("title" in patch) {
+        hadExplicitTitleRef.current = Boolean(patch.title?.trim());
+      }
+      if ("proposed_slug" in patch) {
+        hadExplicitSlugRef.current = Boolean(patch.proposed_slug?.trim());
+      }
+      const base = formRef.current || buildDraftForm(articleRef.current, workingRevRef.current);
+      const next = { ...base, ...patch };
+      formRef.current = next;
+      setForm(next);
+      autosave.markDirty(buildSavePayload(next));
     },
     [isEditable, autosave]
   );
 
   const handleApplyTemplate = useCallback(
     ({ content_type, body_blocks }) => {
+      userDirtyOrRestoredRef.current = true;
       pendingContentTypeRef.current = content_type || "guide";
       setArticle((prev) => (prev ? { ...prev, content_type: content_type || prev.content_type } : prev));
-      setForm((prev) => {
-        const next = {
-          ...prev,
-          body_blocks,
-          _syncNonce: (prev?._syncNonce || 0) + 1,
-        };
-        if (hasMeaningfulDraftContent(next)) {
-          autosave.markDirty(buildSavePayload(next));
-        }
-        return next;
-      });
+      const base = formRef.current || buildDraftForm(articleRef.current, workingRevRef.current);
+      const next = {
+        ...base,
+        body_blocks,
+        _syncNonce: (base?._syncNonce || 0) + 1,
+      };
+      formRef.current = next;
+      setForm(next);
+      if (hasMeaningfulDraftContent(next)) {
+        autosave.markDirty(buildSavePayload(next));
+      }
     },
     [autosave]
   );
@@ -426,7 +505,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
         throw new Error("Save your draft content before performing workflow actions.");
       }
       await transitionFn(curArt.id, curRev.id, curArt);
-      await loadWorkbench({ forceFormSync: true });
+      await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
       if (successMessage) setBanner({ type: "success", text: successMessage });
     } catch (err) {
       setBanner({ type: "error", text: err?.message || "Workflow action failed." });
@@ -504,7 +583,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
           setActionBusy(true);
           try {
             await studioApi.createWorkingRevision(article.id, activeRevision?.id || null);
-            await loadWorkbench({ forceFormSync: true });
+            await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
             setBanner({ type: "success", text: "New working draft created safely." });
           } catch (err) {
             setBanner({ type: "error", text: err?.message || "Could not start draft." });
@@ -532,7 +611,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
           setActionBusy(true);
           try {
             await studioApi.reopenArticle(article.id, "Reopened in Studio");
-            await loadWorkbench({ forceFormSync: true });
+            await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
           } finally {
             setActionBusy(false);
           }
@@ -563,15 +642,21 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
               <button
                 type="button"
                 onClick={() => {
+                  const base = formRef.current || form || buildDraftForm(articleRef.current, workingRevRef.current);
+                  userDirtyOrRestoredRef.current = true;
+                  recoveryHandledRef.current = true;
                   const next = {
-                    ...form,
-                    title: recoveryPrompt.title ?? form.title,
-                    description: recoveryPrompt.description ?? form.description,
-                    proposed_slug: recoveryPrompt.proposed_slug ?? form.proposed_slug,
-                    body_blocks: Array.isArray(recoveryPrompt.body_blocks) ? recoveryPrompt.body_blocks : form.body_blocks,
-                    faqs: Array.isArray(recoveryPrompt.faqs) ? recoveryPrompt.faqs : form.faqs,
-                    _syncNonce: (form._syncNonce || 0) + 1,
+                    ...base,
+                    title: recoveryPrompt.title ?? base.title,
+                    description: recoveryPrompt.description ?? base.description,
+                    proposed_slug: recoveryPrompt.proposed_slug ?? base.proposed_slug,
+                    body_blocks: Array.isArray(recoveryPrompt.body_blocks) ? recoveryPrompt.body_blocks : base.body_blocks,
+                    faqs: Array.isArray(recoveryPrompt.faqs) ? recoveryPrompt.faqs : base.faqs,
+                    _syncNonce: (base._syncNonce || 0) + 1,
                   };
+                  if (next.title?.trim()) hadExplicitTitleRef.current = true;
+                  if (next.proposed_slug?.trim()) hadExplicitSlugRef.current = true;
+                  formRef.current = next;
                   setForm(next);
                   setRecoveryPrompt(null);
                   autosave.markDirty(buildSavePayload(next));
@@ -583,6 +668,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
               <button
                 type="button"
                 onClick={() => {
+                  recoveryHandledRef.current = true;
                   clearScopedRecovery();
                   setRecoveryPrompt(null);
                 }}
@@ -671,7 +757,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
             claims={activeRevision?.claims || []}
             onPatchForm={patchForm}
             onEditorReady={setEditorInstance}
-            onPickMedia={(cb) => setMediaPicker({ open: true, callback: () => cb })}
+            onPickMedia={(cb) => setMediaPicker({ open: true, callback: cb })}
             onPickEntity={(kind, cb) => setEntityPicker({ open: true, kind, callback: cb })}
             onOpenBlockComments={(blockId) => {
               setCommentBlockFilter(blockId || "");
@@ -759,12 +845,12 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
                 editorInstance.chain().focus().setMark("cite", { claim_id: claimId }).run();
               }
             }}
-            onPickMedia={(cb) => setMediaPicker({ open: true, callback: () => cb })}
+            onPickMedia={(cb) => setMediaPicker({ open: true, callback: cb })}
             onRefresh={() => loadWorkbench({ forceFormSync: false })}
             onCreatePreviewLink={handleOpenPrivateToken}
             onRollback={async (revId, reason) => {
               await studioApi.rollbackArticle(article.id, revId, reason);
-              await loadWorkbench({ forceFormSync: true });
+              await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
               setBanner({ type: "success", text: "Rolled back live revision cleanly." });
             }}
             onScheduleClick={() => setScheduleModal(true)}
@@ -824,7 +910,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
         onReloadServer={async () => {
           clearScopedRecovery();
           setConflictModal({ open: false, details: null, localSnapshot: null });
-          await loadWorkbench({ forceFormSync: true });
+          await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
           setBanner({ type: "success", text: "Loaded latest server revision cleanly." });
         }}
       />
@@ -941,7 +1027,7 @@ export default function ArticleEditorV2({ user, articleId: initialArticleId = nu
               try {
                 await studioApi.archiveArticle(article.id, archiveReason.trim());
                 setArchiveReason("");
-                await loadWorkbench({ forceFormSync: true });
+                await loadWorkbench({ forceFormSync: true, allowOverwriteDirty: true });
                 setBanner({ type: "success", text: "Article withdrawn from public delivery." });
               } catch (err) {
                 setBanner({ type: "error", text: err?.message || "Could not withdraw article." });

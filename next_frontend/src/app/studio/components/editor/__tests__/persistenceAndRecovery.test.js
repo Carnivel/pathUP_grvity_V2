@@ -139,6 +139,91 @@ describe("SerializedSaveController concurrency & workflow flush guards", () => {
     expect(attempts).toBe(3);
     expect(ctrl.state).toBe("saved");
   });
+
+  it("stops automatic retries on permanent 4xx/creation-409 errors, preserves recovery, and retries when edited", async () => {
+    const recoveries = [];
+    const conflicts = [];
+    let failMode = "slug_409";
+    const saveFn = vi.fn(async (snap) => {
+      if (failMode === "slug_409") {
+        const err = new Error("Slug 'dup-slug' is already used by another article.");
+        err.status = 409;
+        throw err;
+      }
+      return { id: 10, working_revision: { id: 20, draft_version: 1, title: snap.title } };
+    });
+
+    const ctrl = new SerializedSaveController({
+      saveFn,
+      debounceMs: 100,
+      backoffScheduleMs: [200, 400],
+      isConflictError: () => false, // creation 409 is a slug error, not revision conflict
+      onConflict: (err, snap) => conflicts.push({ err, snap }),
+      onRecoverySave: (snap, dv) => recoveries.push({ snap, dv }),
+    });
+
+    ctrl.markDirty({ title: "Dup Slug", proposed_slug: "dup-slug" });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(saveFn).toHaveBeenCalledTimes(1);
+    expect(ctrl.state).toBe("failed");
+    expect(ctrl.lastError).toContain("dup-slug");
+    expect(conflicts).toHaveLength(0);
+    expect(recoveries).toHaveLength(1);
+
+    // Must NOT schedule automatic retries for permanent 4xx / creation-409
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(saveFn).toHaveBeenCalledTimes(1);
+
+    // Editing the slug clears the permanent failure hash and saves cleanly
+    failMode = "ok";
+    ctrl.markDirty({ title: "Dup Slug", proposed_slug: "unique-slug" });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(saveFn).toHaveBeenCalledTimes(2);
+    expect(ctrl.state).toBe("saved");
+  });
+
+  it("pauses auto-retry after bounded 5xx exhaustion and deduplicates identical manualSaveNow calls", async () => {
+    let calls = 0;
+    let resolveSlow;
+    const saveFn = vi.fn(async () => {
+      calls += 1;
+      if (calls <= 3) {
+        const err = new Error("Server error");
+        err.status = 500;
+        throw err;
+      }
+      return new Promise((r) => {
+        resolveSlow = r;
+      });
+    });
+
+    const ctrl = new SerializedSaveController({
+      saveFn,
+      debounceMs: 100,
+      backoffScheduleMs: [200, 400],
+    });
+    ctrl.markDirty({ title: "Persistent 500" });
+    await vi.advanceTimersByTimeAsync(100); // attempt 1
+    await vi.advanceTimersByTimeAsync(200); // attempt 2
+    await vi.advanceTimersByTimeAsync(400); // attempt 3 -> exhausted
+    expect(calls).toBe(3);
+    expect(ctrl.state).toBe("failed");
+    expect(ctrl.lastError).toContain("Auto-retry paused");
+
+    // Further typing preserves snapshot locally without hammering server while paused
+    ctrl.markDirty({ title: "Persistent 500 edited" });
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(calls).toBe(3);
+
+    // Explicit manualSaveNow resumes and deduplicates concurrent identical clicks
+    const p1 = ctrl.manualSaveNow({ title: "Persistent 500 edited" });
+    const p2 = ctrl.manualSaveNow({ title: "Persistent 500 edited" });
+    expect(calls).toBe(4);
+    resolveSlow({ draft_version: 2 });
+    await Promise.all([p1, p2]);
+    expect(calls).toBe(4);
+    expect(ctrl.state).toBe("saved");
+  });
 });
 
 describe("Scoped draftRecoveryStorage security & isolation", () => {

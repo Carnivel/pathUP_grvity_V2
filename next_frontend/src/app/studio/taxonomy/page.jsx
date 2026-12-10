@@ -1,4 +1,8 @@
 "use client";
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { CORE_V2_PREVIEW } from '@/lib/catalogMode';
+import Records from '../catalog-v2/Records';
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { FolderTree, GitMerge, Layers, Plus } from "lucide-react";
@@ -180,5 +184,10 @@ function TaxonomyContent() {
 }
 
 export default function StudioTaxonomyPage() {
-  return <StudioShell>{() => <TaxonomyContent />}</StudioShell>;
+  return <StudioShell><Suspense><TaxonomyArea /></Suspense></StudioShell>;
+}
+
+function TaxonomyArea() {
+  const params = useSearchParams();
+  return CORE_V2_PREVIEW && params.get('area') !== 'editorial' ? <Records section="taxonomy" /> : <TaxonomyContent />;
 }

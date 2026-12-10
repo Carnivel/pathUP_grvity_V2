@@ -368,7 +368,11 @@ function DashboardInner({ user }) {
           {
             label: "Pending Reviews",
             value: loading ? "…" : (kpis.pending_reviews ?? 0).toLocaleString("en-IN"),
-            sub: loading ? "Loading…" : `${kpis.pending_proposals ?? 0} data proposals · ${kpis.pending_claims ?? 0} claims`,
+            sub: loading
+              ? "Loading…"
+              : kpis.pending_proposals === null || kpis.proposals_available === false
+                ? `Proposals isolated · ${kpis.pending_claims ?? 0} claims`
+                : `${kpis.pending_proposals ?? 0} data proposals · ${kpis.pending_claims ?? 0} claims`,
             icon: ShieldCheck,
           },
         ].map((card) => {

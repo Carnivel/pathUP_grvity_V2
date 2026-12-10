@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import StudioShell, { STATUS_BADGE_MAP } from "../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import Workspace from "../catalog-v2/Workspace";
 
 function renderVal(val) {
   if (val === null || val === undefined || val === "") return <span className="text-[var(--cms-text-muted)] italic">Empty</span>;
@@ -27,6 +29,7 @@ function renderVal(val) {
 }
 
 export default function StudioVerificationPage() {
+  if (CORE_V2_PREVIEW) return <StudioShell><div className="cms-page-container"><Workspace verification /></div></StudioShell>;
   return (
     <StudioShell>
       {({ user }) => <VerificationQueueWorkspace user={user} />}

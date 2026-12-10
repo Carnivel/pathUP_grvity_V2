@@ -65,7 +65,7 @@ function SeoControlWorkspace() {
   }, [loadAll]);
 
   return (
-    <div className="space-y-5">
+    <div className="cms-page-container space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">SEO Control Center</h1>

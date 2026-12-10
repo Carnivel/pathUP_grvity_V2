@@ -326,27 +326,33 @@ function tiptapListToCanonicalNodes(pmListNode, depth = 1) {
     }
 
     const { runs, text } = tiptapContentToRuns(firstPara?.content || []);
+    const hasText = Boolean(text && text.trim()) || runs.some((r) => Boolean(r?.text && r.text.trim()));
     const nodeObj = { text };
     if (runs.length > 0 && runs.some((r) => r.marks?.length > 0 || r.text.includes("\n"))) {
       nodeObj.runs = runs;
     }
 
-    if (text || runs.length > 0) {
+    if (hasText) {
       flatItems.push(text);
       flatRuns.push(runs.length > 0 ? runs : text ? [{ text }] : []);
     }
 
     if (childLists.length > 0 && depth < MAX_LIST_DEPTH) {
-      hasNested = true;
-      nodeObj.children = [];
+      const childNodes = [];
       for (const cl of childLists) {
         const sub = tiptapListToCanonicalNodes(cl, depth + 1);
-        nodeObj.children.push(...sub.nodes);
+        childNodes.push(...sub.nodes);
         flatItems.push(...sub.flatItems);
         flatRuns.push(...sub.flatRuns);
       }
+      if (childNodes.length > 0) {
+        hasNested = true;
+        nodeObj.children = childNodes;
+      }
     }
-    nodes.push(nodeObj);
+    if (hasText || (nodeObj.children && nodeObj.children.length > 0)) {
+      nodes.push(nodeObj);
+    }
   }
 
   return { nodes, flatItems, flatRuns, hasNested };
@@ -548,6 +554,9 @@ export function tiptapDocToPathupBlocks(doc, { trimEmptyTrailingParagraphs = tru
       const origType = node.attrs?.originalType;
       const bType = origType === "section_heading" && level <= 3 ? "section_heading" : "heading";
       const { runs, text } = tiptapContentToRuns(node.content || []);
+      if (!text.trim() && !extra) {
+        continue;
+      }
       const out = {
         id: blockId,
         type: bType,
@@ -561,8 +570,8 @@ export function tiptapDocToPathupBlocks(doc, { trimEmptyTrailingParagraphs = tru
       blocks.push(out);
     } else if (node.type === "paragraph") {
       const { runs, text } = tiptapContentToRuns(node.content || []);
-      // The insertion menu creates empty working paragraphs around structured cards.
-      if (!text.trim() && !hasAnyRichMark(runs) && !extra) {
+      // Skip empty or whitespace-only paragraphs (including pasted empty bold/span tags).
+      if (!text.trim() && !extra) {
         continue;
       }
       const out = {
@@ -582,13 +591,16 @@ export function tiptapDocToPathupBlocks(doc, { trimEmptyTrailingParagraphs = tru
         bType = isOrdered ? "ordered_list" : "bullet_list";
       }
       const parsed = tiptapListToCanonicalNodes(node, 1);
+      if (parsed.flatItems.length === 0 && !extra) {
+        continue;
+      }
       const out = {
         id: blockId,
         type: bType,
         items: parsed.flatItems.length > 0 ? parsed.flatItems : [""],
       };
       if (bType === "list") out.style = isOrdered ? "ordered" : "bullet";
-      if (parsed.hasNested) out.nodes = parsed.nodes;
+      if (parsed.hasNested && parsed.nodes.length > 0) out.nodes = parsed.nodes;
       if (parsed.flatRuns.some((r) => hasAnyRichMark(r))) out.item_runs = parsed.flatRuns;
       if (extra) out.extra = extra;
       blocks.push(out);

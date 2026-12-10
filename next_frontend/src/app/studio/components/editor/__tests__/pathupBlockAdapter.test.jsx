@@ -170,6 +170,58 @@ describe("PathUp Article Editor V2 Block Adapter (Schema v1 / v2 / v3)", () => {
     expect(computeReadingTime(back)).toBe("45 min read");
     expect(elapsedMs).toBeLessThan(200);
   });
+
+  it("drops empty leaf items inside pasted nested lists so backend blocks validation never rejects them", () => {
+    const docWithEmptyNestedLi = {
+      type: "doc",
+      content: [
+        {
+          type: "bulletList",
+          attrs: { blockId: "blk-nested" },
+          content: [
+            {
+              type: "listItem",
+              content: [
+                { type: "paragraph", content: [{ type: "text", text: "Admission:" }] },
+                {
+                  type: "bulletList",
+                  content: [
+                    { type: "listItem", content: [{ type: "paragraph" }] },
+                    {
+                      type: "listItem",
+                      content: [{ type: "paragraph", content: [{ type: "text", text: "CUET and Class 12 marks" }] }],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const out = tiptapDocToPathupBlocks(docWithEmptyNestedLi);
+    expect(out).toHaveLength(1);
+    expect(out[0].nodes).toHaveLength(1);
+    expect(out[0].nodes[0].text).toBe("Admission:");
+    expect(out[0].nodes[0].children).toEqual([{ text: "CUET and Class 12 marks" }]);
+  });
+
+  it("skips empty pasted headings, whitespace-only formatted paragraphs, and completely empty lists", () => {
+    const docWithEmptyPastedNodes = {
+      type: "doc",
+      content: [
+        { type: "heading", attrs: { level: 2 }, content: [] },
+        { type: "paragraph", content: [{ type: "text", text: "   ", marks: [{ type: "bold" }] }] },
+        { type: "bulletList", content: [{ type: "listItem", content: [{ type: "paragraph" }] }] },
+        { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Key Summary" }] },
+        { type: "paragraph", content: [{ type: "text", text: "Valid body paragraph." }] },
+      ],
+    };
+    const out = tiptapDocToPathupBlocks(docWithEmptyPastedNodes);
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatchObject({ type: "heading", text: "Key Summary" });
+    expect(out[1]).toMatchObject({ type: "paragraph", text: "Valid body paragraph." });
+  });
 });
 
 describe("RichTextRenderer XSS Safety", () => {

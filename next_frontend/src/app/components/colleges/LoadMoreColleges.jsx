@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Building2, Star, MapPin, BookOpen, CheckSquare, Square } from 'lucide-react';
 import { getColleges } from '../../../lib/api';
 import { useCompare } from '../../../context/CompareContext';
+import { CORE_V2_PREVIEW, ownershipLabel } from '../../../lib/catalogMode';
 
 export default function LoadMoreColleges({ initialColleges, searchParamsString, totalCount, release }) {
     const [colleges, setColleges] = useState(initialColleges);
@@ -81,16 +82,16 @@ export default function LoadMoreColleges({ initialColleges, searchParamsString, 
                                     <Building2 size={32} strokeWidth={1.5} color="var(--color-primary)" />
                                 </div>
                             )}
-                            <div className="type-badge standalone">{college.ownership_type || 'Institution'}</div>
+                            <div className="type-badge standalone">{ownershipLabel(college.ownership_type) || 'Institution'}</div>
                         </div>
 
                         <div className="card-content">
                             <div className="card-title-row">
                                 <h2 className="college-name">{college.name}</h2>
-                                <span className="rating-badge">
+                                {(!CORE_V2_PREVIEW || college.rating != null) && <span className="rating-badge">
                                     <Star size={14} fill="currentColor" strokeWidth={0} /> 
                                     {college.rating || 'N/A'}
-                                </span>
+                                </span>}
                             </div>
 
                             <div className="college-meta">
@@ -103,9 +104,12 @@ export default function LoadMoreColleges({ initialColleges, searchParamsString, 
 
                         <div className="card-footer">
                             <div className="fee-info">
-                                <span className="label">Starting Fee</span>
+                                <span className="label">{college.fee_basis === 'annual' ? 'Lowest comparable annual fee' :
+                                    college.fee_basis === 'full_program' ? 'Lowest comparable full-program fee' : 'Starting Fee'}</span>
                                 <strong className="fee-amount">
-                                    {Number(college.min_fee) > 0
+                                    {college.fee_currency && college.min_fee != null
+                                        ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: college.fee_currency }).format(Number(college.min_fee))
+                                        : Number(college.min_fee) > 0
                                         ? `₹ ${Math.round(Number(college.min_fee)).toLocaleString('en-IN')}`
                                         : 'Fee N/A'}
                                 </strong>

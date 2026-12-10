@@ -1,8 +1,10 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Download, History, Search, ShieldAlert } from "lucide-react";
 import StudioShell from "../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
 
 function AuditLogsInner() {
   const [logs, setLogs] = useState([]);
@@ -57,12 +59,12 @@ function AuditLogsInner() {
           </p>
         </div>
 
-        <a
-          href={csvUrl}
-          className="cms-btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 no-underline"
-        >
-          <Download className="w-3.5 h-3.5" /> Export Formula-Safe CSV
-        </a>
+        <div className="flex flex-wrap gap-2">
+          {CORE_V2_PREVIEW && <Link href="/studio/catalog-v2/publication" className="cms-btn-secondary px-3.5 py-2 text-xs">Catalog publication history</Link>}
+          <a href={csvUrl} className="cms-btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 no-underline">
+            <Download className="w-3.5 h-3.5" /> Export Formula-Safe CSV
+          </a>
+        </div>
       </div>
 
       {/* Filters */}

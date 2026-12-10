@@ -75,7 +75,7 @@ function normalizeLegacyGuide(guide) {
 export async function fetchPublicGuides({ revalidate = 60 } = {}) {
     const base = getBackendApiBase();
     try {
-        const res = await pilotFetch(`${base}/cms/public/articles/?limit=50`, {
+        const res = await pilotFetch(`${base}/cms/public/articles/?limit=50`, CORE_V2_PREVIEW ? { cache: 'no-store' } : {
             next: { revalidate },
         });
         if (!res.ok) {
@@ -95,7 +95,7 @@ export async function fetchPublicGuides({ revalidate = 60 } = {}) {
 export async function fetchPublicCategories({ revalidate = 300 } = {}) {
     const base = getBackendApiBase();
     try {
-        const res = await pilotFetch(`${base}/cms/public/categories/`, {
+        const res = await pilotFetch(`${base}/cms/public/categories/`, CORE_V2_PREVIEW ? { cache: 'no-store' } : {
             next: { revalidate },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

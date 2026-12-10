@@ -22,31 +22,7 @@ const safeEqual = (value, expected) => {
   return given.length === want.length && timingSafeEqual(given, want);
 };
 
-const browsePages = new Set([
-  "about", "admissions", "ambassador", "campus", "careers", "colleges", "compare", "courses",
-  "exams", "explore", "fee-atlas", "guides", "predictor", "scholarships", "solutions", "tools",
-  "universities",
-]);
-const browseAssets = new Set([
-  "/favicon.ico", "/file.svg", "/globe.svg", "/new_logo.png", "/next.svg", "/react.svg",
-  "/robots.txt", "/sitemap.xml", "/vercel.svg", "/window.svg",
-]);
-const catalogRead = /^\/pilot-backend\/api\/(?:colleges(?:\/[a-z0-9_-]+)?|seo\/(?:courses|states|cities|top-colleges)(?:\/[^/]+)?|insights\/fee-atlas|predictor|v2\/catalog\/(?:scopes|scholarships|career-courses|(?:exams|universities)(?:\/[a-z0-9_-]+)?))\/?$/;
-
-function isLocalBrowseRequest(req, url) {
-  if (req.method !== "GET" && req.method !== "HEAD") return false;
-  const rawPath = req.url.split("?")[0];
-  if (rawPath.includes("//") || /%(?:25|2e|2f|5c|00)|(?:^|\/)\.{1,2}(?:\/|$)/i.test(rawPath)) return false;
-  const path = url.pathname;
-  if (catalogRead.test(path) || path.startsWith("/_next/static/")) return true;
-  if (path === "/_next/image" || path === "/_next/image/") {
-    return browseAssets.has(url.searchParams.get("url"));
-  }
-  if (path === "/" || browseAssets.has(path.replace(/\/$/, ""))) return true;
-  if (!/^\/[a-z0-9-]+(?:\/[a-z0-9._-]+)*\/?$/i.test(path)) return false;
-  const [, section, child] = path.split("/");
-  return browsePages.has(section) && !(section === "guides" && child?.toLowerCase() === "preview");
-}
+const v2MediaAsset = /^\/v2-media\/cms\/assets\/[a-z0-9/_-]+\.(?:jpg|jpeg|png|webp|gif)$/i;
 
 const app = next({ dev: process.env.PATHUP_V2_PRIVATE_PILOT === "rehearsal", hostname: "127.0.0.1", port });
 await app.prepare();
@@ -110,6 +86,32 @@ function forward(req, res, url) {
   req.pipe(backend);
 }
 
+function forwardMedia(req, res, url) {
+  if ((req.method !== "GET" && req.method !== "HEAD") || !v2MediaAsset.test(url.pathname)) {
+    return finish(res, 404, "Pilot media unavailable");
+  }
+  const backend = http.request({
+    hostname: "127.0.0.1",
+    port: 18100,
+    method: req.method,
+    path: url.pathname,
+    headers: { "X-PathUp-Pilot-Bridge": bridge },
+    timeout: 15000,
+  }, (result) => {
+    for (const name of ["content-type", "content-length", "x-content-type-options", "cache-control"]) {
+      if (result.headers[name]) res.setHeader(name, result.headers[name]);
+    }
+    res.writeHead(result.statusCode);
+    result.pipe(res);
+  });
+  backend.on("timeout", () => backend.destroy(Object.assign(new Error("Upstream timeout"), { code: "ETIMEDOUT" })));
+  backend.on("error", () => {
+    if (res.headersSent) res.destroy();
+    else finish(res, 502, "Pilot media unavailable");
+  });
+  backend.end();
+}
+
 http.createServer((req, res) => {
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
   res.setHeader("Cache-Control", "private, no-store");
@@ -118,18 +120,17 @@ http.createServer((req, res) => {
     return finish(res, 403, "Pilot access denied");
   }
   const url = new URL(req.url, `http://${authority}`);
-  const localRevalidation = req.method === "POST" && url.pathname === "/api/cms/revalidate/" &&
-    safeEqual(req.headers["x-cms-revalidate-secret"], revalidate);
-  if (!localRevalidation && !isLocalBrowseRequest(req, url) &&
-      !safeEqual(req.headers.authorization, `Basic ${basic}`)) {
-    res.setHeader("WWW-Authenticate", 'Basic realm="PathUp private pilot"');
-    return finish(res, 401, "Pilot authentication required");
+  if (url.pathname === "/api/cms/revalidate" || url.pathname === "/api/cms/revalidate/") {
+    if (req.method !== "POST" || !safeEqual(req.headers["x-cms-revalidate-secret"], revalidate)) {
+      return finish(res, 401, "Revalidation secret required");
+    }
   }
   delete req.headers.authorization;
   delete req.headers["x-pathup-pilot-bridge"];
   if (url.pathname === "/robots.txt" || url.pathname === "/robots.txt/") {
     return finish(res, 200, "User-agent: *\nDisallow: /\n");
   }
+  if (url.pathname.startsWith("/v2-media/")) return forwardMedia(req, res, url);
   if (url.pathname.startsWith("/pilot-backend/")) return forward(req, res, url);
   handle(req, res).catch(() => {
     if (res.headersSent) res.destroy();

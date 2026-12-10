@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import StudioShell, { STATUS_BADGE_MAP } from "../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
+import Records from "../catalog-v2/Records";
 
 function formatRelative(iso) {
   if (!iso) return "—";
@@ -32,6 +34,7 @@ function formatRelative(iso) {
 }
 
 export default function StudioCollegesPage() {
+  if (CORE_V2_PREVIEW) return <StudioShell><Records section="colleges" /></StudioShell>;
   return (
     <StudioShell>
       {({ user }) => <CollegesDirectoryWorkspace user={user} />}
