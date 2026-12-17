@@ -7,6 +7,27 @@ import { getColleges } from '../../../lib/api';
 import { useCompare } from '../../../context/CompareContext';
 import { CORE_V2_PREVIEW, ownershipLabel } from '../../../lib/catalogMode';
 
+function CollegeThumbnail({ college }) {
+    const [failed, setFailed] = useState([]);
+    const cover = college.campus_image;
+    const src = [cover, college.logo_url].find(url => url && !failed.includes(url));
+    if (!src) {
+        return <div className="placeholder-logo">
+            <Building2 size={32} strokeWidth={1.5} color="var(--color-primary)" />
+        </div>;
+    }
+    const isCover = src === cover;
+    return <img
+        className={isCover ? 'college-cover-thumbnail' : 'placeholder-logo'}
+        src={src}
+        alt={college.name + (isCover ? ' campus' : ' logo')}
+        loading="lazy"
+        decoding="async"
+        style={isCover ? undefined : { objectFit: 'contain', padding: '8px' }}
+        onError={() => setFailed(previous => [...previous, src])}
+    />;
+}
+
 export default function LoadMoreColleges({ initialColleges, searchParamsString, totalCount, release }) {
     const [colleges, setColleges] = useState(initialColleges);
     const [offset, setOffset] = useState(30);
@@ -69,19 +90,7 @@ export default function LoadMoreColleges({ initialColleges, searchParamsString, 
                         <Link href={`/colleges/${college.slug || college.id}`} className="card-link-overlay" aria-label={`View details for ${college.name}`}></Link>
                         
                         <div className="card-image-wrap">
-                            {college.logo_url ? (
-                                <div className="placeholder-logo" style={{ padding: 0, overflow: 'hidden' }}>
-                                    <img 
-                                        src={college.logo_url} 
-                                        alt={`${college.name} logo`} 
-                                        style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '8px' }} 
-                                    />
-                                </div>
-                            ) : (
-                                <div className="placeholder-logo">
-                                    <Building2 size={32} strokeWidth={1.5} color="var(--color-primary)" />
-                                </div>
-                            )}
+                            <CollegeThumbnail college={college} />
                             <div className="type-badge standalone">{ownershipLabel(college.ownership_type) || 'Institution'}</div>
                         </div>
 
