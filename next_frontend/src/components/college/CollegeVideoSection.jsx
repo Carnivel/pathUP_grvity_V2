@@ -1,20 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 
-// Helper to extract video ID 
-const extractVideoId = (url) => {
-    if (!url) return null;
-    try {
-        const parsedUrl = new URL(url);
-        if (parsedUrl.hostname === 'youtu.be') return parsedUrl.pathname.slice(1);
-        if (parsedUrl.searchParams.has('v')) return parsedUrl.searchParams.get('v');
-        if (parsedUrl.pathname.includes('/embed/')) return parsedUrl.pathname.split('/embed/')[1];
-        if (parsedUrl.pathname.includes('/shorts/')) return parsedUrl.pathname.split('/shorts/')[1];
-        return null;
-    } catch (e) {
-        return null;
-    }
-};
+import { videoId as extractVideoId } from './videoId';
 
 const LiteYouTubeEmbed = ({ video }) => {
     const videoId = extractVideoId(video.video_url);
@@ -152,7 +139,7 @@ export default function CollegeVideoSection({ videos }) {
                 gap: '1.5rem'
             }}>
                 {videos.map((video, index) => (
-                    <LiteYouTubeEmbed key={video.id || index} video={video} />
+                    <LiteYouTubeEmbed key={video.id || video.video_url || index} video={video} />
                 ))}
             </div>
         </div>

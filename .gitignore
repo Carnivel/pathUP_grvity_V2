@@ -50,3 +50,6 @@ next_frontend/build_*.log
 public.zip
 PathUP_Website_Evaluation.txt
 original_colleges_page.jsx
+#documents
+/docs/*
+/DPR Docs/*

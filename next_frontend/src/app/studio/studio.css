@@ -19,6 +19,10 @@
   --cms-icon-badge-bg: #657952;
   --cms-header-height: 64px;
   --cms-sidebar-width: 248px;
+  --cms-error-border: #dc2626;
+  --cms-error-bg: #fef2f2;
+  --cms-error-text: #991b1b;
+  --cms-error-ring: rgba(220, 38, 38, 0.16);
 
   background-color: var(--cms-bg);
   color: var(--cms-text-primary);
@@ -43,6 +47,10 @@
   --cms-text-secondary: #bcc8b4;
   --cms-text-muted: #8b9a84;
   --cms-icon-badge-bg: #516841;
+  --cms-error-border: #f87171;
+  --cms-error-bg: rgba(127, 29, 29, 0.28);
+  --cms-error-text: #fecaca;
+  --cms-error-ring: rgba(248, 113, 113, 0.24);
 }
 
 .cms-card {
@@ -125,6 +133,30 @@
 .cms-input:focus {
   outline: 2px solid var(--cms-action-green);
   outline-offset: 1px;
+}
+
+.cms-input-error {
+  border-color: var(--cms-error-border) !important;
+  box-shadow: 0 0 0 2px var(--cms-error-ring);
+}
+
+.cms-input-error:focus {
+  outline: 2px solid var(--cms-error-border);
+  outline-offset: 1px;
+}
+
+.cms-field-scroll-target {
+  scroll-margin-top: calc(var(--cms-header-height) + 1.5rem);
+  scroll-margin-bottom: 9.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-studio-root *,
+  .cms-studio-root *::before,
+  .cms-studio-root *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .cms-studio-root button:focus-visible,

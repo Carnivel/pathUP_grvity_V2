@@ -91,6 +91,16 @@ export default function CollegeDetailClient({ college }) {
 
                         {/* TAB CONTENT RENDERER */}
                         <div style={{ padding: '2rem 1.5rem', minHeight: '500px' }}>
+                            {activeTab === 'overview' && (college.campus_image || college.maps_url || college.youtube_url) && (
+                                <section aria-label="Explore campus" style={{ marginBottom: '1.5rem' }}>
+                                    {college.campus_image && <img src={college.campus_image} alt={college.name + ' campus'}
+                                        style={{ width: '100%', maxHeight: 420, objectFit: 'cover', borderRadius: 16 }} />}
+                                    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 12, fontWeight: 600 }}>
+                                        {college.maps_url && <a href={college.maps_url} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>}
+                                        {college.youtube_url && <a href={college.youtube_url} target="_blank" rel="noopener noreferrer">Watch campus video on YouTube ↗</a>}
+                                    </div>
+                                </section>
+                            )}
                             {activeTab === 'overview' && <OverviewTab college={college} />}
                             {CORE_V2_PREVIEW && verifiedTabs.includes(activeTab) && <VerifiedCollegeFacts college={college} tab={activeTab} />}
                             {!CORE_V2_PREVIEW && activeTab === 'courses' && <CoursesAndFeesTab courses={college.courses} websiteUrl={college.website_url} />}
@@ -98,7 +108,13 @@ export default function CollegeDetailClient({ college }) {
                             {!CORE_V2_PREVIEW && activeTab === 'cutoffs' && <CutoffsTab college={college} />}
                             {!CORE_V2_PREVIEW && activeTab === 'placements' && <PlacementsTab college={college} />}
                             {!CORE_V2_PREVIEW && activeTab === 'scholarships' && <ScholarshipsTab college={college} />}
-                            {activeTab === 'campus' && <CampusLifeTab college={college} />}
+                            {activeTab === 'campus' && <>
+                                {Array.from(new Set((college.images || []).map(photo => photo.category).filter(Boolean))).map(category =>
+                                    <section key={category} style={{ marginBottom: 28 }}>
+                                        <GalleryTab heading={category} college={{ name: college.name, images: college.images.filter(photo => photo.category === category) }} />
+                                    </section>)}
+                                <CampusLifeTab college={college} />
+                            </>}
                             {activeTab === 'gallery' && <GalleryTab college={college} />}
                             {activeTab === 'reviews' && <ReviewsTab college={college} />}
                             {activeTab === 'faq' && <FAQTab college={college} />}

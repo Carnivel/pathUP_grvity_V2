@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import StudioShell from "../StudioShell";
 import { studioApi } from "@/lib/studioApi";
+import { CORE_V2_PREVIEW } from "@/lib/catalogMode";
 
 function formatRelativeTime(iso) {
   if (!iso) return "";
@@ -170,6 +171,72 @@ const DEFAULT_WIDGETS = {
   tasks: true,
 };
 
+function mergeV2CatalogSummary(res, v2Summary) {
+  if (!res || !v2Summary) return res;
+  const baseKpis = res.kpis || {};
+  const v2Kpis = v2Summary.kpis || {};
+  const publishedColleges = Math.max(baseKpis.published_colleges || 0, v2Kpis.committed_colleges || 0);
+  const draftColleges = (baseKpis.draft_colleges || 0) + (v2Kpis.draft_colleges || 0);
+  const totalColleges = publishedColleges + draftColleges;
+  const totalCourses = Math.max(baseKpis.total_courses || 0, v2Kpis.committed_courses || 0);
+  const totalOfferings = Math.max(baseKpis.total_offerings || 0, v2Kpis.committed_offerings || 0);
+  const pendingProposals = v2Kpis.pending_proposals ?? 0;
+  const pendingCorrections = (baseKpis.pending_corrections || 0) + (v2Kpis.pending_corrections || 0);
+  const pendingReviews = (baseKpis.pending_reviews || 0) + pendingProposals + (v2Kpis.pending_corrections || 0);
+
+  const baseCov = res.coverage || {};
+  const v2Cov = v2Summary.coverage || {};
+  const useV2Col = (v2Kpis.committed_colleges || 0) >= (baseKpis.published_colleges || 0);
+  const useV2Off = (v2Kpis.committed_offerings || 0) >= (baseKpis.total_offerings || 0);
+  const collegesPercent = useV2Col ? (v2Cov.colleges_percent ?? 0) : (baseCov.colleges_percent ?? 0);
+  const coursesPercent = useV2Off ? (v2Cov.courses_percent ?? 0) : (baseCov.courses_percent ?? 0);
+  const articlesPercent = baseCov.articles_percent ?? 0;
+  const overallPercent = Math.round((collegesPercent + coursesPercent + articlesPercent) / 3);
+
+  const seenIds = new Set();
+  const mergedQueue = [...(res.review_queue || []), ...(v2Summary.review_queue || [])]
+    .filter((item) => {
+      if (!item?.id || seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    })
+    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))
+    .slice(0, 8);
+
+  const regionBreakdown =
+    useV2Col && Array.isArray(v2Summary.region_breakdown) && v2Summary.region_breakdown.length > 0
+      ? v2Summary.region_breakdown
+      : res.region_breakdown;
+
+  return {
+    ...res,
+    kpis: {
+      ...baseKpis,
+      total_colleges: totalColleges,
+      published_colleges: publishedColleges,
+      draft_colleges: draftColleges,
+      total_courses: totalCourses,
+      total_offerings: totalOfferings,
+      offerings_with_fees: Math.max(baseKpis.offerings_with_fees || 0, v2Kpis.offerings_with_fees || 0),
+      pending_proposals: pendingProposals,
+      proposals_available: true,
+      pending_corrections: pendingCorrections,
+      pending_reviews: pendingReviews,
+      draft_courses: v2Kpis.draft_courses || 0,
+      draft_offerings: v2Kpis.draft_offerings || 0,
+    },
+    coverage: {
+      ...baseCov,
+      overall_percent: overallPercent,
+      colleges_percent: collegesPercent,
+      courses_percent: coursesPercent,
+    },
+    region_breakdown: regionBreakdown,
+    review_queue: mergedQueue,
+    pending_release_activation: Boolean(v2Summary.pending_release_activation),
+  };
+}
+
 function DashboardInner({ user }) {
   const [data, setData] = useState(null);
   const [days, setDays] = useState("30");
@@ -195,8 +262,13 @@ function DashboardInner({ user }) {
     try {
       const qs = new URLSearchParams({ days });
       if (regionFilter) qs.set("region", regionFilter);
-      const res = await studioApi.dashboard(qs.toString());
-      setData(res);
+      const v2Qs = new URLSearchParams({ resource: "dashboard_summary" });
+      if (regionFilter) v2Qs.set("region", regionFilter);
+      const [res, v2Summary] = await Promise.all([
+        studioApi.dashboard(qs.toString()),
+        CORE_V2_PREVIEW ? studioApi.catalogV2(`?${v2Qs.toString()}`).catch(() => null) : Promise.resolve(null),
+      ]);
+      setData(mergeV2CatalogSummary(res, v2Summary));
     } catch (err) {
       setError(err.message || "Failed to load dashboard.");
     } finally {
@@ -338,6 +410,17 @@ function DashboardInner({ user }) {
         </div>
       )}
 
+      {data?.pending_release_activation && (
+        <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex items-center justify-between gap-3">
+          <span className="font-medium">
+            Committed catalog changes are awaiting release preparation or activation to go live on the public site.
+          </span>
+          <Link href="/studio/catalog-v2/publication" className="font-bold underline whitespace-nowrap text-inherit">
+            Manage releases →
+          </Link>
+        </div>
+      )}
+
       {error && (
         <div className="rounded-lg bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-900 font-medium">
           {error}
@@ -356,7 +439,11 @@ function DashboardInner({ user }) {
           {
             label: "Total Courses",
             value: loading ? "…" : (kpis.total_courses ?? 0).toLocaleString("en-IN"),
-            sub: loading ? "Loading…" : `${(kpis.total_offerings ?? 0).toLocaleString("en-IN")} college offerings`,
+            sub: loading
+              ? "Loading…"
+              : (kpis.draft_courses || kpis.draft_offerings)
+                ? `${(kpis.total_offerings ?? 0).toLocaleString("en-IN")} offerings · ${kpis.draft_courses || kpis.draft_offerings} draft`
+                : `${(kpis.total_offerings ?? 0).toLocaleString("en-IN")} college offerings`,
             icon: Layers,
           },
           {
@@ -554,7 +641,7 @@ function DashboardInner({ user }) {
                       @{act.actor_username} · {act.action.replace(/_/g, " ")}
                     </div>
                     <div className="text-[11px] text-[var(--cms-text-muted)] truncate">
-                      {act.reason || `Article #${act.article || "—"}`}
+                      {act.reason || (act.article ? `Article #${act.article}` : (act.action?.startsWith("v2_") ? "Core V2 catalog" : "Studio action"))}
                     </div>
                   </div>
                   <span className="text-[11px] text-[var(--cms-text-muted)] whitespace-nowrap">
@@ -578,7 +665,7 @@ function DashboardInner({ user }) {
                 </h2>
                 <p className="text-[11px] text-[var(--cms-text-muted)]">Items waiting for editorial or reviewer verification</p>
               </div>
-              <Link href="/studio/articles?status=IN_REVIEW" className="text-xs font-semibold text-[#5B7349] hover:underline no-underline">
+              <Link href={CORE_V2_PREVIEW ? "/studio/verification" : "/studio/articles?status=IN_REVIEW"} className="text-xs font-semibold text-[#5B7349] hover:underline no-underline">
                 View All →
               </Link>
             </div>
@@ -658,7 +745,7 @@ function DashboardInner({ user }) {
               </button>
               <Link href="/studio/colleges" className="cms-btn-secondary p-2.5 flex items-center gap-2 no-underline opacity-80">
                 <Building2 className="w-4 h-4 text-[#76846F] flex-shrink-0" />
-                <span className="truncate">Colleges (P2)</span>
+                <span className="truncate">Colleges</span>
               </Link>
             </div>
           </div>

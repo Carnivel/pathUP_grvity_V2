@@ -107,7 +107,6 @@ export default async function CollegesPage({ searchParams }) {
                             fee={fee}
                             accreditation={accreditation}
                             sort={activeSort}
-                            feeScope={params || {}}
                         />
 
                         {/* RIGHT MAIN CONTENT: Results */}

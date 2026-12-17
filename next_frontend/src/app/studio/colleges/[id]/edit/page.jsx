@@ -1303,16 +1303,18 @@ function CollegeEditorWorkspace({ collegeId, user }) {
               </div>
               <div className="col-span-2">
                 <label className="block font-semibold mb-1">
-                  Official Source Citation URL {feeForm.tuition_status === "confirmed_zero" ? "*" : "(Required for fee changes)"}
+                  Source Citation URL (Optional)
                 </label>
                 <input
                   type="url"
-                  required={feeForm.tuition_status === "confirmed_zero" || Boolean(feeForm.tuition_amount)}
                   value={feeForm.source_url}
                   onChange={(e) => setFeeForm({ ...feeForm, source_url: e.target.value })}
                   placeholder="https://official-college-fee-notice.pdf"
                   className="cms-input w-full px-3 py-2"
                 />
+                <p className="mt-1 text-[11px] text-[#6B7665]">
+                  Evidence is optional. Information without reviewed supporting evidence will be marked as unverified and can be verified later.
+                </p>
               </div>
             </div>
 

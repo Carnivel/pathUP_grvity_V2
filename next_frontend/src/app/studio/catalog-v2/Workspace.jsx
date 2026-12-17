@@ -1,13 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import {
   ArrowRight, CheckCircle2, ClipboardList, Clock, Database,
   FileEdit, FileText, Plus, RotateCcw, Search, ShieldCheck, X,
 } from 'lucide-react';
+import { StudioUserContext } from '../StudioShell';
+import { listUserDependencyScopes } from './dependencyStorage';
 import { ROOT, WORKFLOWS, label } from './forms';
-import { ErrorMessage, Heading, Loading, Pager, Status, button, catalogQuery, dateLabel, input, panel, primary, table, useCatalog, workflowUrl } from './shared';
+import {
+  DOMAIN_HELP_TEXT,
+  formatActionRecordLabel,
+  formatProposalOrigin,
+  formatProposalStatus,
+  recordLabel,
+} from './presentation';
+import { DependencyBadge, ErrorMessage, Heading, Loading, Pager, Status, VerificationBadge, button, catalogQuery, dateLabel, input, panel, primary, table, useCatalog, workflowUrl } from './shared';
 
 const statuses = ['DRAFT', 'IN_REVIEW', 'CHANGES_REQUESTED', 'APPROVED', 'PUBLISHED', 'CONFLICT', 'REJECTED', 'SUPERSEDED'];
 const limit = 20;
@@ -40,11 +49,11 @@ export function ProposalTable({ rows, empty = null }) {
           <Link className="font-semibold text-[var(--cms-text-primary)] underline-offset-4 hover:underline line-clamp-2" href={ROOT + '/' + row.id}>
             {row.title}
           </Link>
-          <p className="mt-1 text-xs text-[var(--cms-text-muted)]">{[row.created_by, label(row.origin), dateLabel(row.created_at)].filter(Boolean).join(' · ')}</p>
+          <p className="mt-1 text-xs text-[var(--cms-text-muted)]">{[row.created_by, formatProposalOrigin(row.origin), dateLabel(row.created_at)].filter(Boolean).join(' · ')}</p>
         </td>
         <td className="min-w-[160px]">{row.targets.map(item => <div key={item.object_key} className="leading-snug">
-          <span>{label(item.action)} {label(item.kind).toLowerCase()}</span>
-          {item.label && <div className="text-xs text-[var(--cms-text-muted)] truncate max-w-[220px]">{item.label}</div>}
+          <span>{formatActionRecordLabel(item.action, item.kind)}</span>
+          {item.label && item.label !== 'Catalog record' && <div className="text-xs text-[var(--cms-text-muted)] truncate max-w-[220px]">{item.label}</div>}
         </div>)}</td>
         <td className="whitespace-nowrap">
           {fields ? (
@@ -64,12 +73,18 @@ export function ProposalTable({ rows, empty = null }) {
 }
 
 export default function Workspace({ verification = false }) {
+  const username = useContext(StudioUserContext);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState({ q: '', status: verification ? 'IN_REVIEW' : '', offset: 0 });
   const [newOpen, setNewOpen] = useState(false);
+  const [vqFilters, setVqFilters] = useState({ kind: 'campus', status: 'UNVERIFIED', q: '', offset: 0 });
   const list = useCatalog(catalogQuery({ ...filters, limit }));
+  const vq = useCatalog(verification ? catalogQuery({ resource: 'verification_queue', ...vqFilters, limit }) : null);
   const caps = list.data?.capabilities;
   const hasActiveFilter = Boolean(filters.q || (filters.status && (!verification || filters.status !== 'IN_REVIEW')));
+  const localDependencyScopes = useMemo(() => (
+    !verification && username ? listUserDependencyScopes(username) : []
+  ), [verification, username]);
 
   function resetFilters() {
     setSearch('');
@@ -99,8 +114,8 @@ export default function Workspace({ verification = false }) {
       </h2>
       <p className="mx-auto mt-1.5 max-w-lg text-sm text-[var(--cms-text-muted)]">
         {verification
-          ? 'Submitted catalog proposals will appear here for independent review and evidence verification.'
-          : 'Create your first governed proposal to add a college, course definition, offering, or fee schedule with supporting source evidence.'}
+          ? 'Submitted proposals will appear here for independent review and supporting document verification.'
+          : `Create your first proposal to add a college, course, campus course, or fee schedule. ${DOMAIN_HELP_TEXT.saveSubmitPublish}`}
       </p>
       {!verification && caps?.edit && (
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
@@ -114,8 +129,8 @@ export default function Workspace({ verification = false }) {
 
   return <div className="space-y-6">
     <Heading title={verification ? 'Verification' : 'Educational Data'}
-      description={verification ? 'Inspect proposed changes and source evidence before recording an independent decision.'
-        : 'Draft catalog changes, send them for independent review, and follow them through publication and release activation.'}>
+      description={verification ? 'Inspect proposed changes and supporting documents before recording an independent decision.'
+        : 'Draft catalog changes, send them for review, and publish approved updates to PathUp.'}>
       {caps?.edit && !verification && <button type="button" className={primary} aria-expanded={newOpen} aria-controls="new-proposal-options"
         onClick={() => setNewOpen(value => !value)}><Plus size={16} /> New Proposal</button>}
       {!verification && <Link className={button} href={ROOT + '/publication'}>Publication</Link>}
@@ -141,6 +156,42 @@ export default function Workspace({ verification = false }) {
         <Link className={button + ' justify-between'} href="/studio/courses"><span>Update a course or offering</span><ArrowRight size={15} aria-hidden /></Link>
       </div>
     </section>}
+
+    {localDependencyScopes.length > 0 && caps?.edit && (
+      <section aria-label="Local college setup dependencies" className={panel + ' space-y-2.5'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-[var(--cms-text-primary)]">
+              Pending course dependencies in this browser
+            </h2>
+            <p className="text-xs text-[var(--cms-text-muted)]">
+              Browser-local preparations scoped to your account ({username}). Open a college setup to refresh availability and link published courses.
+            </p>
+          </div>
+          <DependencyBadge tone="neutral" text="Browser-local" accessibleLabel="Stored locally in this browser" />
+        </div>
+        <ul className="divide-y divide-[var(--cms-border)] rounded-lg border border-[var(--cms-border)]">
+          {localDependencyScopes.slice(0, 5).map(scope => (
+            <li key={scope.scopeId} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs">
+              <div className="min-w-0">
+                <span className="font-semibold text-[var(--cms-text-primary)]">{scope.collegeTitle || 'College setup'}</span>
+                {scope.pendingTitles?.length > 0 && (
+                  <span className="ml-2 text-[var(--cms-text-secondary)]">
+                    Waiting on: {scope.pendingTitles.join(', ')}
+                  </span>
+                )}
+              </div>
+              <Link
+                className={button + ' !py-1 !px-2.5 !text-xs'}
+                href={scope.proposalId ? `${ROOT}/${scope.proposalId}` : workflowUrl('college')}
+              >
+                {scope.proposalId ? `Open proposal #${scope.proposalId}` : 'Resume college draft'}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {list.data && <section aria-label="Proposal counts" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       {(verification ? ['IN_REVIEW', 'CHANGES_REQUESTED', 'APPROVED'] : ['DRAFT', 'IN_REVIEW', 'CHANGES_REQUESTED', 'APPROVED', 'PUBLISHED'])
@@ -177,7 +228,7 @@ export default function Workspace({ verification = false }) {
           Status
           <select className={input} value={filters.status} onChange={event => setFilters(old => ({ ...old, status: event.target.value, offset: 0 }))}>
             <option value="">All statuses</option>
-            {statuses.map(state => <option value={state} key={state}>{label(state.toLowerCase())}</option>)}
+            {statuses.map(state => <option value={state} key={state}>{formatProposalStatus(state)}</option>)}
           </select>
         </label>
         <div className="flex items-center gap-2">
@@ -223,5 +274,83 @@ export default function Workspace({ verification = false }) {
         </Link>
       )}
     </div>
+    {verification && (
+      <section className={panel + ' space-y-4'} aria-label="Record verification queue">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold text-[var(--cms-text-primary)]">Record Verification Queue</h2>
+            <p className="text-xs text-[var(--cms-text-muted)]">Identify unverified, pending, conflicting, or outdated records and attach or review evidence.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <select
+              aria-label="Record type"
+              className={input + ' w-auto'}
+              value={vqFilters.kind}
+              onChange={e => setVqFilters(prev => ({ ...prev, kind: e.target.value, offset: 0 }))}
+            >
+              <option value="campus">Colleges</option>
+              <option value="course">Courses</option>
+              <option value="offering">{recordLabel('offering', 'plural')}</option>
+              <option value="fee_schedule">{recordLabel('fee_schedule', 'plural')}</option>
+            </select>
+            <select
+              aria-label="Verification state"
+              className={input + ' w-auto'}
+              value={vqFilters.status}
+              onChange={e => setVqFilters(prev => ({ ...prev, status: e.target.value, offset: 0 }))}
+            >
+              <option value="">All states</option>
+              <option value="UNVERIFIED">Unverified</option>
+              <option value="missing_evidence">Missing evidence</option>
+              <option value="PENDING_VERIFICATION">Pending verification</option>
+              <option value="CONFLICTING">Conflicting</option>
+              <option value="OUTDATED">Outdated</option>
+              <option value="VERIFIED">Verified</option>
+            </select>
+          </div>
+        </div>
+        {vq.loading && <Loading>Loading verification queue…</Loading>}
+        {vq.error && <ErrorMessage error={vq.error} retry={vq.retry} />}
+        {vq.data && (
+          <div className="overflow-x-auto">
+            <table className={table}>
+              <thead>
+                <tr>
+                  <th scope="col">Record</th>
+                  <th scope="col">Verification</th>
+                  <th scope="col">Unverified Fields</th>
+                  <th scope="col">Last Verified</th>
+                </tr>
+              </thead>
+              <tbody>
+                {vq.data.results?.length ? vq.data.results.map(item => (
+                  <tr key={item.version_id}>
+                    <td>
+                      <Link className="font-semibold hover:underline" href={`${ROOT}/records/${item.kind}/${item.object_key}`}>
+                        {item.label}
+                      </Link>
+                    </td>
+                    <td><VerificationBadge status={item.verification_status} /></td>
+                    <td className="text-xs text-[var(--cms-text-muted)]">
+                      {item.missing_evidence_fields?.length ? `${item.missing_evidence_fields.length} field(s)` : 'All verified'}
+                    </td>
+                    <td className="text-xs text-[var(--cms-text-secondary)]">
+                      {item.last_verified_at ? dateLabel(item.last_verified_at) : 'Never'}
+                    </td>
+                  </tr>
+                )) : (
+                  <tr>
+                    <td colSpan={4} className="py-6 text-center text-sm text-[var(--cms-text-muted)]">
+                      No {recordLabel(vqFilters.kind, 'plural').toLowerCase()} currently match this verification status.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+            <Pager count={vq.data.count} offset={vqFilters.offset} limit={limit} change={offset => setVqFilters(prev => ({ ...prev, offset }))} />
+          </div>
+        )}
+      </section>
+    )}
   </div>;
 }

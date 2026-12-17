@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, ImageIcon, Sparkles, ZoomIn } from 'lucide-react';
 import CollegeVideoSection from './CollegeVideoSection';
 
-export default function GalleryTab({ college }) {
+export default function GalleryTab({ college, heading = 'Campus Gallery' }) {
     const images = college?.images || [];
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -48,7 +48,7 @@ export default function GalleryTab({ college }) {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#14291c', margin: 0 }}>
-                    Campus Gallery
+                    {heading}
                 </h2>
                 {images.length > 0 && (
                     <span style={{

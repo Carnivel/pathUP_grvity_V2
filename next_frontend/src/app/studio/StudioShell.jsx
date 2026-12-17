@@ -141,6 +141,8 @@ function SidebarCampusIllustration() {
   );
 }
 
+export const StudioUserContext = React.createContext(null);
+
 function StudioShellInner({ children }) {
   const pathname = usePathname() || "";
   const router = useRouter();
@@ -164,6 +166,16 @@ function StudioShellInner({ children }) {
 
   // Header Menus & Notifications
   const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [catalogEditor, setCatalogEditor] = useState(false);
+  useEffect(() => {
+    if (!quickAddOpen || process.env.NEXT_PUBLIC_PATHUP_CORE_V2 !== "1") return;
+    let active = true;
+    studioApi.catalogV2("?resource=capabilities").then(
+      caps => { if (active) setCatalogEditor(Boolean(caps.edit)); },
+      () => { if (active) setCatalogEditor(false); }
+    );
+    return () => { active = false; };
+  }, [quickAddOpen]);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -523,6 +535,18 @@ function StudioShellInner({ children }) {
 
               {quickAddOpen && (
                 <div className="absolute right-0 mt-2 w-60 cms-card py-1.5 z-40 shadow-lg">
+                  {catalogEditor && [
+                    ["college", "Add college", Building2],
+                    ["course", "Add course", GraduationCap],
+                    ["offering", "Add course to campus", Layers],
+                    ["fees", "Add fee schedule", FilePlus2],
+                  ].map(([workflow, caption, Icon]) => (
+                    <Link key={workflow} href={"/studio/catalog-v2/new/" + workflow}
+                      onClick={() => setQuickAddOpen(false)}
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium hover:bg-[var(--cms-surface-subtle)] no-underline text-inherit">
+                      <Icon className="w-4 h-4 text-[#5B7349]" /> {caption}
+                    </Link>
+                  ))}
                   <Link
                     href={user?.editor_v2?.can_use_v2 !== false ? "/studio/articles/new" : "/studio/articles?new=1"}
                     onClick={() => setQuickAddOpen(false)}
@@ -553,10 +577,7 @@ function StudioShellInner({ children }) {
                       <UserCheck className="w-4 h-4 text-[#5B7349]" /> Invite CMS Staff Member
                     </Link>
                   )}
-                  <div className="my-1 border-t border-[var(--cms-border)]" />
-                  <div className="px-3.5 py-1.5 text-[11px] text-[var(--cms-text-muted)]">
-                    Add College / Course / SEO Page activate in Phases 2–4.
-                  </div>
+
                 </div>
               )}
             </div>
@@ -726,7 +747,9 @@ function StudioShellInner({ children }) {
 
         {/* Workspace Main Viewport */}
         <main className="flex-1 min-w-0 overflow-x-clip">
-          {typeof children === "function" ? children({ user, refreshSession: loadSession }) : children}
+          <StudioUserContext.Provider value={user.username}>
+            {typeof children === "function" ? children({ user, refreshSession: loadSession }) : children}
+          </StudioUserContext.Provider>
         </main>
       </div>
 

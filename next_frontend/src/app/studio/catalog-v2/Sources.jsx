@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { studioApi } from '@/lib/studioApi';
 import { ROOT, fieldLabel, label } from './forms';
+import { recordLabel } from './presentation';
 import { EntityPicker, ErrorMessage, Heading, Loading, Pager, button, catalogQuery, input, panel, primary, table, useCatalog } from './shared';
 
 const limit = 20;
@@ -14,25 +15,25 @@ export default function Sources() {
   const [offset, setOffset] = useState(0);
   const locators = useCatalog(catalogQuery({ resource: 'locators', q: query, offset, limit }));
   return <div className="space-y-5">
-    <Heading title="Sources and evidence" description="Find registered document locators for proposed claims, and review or register source authorities.">
+    <Heading title="Supporting documents and references" description="Find registered brochure or website references for proposed details, and review or register official sources.">
       <Link href={ROOT} className={button}>Educational Data</Link>
     </Heading>
     <section className={panel + ' space-y-3'}>
-      <h2 className="text-lg font-semibold">Registered evidence</h2>
-      <label className="grid max-w-lg gap-1 text-sm font-medium">Search document keys, authorities or locators
+      <h2 className="text-lg font-semibold">Registered supporting references</h2>
+      <label className="grid max-w-lg gap-1 text-sm font-medium">Search document names, issuing authorities, or page references
         <input className={input} type="search" maxLength={100} value={query} onChange={event => { setQuery(event.target.value); setOffset(0); }} />
       </label>
       {locators.loading && <Loading />}
       <ErrorMessage error={locators.error || capabilities.error} retry={locators.error ? locators.retry : capabilities.retry} />
       {locators.data && <><div className="overflow-x-auto"><table className={table}>
-        <thead><tr><th scope="col">Document</th><th scope="col">Locator</th><th scope="col">Authority</th><th scope="col">Rights</th></tr></thead>
+        <thead><tr><th scope="col">Document</th><th scope="col">Supporting reference</th><th scope="col">Authority</th><th scope="col">Rights</th></tr></thead>
         <tbody>{locators.data.results.map(row => <tr key={row.id}>
           <td>{row.url ? <a className="underline" href={row.url} target="_blank" rel="noreferrer">{row.document_key}</a> : row.document_key}</td>
           <td>{[row.page && 'Page ' + row.page, row.section, row.table, row.row && 'Row ' + row.row,
             row.column && 'Column ' + row.column, row.locator].filter(Boolean).join(' · ')}</td>
           <td>{row.source} · {label(row.source_status)}</td><td>{label(row.rights)}</td>
         </tr>)}</tbody>
-      </table>{!locators.data.count && <p className="p-3 text-sm">No registered locators match this search.</p>}</div>
+      </table>{!locators.data.count && <p className="p-3 text-sm text-[var(--cms-text-secondary)]">No supporting references matched this search.</p>}</div>
         <Pager count={locators.data.count} offset={offset} limit={limit} change={setOffset} /></>}
     </section>
     {capabilities.data?.publish && <LocatorForm reload={locators.retry} />}
@@ -161,7 +162,7 @@ function AuthorityForm({ capabilities, reload }) {
         {fields.loading && <Loading />}
         {fields.data && <><label className="grid max-w-sm gap-1 text-sm">Record type
           <select className={input} value={kind} onChange={event => setKind(event.target.value)}>
-            {Object.keys(fields.data.results).sort().map(value => <option value={value} key={value}>{label(value)}</option>)}
+            {Object.keys(fields.data.results).sort().map(value => <option value={value} key={value}>{recordLabel(value)}</option>)}
           </select>
         </label><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {fields.data.results[kind].map(name => <label className="flex items-start gap-2 text-sm" key={name}>

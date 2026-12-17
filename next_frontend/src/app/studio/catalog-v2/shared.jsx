@@ -2,9 +2,12 @@
 
 import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
+import { AlertCircle } from 'lucide-react';
 import { studioApi } from '@/lib/studioApi';
 import { STATUS_BADGE_MAP } from '../StudioShell';
-import { ROOT, label, rowLabel } from './forms';
+import { ROOT, formatReadableDate, label, rowLabel } from './forms';
+import { formatProposalStatus, recordLabel } from './presentation';
+import { DEPENDENCY_TONES } from './dependencyModel';
 
 export const panel = 'rounded-xl border border-[var(--cms-border)] bg-[var(--cms-surface)] p-4 sm:p-5 shadow-[0_1px_2px_rgba(24,38,20,0.03)]';
 export const input = 'cms-input w-full px-3 py-1.5 h-9 text-sm';
@@ -78,7 +81,69 @@ export function Heading({ title, description, children }) {
 
 export function Status({ children }) {
   return <span className={'inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-xs ' +
-    (STATUS_BADGE_MAP[children] || 'border-[var(--cms-border)]')}>{label(String(children).toLowerCase())}</span>;
+    (STATUS_BADGE_MAP[children] || 'border-[var(--cms-border)]')}>{formatProposalStatus(String(children))}</span>;
+}
+
+const VERIFICATION_STYLES = {
+  UNVERIFIED: {
+    label: 'Unverified',
+    icon: '○',
+    cls: 'border-slate-300 bg-slate-100 text-slate-700',
+  },
+  PENDING_VERIFICATION: {
+    label: 'Pending verification',
+    icon: '◔',
+    cls: 'border-amber-300 bg-amber-50 text-amber-800',
+  },
+  VERIFIED: {
+    label: 'Verified',
+    icon: '✓',
+    cls: 'border-emerald-300 bg-emerald-50 text-emerald-800',
+  },
+  CONFLICTING: {
+    label: 'Conflicting',
+    icon: '!',
+    cls: 'border-rose-300 bg-rose-50 text-rose-800',
+  },
+  OUTDATED: {
+    label: 'Outdated',
+    icon: '◷',
+    cls: 'border-amber-200 bg-amber-50/70 text-amber-700',
+  },
+  PARTIALLY_VERIFIED: {
+    label: 'Partially verified',
+    icon: '◐',
+    cls: 'border-amber-300 bg-amber-50 text-amber-800',
+  },
+};
+
+export function VerificationBadge({ status, title }) {
+  const key = status && VERIFICATION_STYLES[status] ? status : 'UNVERIFIED';
+  const cfg = VERIFICATION_STYLES[key];
+  return (
+    <span
+      title={title || cfg.label}
+      aria-label={`Verification status: ${cfg.label}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${cfg.cls}`}
+    >
+      <span aria-hidden="true">{cfg.icon}</span>
+      <span>{cfg.label}</span>
+    </span>
+  );
+}
+
+export function DependencyBadge({ tone = 'neutral', text, accessibleLabel, title }) {
+  const cfg = DEPENDENCY_TONES[tone] || DEPENDENCY_TONES.neutral;
+  return (
+    <span
+      title={title || text}
+      aria-label={accessibleLabel || `${cfg.toneLabel}: ${text}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${cfg.cls}`}
+    >
+      <span aria-hidden="true">{cfg.icon}</span>
+      <span>{text}</span>
+    </span>
+  );
 }
 
 export function Pager({ count, offset, limit, change }) {
@@ -92,25 +157,115 @@ export function Pager({ count, offset, limit, change }) {
   </div>;
 }
 
-export function EntityPicker({ kind, name, value = '', onChange, filters = {}, required, initialLabel, disabled }) {
-  const id = useId();
+export function EntityPicker({
+  id: explicitId,
+  fieldKey,
+  kind,
+  name,
+  value = '',
+  onChange,
+  onBlur,
+  filters = {},
+  required,
+  initialLabel,
+  disabled,
+  remember,
+  defaultIndia,
+  isLocal = false,
+  error = null,
+  errorId,
+  hint = null,
+  hintId,
+}) {
+  const generatedId = useId();
+  const id = explicitId || generatedId;
+  const resolvedErrorId = errorId || `${id}-error`;
+  const resolvedHintId = hint ? (hintId || `${id}-hint`) : undefined;
+  const localNoteId = isLocal && value ? `${id}-local-note` : undefined;
   const [query, setQuery] = useState('');
   const { kind: subtype, ...constraints } = filters;
   const request = catalogQuery({ resource: 'entities', kind, geography_kind: subtype, ...constraints, q: query, limit: 30 });
-  const { data, error, loading } = useCatalog(disabled ? null : request);
+  const { data, error: fetchError, loading, retry } = useCatalog(disabled ? null : request);
   const rows = data?.results || [];
-  return <div className="grid content-start gap-1">
+  const selected = rows.find(row => row.public_key === value);
+  const shouldLookup = Boolean(value && !isLocal && !selected && !initialLabel && !loading);
+  const lookup = useCatalog(shouldLookup ? catalogQuery({ resource: 'entities', kind, key: value }) : null);
+  const current = selected || lookup.data?.results?.[0];
+  useEffect(() => {
+    if (current && remember) remember(current.public_key, rowLabel(current));
+  }, [current, remember]);
+  const india = defaultIndia && rows.find(row => rowLabel(row) === 'India');
+  useEffect(() => {
+    if (india && !value) onChange(india.public_key);
+  }, [india, value, onChange]);
+
+  const resolvedLabel = current ? rowLabel(current) : initialLabel || '';
+  const isResolving = Boolean(value && !isLocal && !selected && !initialLabel && (loading || lookup.loading));
+  const isUnresolved = Boolean(
+    value &&
+    !isLocal &&
+    !selected &&
+    !resolvedLabel &&
+    !loading &&
+    !lookup.loading &&
+    (lookup.error || (lookup.data && !lookup.data.results?.length))
+  );
+
+  const describedBy = [resolvedHintId, localNoteId, error ? resolvedErrorId : undefined].filter(Boolean).join(' ') || undefined;
+
+  return <div data-field-wrapper="true" className="cms-field-scroll-target grid min-w-0 content-start gap-1">
     <label className="text-sm font-medium" htmlFor={id}>{name}{required && ' *'}</label>
-    <input className={input} type="search" aria-label={'Find ' + name.toLowerCase()} placeholder="Search records"
-      maxLength={160} disabled={disabled} value={query} onChange={event => setQuery(event.target.value)} />
-    <select id={id} className={input} required={required} value={value} disabled={disabled}
-      onChange={event => onChange(event.target.value)}>
+    {(query || data?.count > rows.length) && <input className={input} type="search" aria-label={'Find ' + name.toLowerCase()} placeholder="Search records"
+      maxLength={160} disabled={disabled} value={query} onChange={event => setQuery(event.target.value)} />}
+    <select
+      id={id}
+      data-field-key={fieldKey}
+      className={input + (error ? ' cms-input-error' : '')}
+      required={required}
+      aria-required={required ? 'true' : undefined}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      value={value}
+      disabled={disabled}
+      onChange={event => {
+        const key = event.target.value;
+        if (kind === 'academic_year' && key) onChange(key, event.target.selectedOptions[0].text);
+        else onChange(key);
+      }}
+      onBlur={() => onBlur?.()}
+    >
       <option value="">{loading ? 'Loading choices…' : 'Choose ' + name.toLowerCase()}</option>
-      {value && !rows.some(row => row.public_key === value) && <option value={value}>{initialLabel || 'Selected record'}</option>}
+      {value && !rows.some(row => row.public_key === value) && (
+        <option value={value}>
+          {resolvedLabel || (isResolving ? 'Resolving reference…' : 'Unresolved ' + name.toLowerCase())}
+        </option>
+      )}
       {rows.map(row => <option key={row.public_key} value={row.public_key}>{rowLabel(row)}</option>)}
     </select>
+    {error && (
+      <p id={resolvedErrorId} className="mt-0.5 flex items-start gap-1.5 text-xs font-medium text-[var(--cms-error-text)]">
+        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>{error}</span>
+      </p>
+    )}
+    {hint && (
+      <small id={resolvedHintId} className="text-xs font-normal text-[var(--cms-text-secondary)]">{hint}</small>
+    )}
+    {isLocal && value && resolvedLabel && (
+      <small id={localNoteId} className="text-xs text-[var(--cms-text-secondary)]">Draft record in this proposal: {resolvedLabel}</small>
+    )}
     {data?.count > rows.length && <small>Showing {rows.length} of {data.count}. Search to narrow the list.</small>}
-    {error && <ErrorMessage error={error} />}
+    {isUnresolved && (
+      <div role="alert" className="mt-1 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-950">
+        <span>Could not resolve this linked {recordLabel(kind).toLowerCase()}. Retry loading or choose another record.</span>
+        <button type="button" className="font-semibold underline cursor-pointer" onClick={() => { retry(); lookup.retry(); }}>
+          Retry
+        </button>
+      </div>
+    )}
+    {(fetchError || lookup.error) && !isUnresolved && (
+      <ErrorMessage error={fetchError || lookup.error} retry={() => { retry(); lookup.retry(); }} />
+    )}
   </div>;
 }
 
@@ -123,7 +278,7 @@ export function formatValue(value) {
 }
 
 export function dateLabel(value) {
-  return value ? new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' }).format(new Date(value)) : '—';
+  return value ? formatReadableDate(value) : '—';
 }
 
 export function dateTimeLabel(value) {
